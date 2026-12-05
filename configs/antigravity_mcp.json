@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "cadflow-mcp": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        ".",
+        "run",
+        "cadflow",
+        "serve",
+        "--transport",
+        "stdio",
+        "--ui"
+      ],
+      "env": {
+        "PYTHONUTF8": "1"
+      }
+    }
+  }
+}
