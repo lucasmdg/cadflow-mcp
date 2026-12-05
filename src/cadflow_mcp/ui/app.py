@@ -12,15 +12,11 @@ from fastapi.responses import FileResponse, HTMLResponse, Response
 
 from cadflow_mcp.backends.renderer import render_dxf_document
 from cadflow_mcp.calculators import engine as calc_engine
-from cadflow_mcp.generators import (
-    architecture as gen_arch,
-)
-from cadflow_mcp.generators import (
-    engineering as gen_eng,
-)
-from cadflow_mcp.generators import (
-    improvisation as gen_improv,
-)
+from cadflow_mcp.calculators import simulators as calc_sim
+from cadflow_mcp.generators import architecture as gen_arch
+from cadflow_mcp.generators import engineering as gen_eng
+from cadflow_mcp.generators import improvisation as gen_improv
+from cadflow_mcp.generators import site_civil as gen_site
 from cadflow_mcp.models import RenderThemeName, build_standard_layers
 from cadflow_mcp.state import GLOBAL_STATE, CADFlowSessionState, TrackedOperation
 
@@ -148,9 +144,23 @@ def create_studio_app(state: CADFlowSessionState | None = None) -> FastAPI:
                 )
             elif p == "truss":
                 res = gen_eng.generate_truss(st.backend, truss_type="pratt", span=16.0, height=2.4, panels=8)
-                calc_engine.calc_structural_beam(
-                    st.backend, span_m=16.0, load_kn_m=14.0, I_cm4=48200.0, state=st
-                )
+                calc_sim.simulate_beam_fem(span_m=16.0, udl_kn_m=14.0, I_cm4=48200.0, state=st)
+            elif p == "topography":
+                res = gen_site.generate_topographic_contours(st.backend, width=42.0, depth=28.0, contour_interval=0.5)
+                gen_site.generate_solar_sunpath_diagram(st.backend, latitude_deg=40.4, radius=7.5, origin=(54.0, 14.0))
+                calc_sim.calc_solar_pv_yield(roof_area_m2=85.0, latitude_deg=40.4, state=st)
+                calc_engine.audit_drawing_intelligence(st.backend, state=st)
+            elif p == "steel":
+                st.backend.reset_drawing(units="mm")
+                for spec in build_standard_layers("SWISS_MINIMAL"):
+                    st.backend.ensure_layer(spec)
+                res = gen_site.generate_steel_profile_section(st.backend, profile="IPE_300", origin=(0.0, 0.0))
+                gen_site.generate_steel_profile_section(st.backend, profile="HEB_260", origin=(360.0, 0.0))
+            elif p == "cnc":
+                st.backend.reset_drawing(units="mm")
+                for spec in build_standard_layers("SWISS_MINIMAL"):
+                    st.backend.ensure_layer(spec)
+                res = gen_site.generate_cnc_enclosure_plate(st.backend, width_mm=220.0, height_mm=140.0)
             else:
                 gen_arch.generate_structural_grid(
                     st.backend, x_axes=[0.0, 6.8, 12.6], y_axes=[0.0, 4.5, 8.8], origin=(0.0, 0.0)
