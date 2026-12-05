@@ -21,18 +21,12 @@ from starlette.responses import JSONResponse
 from cadflow_mcp.backends.base import create_backend
 from cadflow_mcp.backends.renderer import render_dxf_document
 from cadflow_mcp.calculators import engine as calc_engine
-from cadflow_mcp.generators import (
-    architecture as gen_arch,
-)
-from cadflow_mcp.generators import (
-    education as gen_edu,
-)
-from cadflow_mcp.generators import (
-    engineering as gen_eng,
-)
-from cadflow_mcp.generators import (
-    improvisation as gen_improv,
-)
+from cadflow_mcp.calculators import simulators as calc_sim
+from cadflow_mcp.generators import architecture as gen_arch
+from cadflow_mcp.generators import education as gen_edu
+from cadflow_mcp.generators import engineering as gen_eng
+from cadflow_mcp.generators import improvisation as gen_improv
+from cadflow_mcp.generators import site_civil as gen_site
 from cadflow_mcp.models import (
     ColorThemeName,
     RenderThemeName,
@@ -865,6 +859,170 @@ def build_mcp_server(plugins_dir: str | Path | None = None) -> MCPServer:
                 fps=fps,
                 export_format=format,
                 output_path=output_path,
+                state=GLOBAL_STATE,
+            )
+
+    # =========================================================================
+    # BLOCK G — CIVIL, BIOCLIMATIC, STEEL/RC DETAILING, CNC & SIMULATIONS
+    # =========================================================================
+
+    @mcp.tool(description="Generate a topographic site plan with major/minor contour isolines, elevation labels, and a graded building pad.")
+    def generate_topographic_contours(
+        width: float = 40.0,
+        depth: float = 28.0,
+        base_elevation: float = 100.0,
+        relief_height: float = 8.0,
+        contour_interval: float = 0.5,
+        origin: tuple[float, float] = (0.0, 0.0),
+    ) -> dict[str, Any]:
+        with TrackedOperation("generate_topographic_contours", {"width": width, "depth": depth, "interval": contour_interval}):
+            return gen_site.generate_topographic_contours(
+                GLOBAL_STATE.backend,
+                width=width,
+                depth=depth,
+                base_elevation=base_elevation,
+                relief_height=relief_height,
+                contour_interval=contour_interval,
+                origin=origin,
+            )
+
+    @mcp.tool(description="Draw a stereographic bioclimatic sun-path chart (solstices, equinox, hourly curves) for any latitude.")
+    def generate_solar_sunpath_diagram(
+        latitude_deg: float = 40.4,
+        radius: float = 6.5,
+        origin: tuple[float, float] = (0.0, 0.0),
+    ) -> dict[str, Any]:
+        with TrackedOperation("generate_solar_sunpath_diagram", {"latitude": latitude_deg}):
+            return gen_site.generate_solar_sunpath_diagram(
+                GLOBAL_STATE.backend, latitude_deg=latitude_deg, radius=radius, origin=origin
+            )
+
+    @mcp.tool(description="Generate a parking layout with numbered stalls, wheel stops, drive aisle arrows, and an accessible PMR/ADA bay.")
+    def generate_parking_layout(
+        stalls_per_row: int = 8,
+        rows: int = 2,
+        stall_width: float = 2.5,
+        stall_length: float = 5.0,
+        aisle_width: float = 6.0,
+        include_accessible_bay: bool = True,
+        origin: tuple[float, float] = (0.0, 0.0),
+    ) -> dict[str, Any]:
+        with TrackedOperation("generate_parking_layout", {"stalls_per_row": stalls_per_row, "rows": rows}):
+            return gen_site.generate_parking_and_site_layout(
+                GLOBAL_STATE.backend,
+                stalls_per_row=stalls_per_row,
+                rows=rows,
+                stall_width=stall_width,
+                stall_length=stall_length,
+                aisle_width=aisle_width,
+                include_accessible_bay=include_accessible_bay,
+                origin=origin,
+            )
+
+    @mcp.tool(description="Draw an EN 10365 rolled steel section (IPE_200/300/400, HEB_200/260/300) with fillets, hatch, axes, and properties.")
+    def generate_steel_profile_section(
+        profile: Literal["IPE_200", "IPE_300", "IPE_400", "HEB_200", "HEB_260", "HEB_300"] = "IPE_300",
+        origin: tuple[float, float] = (0.0, 0.0),
+    ) -> dict[str, Any]:
+        with TrackedOperation("generate_steel_profile_section", {"profile": profile}):
+            return gen_site.generate_steel_profile_section(GLOBAL_STATE.backend, profile=profile, origin=origin)
+
+    @mcp.tool(description="Generate a reinforced concrete isolated footing (plan + section A-A) with bottom rebar mesh, hooks, and column dowels.")
+    def generate_foundation_footing(
+        width_m: float = 2.2,
+        depth_m: float = 2.2,
+        height_m: float = 0.65,
+        col_size_m: float = 0.40,
+        rebar_spacing_m: float = 0.18,
+        origin: tuple[float, float] = (0.0, 0.0),
+    ) -> dict[str, Any]:
+        with TrackedOperation("generate_foundation_footing", {"width": width_m, "height": height_m}):
+            return gen_site.generate_foundation_footing(
+                GLOBAL_STATE.backend,
+                width_m=width_m,
+                depth_m=depth_m,
+                height_m=height_m,
+                col_size_m=col_size_m,
+                rebar_spacing_m=rebar_spacing_m,
+                origin=origin,
+            )
+
+    @mcp.tool(description="Generate a precision CNC/laser-cut aluminum front panel with M4 holes, OLED window, ports, and cooling slots.")
+    def generate_cnc_enclosure_plate(
+        width_mm: float = 220.0,
+        height_mm: float = 140.0,
+        corner_radius_mm: float = 8.0,
+        mounting_hole_d_mm: float = 4.2,
+        origin: tuple[float, float] = (0.0, 0.0),
+    ) -> dict[str, Any]:
+        with TrackedOperation("generate_cnc_enclosure_plate", {"width_mm": width_mm, "height_mm": height_mm}):
+            return gen_site.generate_cnc_enclosure_plate(
+                GLOBAL_STATE.backend,
+                width_mm=width_mm,
+                height_mm=height_mm,
+                corner_radius_mm=corner_radius_mm,
+                mounting_hole_d_mm=mounting_hole_d_mm,
+                origin=origin,
+            )
+
+    @mcp.tool(description="Run a 1D Euler-Bernoulli FEM beam simulation returning V(x), M(x), δ(x) and an optional Swiss-style diagram PNG.")
+    def simulate_beam_fem(
+        span_m: float = 8.0,
+        udl_kn_m: float = 12.0,
+        point_loads: list[tuple[float, float]] | None = None,
+        support_type: Literal["simply_supported", "cantilever", "fixed_fixed"] = "simply_supported",
+        E_gpa: float = 210.0,
+        I_cm4: float = 8356.0,
+        render_chart_path: str | None = None,
+        theme: RenderThemeName = "dark_blueprint",
+    ) -> dict[str, Any]:
+        with TrackedOperation("simulate_beam_fem", {"span_m": span_m, "udl": udl_kn_m, "support": support_type}, mutate_cad=False):
+            return calc_sim.simulate_beam_fem(
+                span_m=span_m,
+                udl_kn_m=udl_kn_m,
+                point_loads=point_loads,
+                support_type=support_type,
+                E_gpa=E_gpa,
+                I_cm4=I_cm4,
+                render_path=render_chart_path,
+                theme=theme,
+                state=GLOBAL_STATE,
+            )
+
+    @mcp.tool(description="Compute room acoustics: Sabine/Eyring RT60 at 500 Hz, target compliance, and extra absorber area required.")
+    def calc_room_acoustics(
+        length_m: float,
+        width_m: float,
+        height_m: float,
+        floor_material: str = "wood_panel",
+        wall_material: str = "plaster",
+        ceiling_material: str = "acoustic_ceiling",
+        room_use: str = "classroom",
+    ) -> dict[str, Any]:
+        with TrackedOperation("calc_room_acoustics", {"volume": round(length_m * width_m * height_m, 1), "use": room_use}, mutate_cad=False):
+            return calc_sim.calc_room_acoustics(
+                length_m, width_m, height_m, floor_material, wall_material, ceiling_material, room_use, state=GLOBAL_STATE
+            )
+
+    @mcp.tool(description="Estimate photovoltaic array size and monthly/annual yield, with optional monthly production chart.")
+    def calc_solar_pv_yield(
+        roof_area_m2: float,
+        latitude_deg: float = 40.4,
+        tilt_deg: float = 30.0,
+        azimuth_deg: float = 180.0,
+        panel_wp: float = 450.0,
+        render_chart_path: str | None = None,
+        theme: RenderThemeName = "dark_blueprint",
+    ) -> dict[str, Any]:
+        with TrackedOperation("calc_solar_pv_yield", {"roof_area": roof_area_m2, "lat": latitude_deg, "tilt": tilt_deg}, mutate_cad=False):
+            return calc_sim.calc_solar_pv_yield(
+                roof_area_m2=roof_area_m2,
+                latitude_deg=latitude_deg,
+                tilt_deg=tilt_deg,
+                azimuth_deg=azimuth_deg,
+                panel_wp=panel_wp,
+                render_path=render_chart_path,
+                theme=theme,
                 state=GLOBAL_STATE,
             )
 

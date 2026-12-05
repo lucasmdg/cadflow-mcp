@@ -347,6 +347,8 @@ class CalculationRecord(BaseModel):
         "structural",
         "hvac",
         "hydraulic",
+        "acoustics",
+        "solar",
         "grading",
         "diagnostics",
     ]
