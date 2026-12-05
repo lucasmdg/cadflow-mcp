@@ -1,86 +1,21 @@
-CADFLOW MCP — SOURCE-AVAILABLE PROPRIETARY LICENSE
-ALL RIGHTS RESERVED / TODOS LOS DERECHOS RESERVADOS
+MIT License
 
-Copyright (c) 2026 Lucas Méndez Díez (@lucasmdg).
-All Rights Reserved. Todos los derechos reservados.
+Copyright (c) 2026 Lucas Méndez Díez (@lucasmdg)
 
-================================================================================
-PARTE I — TEXTO LEGAL VINCULANTE (ESPAÑOL)
-================================================================================
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-El presente software, incluyendo de forma enunciativa pero no limitativa su código
-fuente, arquitectura dual de motores CAD, algoritmos paramétricos, calculadoras de
-ingeniería, sistema de visión por computador, interfaz gráfica ("CADFlow Studio UI"),
-configuraciones, activos visuales y documentación asociada (conjuntamente, el
-"Software"), es propiedad intelectual exclusiva de su autor titular ("el Autor").
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-Este repositorio se publica únicamente bajo modalidad de Código Visible Restringido
-(Source-Available — All Rights Reserved) y NO constituye software libre ni de código
-abierto (Open Source).
-
-1. RESERVA INTEGRAL DE DERECHOS
-   Todos los derechos de propiedad intelectual, industrial y de explotación sobre el
-   Software quedan estrictamente reservados al Autor. Ninguna disposición de esta
-   licencia podrá interpretarse como cesión, renuncia o transferencia de titularidad.
-
-2. PROHIBICIONES EXPLÍCITAS
-   Sin la autorización previa, expresa y por escrito del Autor, queda terminantemente
-   PROHIBIDO:
-   a) Copiar, reproducir, duplicar o clonar este repositorio o partes sustanciales del
-      mismo para uso productivo propio, académico no autorizado o comercial.
-   b) Redistribuir, publicar, sublicenciar, alquilar, arrendar, vender, monetizar o
-      alojar el Software como servicio (SaaS, API pública o privada) ante terceros.
-   c) Crear bifurcaciones públicas ("forks"), repositorios espejo ("mirrors") o
-      trabajos derivados basados total o parcialmente en el Software, ya sea con fines
-      personales, internos o comerciales.
-   d) Eliminar, ocultar o alterar los avisos de derechos de autor, marcas o la
-      presente licencia en cualquier archivo del repositorio.
-
-3. PERMISOS ESTRICTAMENTE LIMITADOS
-   a) Visualización y Evaluación: Se concede permiso limitado, revocable, no exclusivo
-      e intransferible únicamente para visualizar y examinar el código fuente dentro de
-      la plataforma de alojamiento con fines exclusivos de revisión técnica y evaluación.
-   b) Mejoras y Contribuciones bajo Aviso Previo Obligatorio: Se permite proponer
-      mejoras técnicas, correcciones de errores o nuevas funcionalidades ÚNICAMENTE si
-      la persona colaboradora cumple de forma acumulativa y previa con el siguiente
-      protocolo:
-      i.   Notificar previamente al Autor abriendo un Issue formal de propuesta en este
-           repositorio (o contactando directamente por el canal oficial designado por
-           el Autor) describiendo el alcance exacto del cambio propuesto.
-      ii.  Obtener aprobación explícita y por escrito del Autor ANTES de realizar un
-           fork temporal de trabajo o enviar cualquier Pull Request.
-      iii. Aceptar expresamente que toda contribución, parche o mejora enviada y
-           aceptada quedará cedida de forma íntegra, perpetua, irrevocable, mundial y
-           libre de regalías a favor exclusivo del proyecto original y del Autor,
-           quedando regida automáticamente por los términos de esta misma Licencia.
-
-4. AUSENCIA DE GARANTÍAS Y LIMITACIÓN DE RESPONSABILIDAD
-   EL SOFTWARE SE PROPORCIONA "TAL CUAL" ("AS IS"), SIN GARANTÍA DE NINGÚN TIPO,
-   EXPRESA O IMPLÍCITA, INCLUYENDO GARANTÍAS DE COMERCIABILIDAD, IDONEIDAD PARA UN
-   PROPÓSITO PARTICULAR O CUMPLIMIENTO NORMATIVO DE INGENIERÍA/EDIFICACIÓN. EN NINGÚN
-   CASO EL AUTOR SERÁ RESPONSABLE POR DAÑOS DIRECTOS, INDIRECTOS O CONSECUENCIALES
-   DERIVADOS DE LA VISUALIZACIÓN O EVALUACIÓN DEL SOFTWARE.
-
-================================================================================
-PART II — BINDING ENGLISH REFERENCE SUMMARY
-================================================================================
-
-1. ALL RIGHTS RESERVED
-   All copyright, intellectual property, and exploitation rights in and to CADFlow MCP
-   are exclusively owned and reserved by the Author. This is NOT an Open-Source license.
-
-2. EXPLICIT PROHIBITIONS
-   Without prior written permission from the Author, you may NOT:
-   - Copy, duplicate, or clone this software (or substantial parts thereof) for your
-     own productive, internal, or commercial use;
-   - Redistribute, sublicense, sell, or host this software or any portion of it;
-   - Create public forks, mirrors, or derivative works for personal or commercial use.
-
-3. STRICTLY LIMITED PERMISSIONS & MANDATORY PRIOR NOTICE FOR CONTRIBUTIONS
-   - Source Inspection Only: You may view the source code solely for review and
-     technical evaluation purposes.
-   - Prior-Notice Contributions Only: You may propose bug fixes, enhancements, or new
-     features ONLY AFTER notifying the Author in advance (via a Proposal Issue or direct
-     written contact) and receiving explicit written approval prior to opening a Pull
-     Request. Any accepted contribution becomes the sole and exclusive property of the
-     original project under the terms of this License.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -1,36 +1,39 @@
-# Protocolo de Contribución — CADFlow MCP
+# Guía de Contribución Open Source — CADFlow MCP
 
-> **AVISO LEGAL IMPORTANTE:** `cadflow-mcp` se distribuye bajo una **Licencia Propietaria de Código Visible (*All Rights Reserved*)**. **No está permitido hacer forks libres, copiar el código para uso propio ni enviar Pull Requests sin autorización previa del autor.**
+¡Gracias por tu interés en contribuir a **CADFlow MCP**! Este proyecto es **100% Open Source bajo Licencia MIT** y da la bienvenida a arquitectos, ingenieros, docentes y desarrolladores de todo el mundo.
 
 ---
 
-## Flujo Obligatorio de Aviso Previo (3 Pasos)
+## Formas de Contribuir
 
-Si deseas proponer una mejora técnica, un nuevo generador paramétrico, un plugin o la corrección de un bug, **debes seguir estrictamente este orden**:
+1. **Nuevos Plugins CAD (`plugins/`):** Añade generadores paramétricos con el decorador `@cadflow_plugin` (mobiliario, detalles constructivos, perfiles metálicos, simbología eléctrica/MEP).
+2. **Calculadoras de Ingeniería (`src/cadflow_mcp/calculators/`):** Amplía verificaciones según Eurocódigos, CTE, NEC/IEC, ASHRAE o normativas locales.
+3. **Mejoras en Backends y Visión:** Optimizaciones en `com_backend.py` (AutoCAD ActiveX), `dxf_backend.py` (`ezdxf`) o trazado con `OpenCV`.
+4. **Ejemplos y Plantillas (`examples/`):** Comparte scripts reproducibles y flujos de trabajo reales.
 
-### Paso 1 — Aviso Previo Obligatorio (Issue de Propuesta)
-Antes de clonar o crear cualquier rama/fork temporal:
-1. Abre un **Issue** en este repositorio con el prefijo `[PROPUESTA]` en el título (o contacta directamente al autor titular del repositorio).
-2. Describe de forma concisa:
-   - Qué problema resuelve o qué herramienta mejora.
-   - Qué módulos de `src/cadflow_mcp/` o `plugins/` se verían afectados.
+---
 
-### Paso 2 — Espera la Aprobación Explícita del Autor
-- **No envíes código ni abras un Pull Request** hasta que el autor responda aprobando expresamente la propuesta en el Issue correspondiente.
-- Los Pull Requests abiertos sin Issue previo aprobado serán cerrados automáticamente sin revisión.
+## Flujo de Desarrollo Rápido
 
-### Paso 3 — Envío del Pull Request y Estándares de Calidad
-Una vez recibida la aprobación escrita:
-1. Asegúrate de mantener la estética y arquitectura **Swiss Technical Precision** del proyecto.
-2. Verifica que el linter y el 100% de los tests pasen en local:
+1. Haz **Fork** del repositorio y clona tu copia:
    ```bash
-   uv run ruff check .
-   uv run pytest -q
+   git clone https://github.com/<TU_USUARIO>/cadflow-mcp.git
+   cd cadflow-mcp
+   uv sync --extra dev
    ```
-3. Completa íntegramente la plantilla `.github/PULL_REQUEST_TEMPLATE.md`, marcando la **casilla obligatoria de confirmación de aviso previo y cesión bajo `LICENSE`**.
+2. Crea una rama descriptiva para tu mejora:
+   ```bash
+   git checkout -b feat/mi-generador-cad
+   ```
+3. Mantén la filosofía visual **Swiss Technical Precision** y verifica que el linter y la suite completa de tests pasen en verde:
+   ```bash
+   uv run ruff check src tests scripts plugins examples
+   uv run pytest -v
+   ```
+4. Envía tu **Pull Request** hacia `main` describiendo la función añadida e incluyendo, si genera geometría, una captura renderizada con `cadflow render`.
 
 ---
 
-## Titularidad de las Mejoras Aceptadas
+## Licencia
 
-Conforme a la cláusula 3.b de [`LICENSE`](../LICENSE), toda contribución aceptada e integrada pasa a formar parte exclusiva del proyecto original bajo la titularidad del autor y los mismos términos restrictivos de la licencia del repositorio.
+Al contribuir a **CADFlow MCP**, aceptas que tus aportaciones se distribuyan bajo la misma [**Licencia MIT**](LICENSE) del proyecto.

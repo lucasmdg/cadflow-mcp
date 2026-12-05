@@ -1,24 +1,21 @@
-## Resumen Técnico del Cambio
+## Resumen del Pull Request
 
-<!-- Describe brevemente la mejora o corrección propuesta -->
+<!-- Describe brevemente las nuevas herramientas MCP, mejoras geométricas o correcciones incluidas -->
 
-- **Issue de Propuesta Aprobado:** `#___`
-
----
-
-## Declaración Obligatoria de Licencia y Aviso Previo
-
-> **REQUISITO BLOQUEANTE:** Conforme a [`LICENSE`](../LICENSE) y [`CONTRIBUTING.md`](../CONTRIBUTING.md), ningún Pull Request será revisado ni fusionado sin haber completado previamente el protocolo de autorización del autor.
-
-Marca con `[x]` para confirmar bajo tu responsabilidad:
-
-- [ ] **Confirmación de Aviso Previo Obligatorio:** Confirmo que he avisado previamente al autor del repositorio (mediante el Issue indicado arriba o contacto escrito directo) y he recibido **aprobación explícita** antes de desarrollar y enviar este Pull Request.
-- [ ] **Aceptación de Titularidad y Licencia:** Acepto expresamente que esta contribución se cede de forma íntegra y exclusiva al proyecto original regido por el archivo `LICENSE` (*All Rights Reserved*), sin otorgarme derecho de redistribución, fork público ni explotación independiente.
+- **Issue relacionado (opcional):** `#`
+- **Módulos modificados:** `backends` / `generators` / `calculators` / `vision` / `ui` / `plugins`
 
 ---
 
-## Verificación Técnica
+## Evidencia Visual / Simulación (si aplica)
 
-- [ ] `uv run ruff check .` pasa sin errores ni advertencias.
+<!-- Si tu PR añade o modifica geometría CAD o interfaz, adjunta una imagen generada con `uv run cadflow render` -->
+
+---
+
+## Checklist de Calidad Open Source (MIT)
+
+- [ ] `uv run ruff check .` pasa sin errores de estilo.
 - [ ] `uv run pytest` pasa al 100% en verde.
-- [ ] Se han añadido o actualizado tests unitarios para la funcionalidad modificada.
+- [ ] Se han añadido tests unitarios para las nuevas herramientas o cálculos.
+- [ ] La documentación (`README.md` / `docs/`) está actualizada si se añadieron nuevas tools MCP.
