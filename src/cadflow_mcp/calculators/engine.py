@@ -20,12 +20,13 @@ def draw_cad_schedule_table(
     rows: list[list[str]],
     origin: Point2D | None = None,
     layer: str = "X-CALC",
+    scale_override: float | None = None,
 ) -> dict[str, Any]:
     """Draw a clean Swiss-minimalist technical table directly into the CAD modelspace."""
     stats = backend.get_drawing_stats()
     bbox = stats.get("bounding_box", [0.0, 0.0, 10.0, 10.0])
     span_w = max(6.0, bbox[2] - bbox[0])
-    scale_u = max(0.22, min(2.5, span_w * 0.025))
+    scale_u = scale_override if scale_override is not None else max(0.22, min(2.5, span_w * 0.025))
 
     ox = origin[0] if origin else (bbox[2] + scale_u * 2.5)
     oy = origin[1] if origin else bbox[3]
