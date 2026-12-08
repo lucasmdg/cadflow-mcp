@@ -1,5 +1,5 @@
 {
-  "provider": "local-openai-compatible",
+  "provider": "local-ollama",
   "recommended_models": [
     "qwen2.5-coder:32b",
     "llama3.3:70b",

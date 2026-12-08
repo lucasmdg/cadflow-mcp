@@ -1,0 +1,40 @@
+id: wf_12_versioned_project_backup
+name: Backup versionado de proyecto + Sello SHA-256
+category: jefe_estudio
+mode: jefe_estudio
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: cron
+  config: {}
+inputs: {}
+steps:
+- id: snap
+  action: tool.prj_snapshot_commit
+  agent: Drafter
+  params:
+    label: NIGHTLY
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: seal
+  action: tool.prj_deliverable_seal
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: bak
+  action: tool.prj_backup_manifest
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

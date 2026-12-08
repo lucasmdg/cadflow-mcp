@@ -1,0 +1,50 @@
+id: wf_52_presales_brief_to_proposal
+name: 'Preventa: Croquis Planta + Viabilidad ROI + Propuesta Honorarios'
+category: comercial_preventa
+mode: comercial_preventa
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: ui_button
+  config: {}
+inputs: {}
+steps:
+- id: in
+  action: tool.prj_client_intake
+  agent: Drafter
+  params:
+    label: LEAD_VIP
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: apt
+  action: cad.preset
+  agent: Drafter
+  params:
+    preset: apartment_80m2
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: fee
+  action: tool.prj_fee_quote_calc
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: roi
+  action: tool.bud_feasibility_roi
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

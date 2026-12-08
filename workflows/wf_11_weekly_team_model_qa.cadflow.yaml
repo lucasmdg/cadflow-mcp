@@ -1,0 +1,41 @@
+id: wf_11_weekly_team_model_qa
+name: Revisión semanal modelos equipo -> Health Score -> Slack
+category: bim_manager
+mode: bim_manager
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: cron
+  config: {}
+inputs: {}
+steps:
+- id: qa
+  action: tool.qa_preflight_iso128
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: iso
+  action: rulepack.check
+  agent: Drafter
+  params:
+    rulepack: iso_19650_128_7200
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: slack
+  action: notify.slack
+  agent: Drafter
+  params:
+    to: '#bim-qa'
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

@@ -1,0 +1,30 @@
+name: Informe de error
+description: Algo no funciona como se espera
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Versión de CADFlow
+      placeholder: "5.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: backend
+    attributes:
+      label: Backend
+      options: [Headless DXF, AutoCAD COM, Bridge (Revit/Fusion), Cloud APS, Otro]
+    validations:
+      required: true
+  - type: dropdown
+    id: client
+    attributes:
+      label: Cliente MCP
+      options: [Antigravity, Claude Code, Claude Desktop, Cursor, Windsurf, VS Code, Codex, Zed, Continue, Open WebUI, Ollama, LM Studio]
+  - type: textarea
+    id: repro
+    attributes:
+      label: Pasos para reproducir
+      description: Incluye la salida de `cadflow doctor --json`
+    validations:
+      required: true

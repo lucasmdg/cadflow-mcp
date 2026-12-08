@@ -1,0 +1,39 @@
+id: wf_54_kinetic_louver_sun_control
+name: 'Bioclimática: Lamas Cinéticas + Carta Solar + Transmitancia U'
+category: arquitecto
+mode: arquitecto
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: mcp_command
+  config: {}
+inputs: {}
+steps:
+- id: kin
+  action: tool.viz_kinetic_louvers
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: sun
+  action: tool.viz_sunpath_40n
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: uval
+  action: tool.mep_envelope_u_value
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

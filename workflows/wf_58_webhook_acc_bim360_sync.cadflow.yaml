@@ -1,0 +1,40 @@
+id: wf_58_webhook_acc_bim360_sync
+name: Trigger Webhook ACC/Drive -> Validación IDS -> BCF
+category: bim_manager
+mode: bim_manager
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: acc_drive
+  config: {}
+inputs: {}
+steps:
+- id: ifc
+  action: tool.bim_ifc4_export_model
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: ids
+  action: tool.bim_ifc_ids_validator
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: wh
+  action: notify.webhook
+  agent: Drafter
+  params:
+    subject: ACC Sync OK
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

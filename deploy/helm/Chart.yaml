@@ -1,0 +1,8 @@
+apiVersion: v2
+name: cadflow-mcp
+description: CADFlow MCP Studio UI and Streamable HTTP MCP server
+type: application
+version: 5.0.0
+appVersion: "5.0.0"
+license: MIT
+home: https://github.com/lucasmdg/cadflow-mcp

@@ -1,0 +1,41 @@
+id: wf_50_municipal_license_expediente
+name: 'Tramitación: Expediente Licencia Municipal + Check Normativo'
+category: administracion_tramitacion
+mode: administracion_tramitacion
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: ui_button
+  config: {}
+inputs: {}
+steps:
+- id: fic
+  action: tool.doc_ficha_urbanistica
+  agent: Drafter
+  params:
+    label: LIC_MUNI
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: sua
+  action: rulepack.check
+  agent: Drafter
+  params:
+    rulepack: es_cte_sua_si
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: reg
+  action: tool.prj_drawing_register
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

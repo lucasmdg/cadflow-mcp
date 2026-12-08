@@ -1,0 +1,39 @@
+id: wf_53_voronoi_facade_fabrication
+name: 'Diseño Generativo: Fachada Voronoi + Nesting CNC + G-code'
+category: arquitecto
+mode: arquitecto
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: mcp_command
+  config: {}
+inputs: {}
+steps:
+- id: vor
+  action: tool.viz_voronoi_pavilion
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: nest
+  action: tool.cam_nesting_2d_sheet
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: gc
+  action: tool.cam_gcode_laser_kerf
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

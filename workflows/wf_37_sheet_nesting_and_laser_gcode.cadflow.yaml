@@ -1,0 +1,40 @@
+id: wf_37_sheet_nesting_and_laser_gcode
+name: 'CNC/Taller: Nesting de chapa 2440x1220 + G-code Corte Láser'
+category: fabricacion_cnc
+mode: fabricacion_cnc
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: ui_button
+  config: {}
+inputs: {}
+steps:
+- id: nest
+  action: tool.cam_nesting_2d_sheet
+  agent: Drafter
+  params:
+    count: 4
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: las
+  action: tool.cam_gcode_laser_kerf
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: quo
+  action: tool.cam_waterjet_quote
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

@@ -1,0 +1,41 @@
+id: wf_08_tender_pdf_to_bid_matrix
+name: Pliego Licitación -> Matriz Requisitos -> Memoria -> Checklist
+category: licitaciones_ofertas
+mode: licitaciones_ofertas
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: mcp_command
+  config: {}
+inputs: {}
+steps:
+- id: mat
+  action: tool.doc_licitacion_matriz
+  agent: Drafter
+  params:
+    label: LIC_OBRA_PUBLICA
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: mem
+  action: tool.doc_oferta_tecnica
+  agent: Drafter
+  params:
+    label: LIC_OBRA_PUBLICA
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: risk
+  action: tool.prj_risk_register
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

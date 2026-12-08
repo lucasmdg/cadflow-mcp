@@ -1,0 +1,39 @@
+id: es_cte_sua_si
+country: ES
+standard: "Código Técnico de la Edificación — DB-SUA (Seguridad de Utilización y Accesibilidad) y DB-SI (Incendios)"
+version: "1.0.0"
+license: MIT
+disclaimer: "Comprobación geométrica asistida; la justificación normativa oficial corresponde al arquitecto/técnico proyectista."
+rules:
+  - code: CTE-SUA-TURN-150
+    article: "DB-SUA Anejo A — Itinerario Accesible"
+    parameter: min_turning_diameter_m
+    op: ">="
+    threshold: 1.50
+    unit: m
+    severity: error
+    remediation: "Garantizar espacio libre de giro Ø 1,50 m libre de barrido de puertas en vestíbulo, cocina y baño accesible."
+  - code: CTE-SUA-DOOR-80
+    article: "DB-SUA Anejo A — Huecos de Paso"
+    parameter: min_door_clear_width_m
+    op: ">="
+    threshold: 0.80
+    unit: m
+    severity: error
+    remediation: "Sustituir hoja de paso por ancho libre >= 0,80 m en itinerario accesible."
+  - code: CTE-SUA-BLONDEL
+    article: "DB-SUA 1 Apdo. 4.2.1"
+    parameter: stair_blondel_cm
+    op: "between"
+    threshold: [54.0, 70.0]
+    unit: cm
+    severity: warning
+    remediation: "Ajustar relación huella/contrahuella para cumplir 54 cm <= 2C + H <= 70 cm (óptimo 62–64 cm)."
+  - code: CTE-SI-EVAC-SINGLE
+    article: "DB-SI 3 Tabla 3.1"
+    parameter: single_exit_travel_m
+    op: "<="
+    threshold: 25.0
+    unit: m
+    severity: error
+    remediation: "Disponer segunda salida de planta o acortar recorrido de evacuación a <= 25,0 m."

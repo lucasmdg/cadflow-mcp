@@ -1,0 +1,39 @@
+id: wf_19_template_layer_migration
+name: 'Delineante: Migración de plantilla a estándar ISO 13567'
+category: delineante_cad
+mode: delineante_cad
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: watched_folder
+  config: {}
+inputs: {}
+steps:
+- id: l1
+  action: tool.cad_lyr_iso13567_arch
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: l2
+  action: tool.cad_lyr_iso13567_mep
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: pur
+  action: tool.qa_purge_unused_est
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

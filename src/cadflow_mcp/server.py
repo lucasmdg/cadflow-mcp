@@ -6,12 +6,7 @@ import json
 from pathlib import Path
 from typing import Any, Literal
 
-try:
-    from mcp.server.mcpserver import Image, MCPServer
-except ImportError:  # pragma: no cover - backward compatibility shim for mcp 1.x
-    from mcp.server.fastmcp import FastMCP as MCPServer  # type: ignore[assignment]
-    from mcp.server.fastmcp import Image  # type: ignore[assignment]
-
+from mcp.server.mcpserver import Image, MCPServer
 from starlette.applications import Starlette
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.middleware.cors import CORSMiddleware
@@ -65,15 +60,24 @@ class BearerTokenMiddleware(BaseHTTPMiddleware):
         return await call_next(request)
 
 
-def build_mcp_server(plugins_dir: str | Path | None = None) -> MCPServer:
-    """Create and configure the complete CADFlow MCP server instance."""
+def build_mcp_server(plugins_dir: str | Path | None = None, profile: str = "default") -> MCPServer:
+    """Create and configure the complete CADFlow MCP v5.0 server instance."""
+    from cadflow_mcp.server_v5_extensions import (
+        register_lazy_meta_tools,
+        register_v5_domain_tools_resources_prompts,
+    )
+
     mcp = MCPServer(
         name="cadflow-mcp",
-        title="CADFlow MCP — Swiss CAD, Engineering & Vision Suite",
-        version="1.0.0",
+        title="CADFlow MCP v5.0 — Universal CAD/BIM/GIS/3D & Studio Automation Suite",
+        version="5.0.0",
         instructions=SERVER_INSTRUCTIONS,
         warn_on_duplicate_tools=False,
     )
+
+    register_lazy_meta_tools(mcp)
+    if profile.lower().strip() == "lazy":
+        return mcp
 
     # =========================================================================
     # SYSTEM & SESSION MANAGEMENT TOOLS
@@ -1137,6 +1141,7 @@ def build_mcp_server(plugins_dir: str | Path | None = None) -> MCPServer:
             "5. Export presentation animation via `timelapse_export(fps=10, format='gif')`."
         )
 
+    register_v5_domain_tools_resources_prompts(mcp, profile=profile)
     return mcp
 
 

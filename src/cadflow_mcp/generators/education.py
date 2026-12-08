@@ -130,7 +130,8 @@ def generate_cad_exercise(
 
         # Transfer solution polylines/lines/circles/arcs onto X-SOLU
         sol_count = 0
-        for ent in sol_backend.msp:
+        for raw_ent in sol_backend.msp:
+            ent: Any = raw_ent
             dtype = ent.dxftype()
             if dtype == "LINE":
                 s, e = ent.dxf.start, ent.dxf.end

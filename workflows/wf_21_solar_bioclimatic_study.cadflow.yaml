@@ -1,0 +1,32 @@
+id: wf_21_solar_bioclimatic_study
+name: 'Arquitecto: Carta solar estereográfica + Ahorro FV'
+category: arquitecto
+mode: arquitecto
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: mcp_command
+  config: {}
+inputs: {}
+steps:
+- id: sun
+  action: tool.viz_sunpath_40n
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: pv
+  action: tool.elec_pv_rooftop_array
+  agent: Drafter
+  params:
+    width: 10.0
+    depth: 8.0
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

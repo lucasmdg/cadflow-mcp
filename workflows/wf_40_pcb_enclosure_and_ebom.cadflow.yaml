@@ -1,0 +1,39 @@
+id: wf_40_pcb_enclosure_and_ebom
+name: 'Electrónica: Carátula CNC PCB + STEP + BOM Excel'
+category: electronica_pcb
+mode: electronica_pcb
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: mcp_command
+  config: {}
+inputs: {}
+steps:
+- id: pnl
+  action: tool.cam_cnc_front_panel
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: stp
+  action: tool.mec_export_step_ap214
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: bom
+  action: tool.bud_export_xlsx_formulas
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

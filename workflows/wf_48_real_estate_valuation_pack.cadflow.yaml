@@ -1,0 +1,41 @@
+id: wf_48_real_estate_valuation_pack
+name: 'Tasación: Superficies cerradas + Ratio €/m² + Informe Pericial'
+category: perito_tasador
+mode: perito_tasador
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: mcp_command
+  config: {}
+inputs: {}
+steps:
+- id: apt
+  action: cad.preset
+  agent: Drafter
+  params:
+    preset: apartment_80m2
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: rat
+  action: tool.bud_ratio_eur_m2
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: tas
+  action: tool.doc_tasacion_pericial
+  agent: Drafter
+  params:
+    label: TASACION_01
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

@@ -1,0 +1,31 @@
+id: wf_13_student_guided_sheet
+name: 'Alumno: Plantilla A3 ISO + Guía de construcción'
+category: alumno
+mode: alumno
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: ui_button
+  config: {}
+inputs: {}
+steps:
+- id: lay
+  action: tool.cad_lay_sheet_a3_iso
+  agent: Drafter
+  params:
+    label: PRACTICA_FP
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: chk
+  action: tool.qa_closed_rooms_chk
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

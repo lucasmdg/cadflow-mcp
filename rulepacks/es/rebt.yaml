@@ -1,0 +1,31 @@
+id: es_rebt_rd842_2002
+country: ES
+standard: "RD 842/2002 — Reglamento Electrotécnico para Baja Tensión (REBT)"
+version: "1.0.0"
+license: MIT
+disclaimer: "Verificación técnica orientativa; requiere validación final por instalador autorizado o ingeniero competente."
+rules:
+  - code: REBT-VDROP-LIGHT
+    article: "ITC-BT-19 / ITC-BT-25 Apdo. 3"
+    parameter: lighting_vdrop_pct
+    op: "<="
+    threshold: 3.0
+    unit: "%"
+    severity: error
+    remediation: "Aumentar sección normalizada de cobre (mm²) para mantener caída de tensión interior <= 3%."
+  - code: REBT-VDROP-POWER
+    article: "ITC-BT-19 Apdo. 2.2.2"
+    parameter: power_vdrop_pct
+    op: "<="
+    threshold: 5.0
+    unit: "%"
+    severity: error
+    remediation: "Incrementar sección del alimentador o reducir longitud de línea de fuerza (<= 5%)."
+  - code: REBT-EARTH-RES
+    article: "ITC-BT-18 / ITC-BT-24"
+    parameter: earth_resistance_ohm
+    op: "<="
+    threshold: 37.0
+    unit: ohm
+    severity: error
+    remediation: "Añadir picas de cobre de 2 m en paralelo para garantizar Ra * Id <= 24V/50V con ID 30mA."

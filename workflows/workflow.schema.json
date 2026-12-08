@@ -1,0 +1,179 @@
+{
+  "$defs": {
+    "WorkflowStep": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "action": {
+          "description": "Action ID: cad.op, cad.preset, tool.<name>, rulepack.check, export.<fmt>, notify.webhook, doc.generate",
+          "title": "Action",
+          "type": "string"
+        },
+        "agent": {
+          "default": "Drafter",
+          "enum": [
+            "Planner",
+            "Drafter",
+            "Checker",
+            "Estimator",
+            "Documenter",
+            "Coordinator"
+          ],
+          "title": "Agent",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": true,
+          "title": "Params",
+          "type": "object"
+        },
+        "when": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "When"
+        },
+        "foreach": {
+          "anyOf": [
+            {
+              "items": {},
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Foreach"
+        },
+        "retries": {
+          "default": 1,
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Retries",
+          "type": "integer"
+        },
+        "timeout_s": {
+          "default": 30.0,
+          "exclusiveMinimum": 0.0,
+          "maximum": 600.0,
+          "title": "Timeout S",
+          "type": "number"
+        },
+        "requires_approval": {
+          "default": false,
+          "title": "Requires Approval",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "action"
+      ],
+      "title": "WorkflowStep",
+      "type": "object"
+    },
+    "WorkflowTrigger": {
+      "properties": {
+        "type": {
+          "default": "mcp_command",
+          "enum": [
+            "watched_folder",
+            "cron",
+            "incoming_email",
+            "webhook",
+            "git_event",
+            "acc_drive",
+            "slack_teams",
+            "ui_button",
+            "mcp_command"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "config": {
+          "additionalProperties": true,
+          "title": "Config",
+          "type": "object"
+        }
+      },
+      "title": "WorkflowTrigger",
+      "type": "object"
+    }
+  },
+  "description": "Validated schema for declarative *.cadflow.yaml studio workflows.",
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "category": {
+      "default": "studio",
+      "title": "Category",
+      "type": "string"
+    },
+    "mode": {
+      "default": "arquitecto",
+      "title": "Mode",
+      "type": "string"
+    },
+    "version": {
+      "default": "1.0.0",
+      "title": "Version",
+      "type": "string"
+    },
+    "approved_to_activate": {
+      "default": true,
+      "title": "Approved To Activate",
+      "type": "boolean"
+    },
+    "token_budget": {
+      "default": 12000,
+      "minimum": 200,
+      "title": "Token Budget",
+      "type": "integer"
+    },
+    "triggers": {
+      "items": {
+        "$ref": "#/$defs/WorkflowTrigger"
+      },
+      "title": "Triggers",
+      "type": "array"
+    },
+    "inputs": {
+      "additionalProperties": true,
+      "title": "Inputs",
+      "type": "object"
+    },
+    "steps": {
+      "items": {
+        "$ref": "#/$defs/WorkflowStep"
+      },
+      "minItems": 1,
+      "title": "Steps",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "steps"
+  ],
+  "title": "WorkflowSpec",
+  "type": "object"
+}

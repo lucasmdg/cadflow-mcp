@@ -1,0 +1,40 @@
+id: wf_38_workshop_cutlist_qr
+name: 'Taller: Optimización barras 6m + Etiquetado QR + Hoja Proceso'
+category: fabricacion_cnc
+mode: fabricacion_cnc
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: mcp_command
+  config: {}
+inputs: {}
+steps:
+- id: bars
+  action: tool.cam_cutlist_1d_bars
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: qr
+  action: tool.cam_qr_part_label
+  agent: Drafter
+  params:
+    label: PART-QR-01
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: proc
+  action: tool.cam_process_sheet
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

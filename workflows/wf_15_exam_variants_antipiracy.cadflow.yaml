@@ -1,0 +1,32 @@
+id: wf_15_exam_variants_antipiracy
+name: 'Profesor: Generación de variantes anti-copia de examen'
+category: profesor
+mode: profesor
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: mcp_command
+  config: {}
+inputs: {}
+steps:
+- id: gear
+  action: tool.mec_gear_spur_iso53
+  agent: Drafter
+  params:
+    count: 4
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: lay
+  action: tool.cad_lay_sheet_a3_iso
+  agent: Drafter
+  params:
+    label: EXAM_VAR_A
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

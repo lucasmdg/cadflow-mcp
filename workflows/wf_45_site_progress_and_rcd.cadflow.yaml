@@ -1,0 +1,42 @@
+id: wf_45_site_progress_and_rcd
+name: 'Obra: Acta Replanteo + Estudio Seguridad ESS + Residuos RCD'
+category: jefe_obra_presupuestos
+mode: jefe_obra_presupuestos
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: mcp_command
+  config: {}
+inputs: {}
+steps:
+- id: rep
+  action: tool.doc_acta_replanteo
+  agent: Drafter
+  params:
+    label: OBRA_01
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: ess
+  action: tool.doc_ess_seguridad_salud
+  agent: Drafter
+  params:
+    label: OBRA_01
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: rcd
+  action: tool.doc_rcd_residuos_obra
+  agent: Drafter
+  params:
+    label: OBRA_01
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

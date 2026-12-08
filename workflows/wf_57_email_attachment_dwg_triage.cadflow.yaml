@@ -1,0 +1,31 @@
+id: wf_57_email_attachment_dwg_triage
+name: Trigger Correo Entrante -> Auditoría DWG -> Ticket Revisión
+category: delineante_cad
+mode: delineante_cad
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: incoming_email
+  config: {}
+inputs: {}
+steps:
+- id: qa
+  action: tool.qa_preflight_iso128
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: tkt
+  action: ticket.create
+  agent: Drafter
+  params:
+    subject: Revisión DWG Recibido
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

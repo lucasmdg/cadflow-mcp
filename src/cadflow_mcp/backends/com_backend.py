@@ -5,7 +5,8 @@ from __future__ import annotations
 import functools
 import math
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterator, Sequence
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, TypeVar
 
@@ -99,18 +100,21 @@ def is_autocad_running() -> bool:
 
 
 class ComAutoCADBackend(BackendInterface):
-    """Live AutoCAD ActiveX/COM driver paired with a synchronized shadow DXF mirror for instant rendering."""
+    """Live AutoCAD / DWG Clone ActiveX/COM driver paired with a synchronized shadow DXF mirror."""
 
     backend_name: str = "autocad_com"
+    verification_tier = "contract-tested"
 
     def __init__(
         self,
         launch_if_closed: bool = True,
         app_override: Any | None = None,
         units: UnitsName = "m",
+        prog_id: str = "AutoCAD.Application",
     ) -> None:
         self._mirror = DxfBackend(units=units)
         self._undo_depth = 0
+        self.prog_id = prog_id
         if app_override is not None:
             self.acad = app_override
         else:
@@ -118,12 +122,31 @@ class ComAutoCADBackend(BackendInterface):
             import win32com.client
 
             try:
-                self.acad = win32com.client.GetActiveObject("AutoCAD.Application")
+                self.acad = win32com.client.GetActiveObject(prog_id)
             except Exception as exc:
                 if not launch_if_closed:
-                    raise RuntimeError("No active AutoCAD session detected.") from exc
-                self.acad = win32com.client.Dispatch("AutoCAD.Application")
+                    raise RuntimeError(f"No active {prog_id} session detected.") from exc
+                self.acad = win32com.client.Dispatch(prog_id)
                 self.acad.Visible = True
+
+    @contextmanager
+    def batch_regen_guard(self) -> Iterator[None]:
+        """Suppress AutoCAD viewport regeneration & command echo during high-speed batch runs, restoring in finally."""
+        prev_vars: dict[str, Any] = {}
+        for var_name, batch_val in (("REGENMODE", 0), ("CMDECHO", 0), ("NOMUTT", 1)):
+            try:
+                prev_vars[var_name] = self.doc.GetVariable(var_name)
+                self.doc.SetVariable(var_name, batch_val)
+            except Exception:
+                pass
+        try:
+            yield
+        finally:
+            for var_name, orig_val in prev_vars.items():
+                try:
+                    self.doc.SetVariable(var_name, orig_val)
+                except Exception:
+                    pass
 
     @property
     def doc(self) -> Any:
@@ -290,7 +313,7 @@ class ComAutoCADBackend(BackendInterface):
     @com_retry_backoff()
     def draw_lwpolyline(
         self,
-        points: list[Point2D] | list[tuple[float, ...]],
+        points: Sequence[Point2D | tuple[float, ...]],
         closed: bool = False,
         layer: str = "0",
         elevation: float = 0.0,
@@ -355,7 +378,7 @@ class ComAutoCADBackend(BackendInterface):
     @com_retry_backoff()
     def draw_spline(
         self,
-        fit_points: list[Point2D | Point3D],
+        fit_points: Sequence[Point2D | Point3D],
         layer: str = "0",
         closed: bool = False,
     ) -> str:
@@ -373,7 +396,7 @@ class ComAutoCADBackend(BackendInterface):
     @com_retry_backoff()
     def draw_hatch(
         self,
-        boundary_points: list[Point2D],
+        boundary_points: Sequence[Point2D],
         pattern: str = "ANSI31",
         scale: float = 1.0,
         angle: float = 0.0,
@@ -504,7 +527,7 @@ class ComAutoCADBackend(BackendInterface):
     @com_retry_backoff()
     def extrude_3d(
         self,
-        profile_points: list[Point2D],
+        profile_points: Sequence[Point2D],
         height: float,
         elevation: float = 0.0,
         layer: str = "A-WALL",

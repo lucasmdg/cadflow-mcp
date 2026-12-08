@@ -106,7 +106,7 @@ def render_dxf_document(
         msp = doc.modelspace()
 
         fig = plt.figure(figsize=(14, 9.5), dpi=dpi)
-        ax = fig.add_axes([0.02, 0.02, 0.96, 0.96])
+        ax = fig.add_axes((0.02, 0.02, 0.96, 0.96))
         fig.patch.set_facecolor(palette.background_hex)
         ax.set_facecolor(palette.background_hex)
 

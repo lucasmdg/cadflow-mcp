@@ -1,0 +1,32 @@
+id: wf_01_client_intake_iso19650
+name: Recepción de encargo -> CDE ISO 19650 -> Cajetín
+category: jefe_estudio
+mode: jefe_estudio
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: mcp_command
+  config: {}
+inputs: {}
+steps:
+- id: cde
+  action: tool.prj_iso19650_cde_scaffold
+  agent: Drafter
+  params:
+    label: ENCARGO_01
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: sheet
+  action: tool.cad_lay_sheet_a2_iso
+  agent: Drafter
+  params:
+    label: ENCARGO_01
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

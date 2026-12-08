@@ -1,0 +1,31 @@
+id: wf_56_acoustic_auditorium_design
+name: 'Acústica: Techo Fonoabsorbente + Anexo DB-HR'
+category: arquitecto
+mode: arquitecto
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: mcp_command
+  config: {}
+inputs: {}
+steps:
+- id: ceil
+  action: tool.bim_ceiling_grid_60x60
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: doc
+  action: tool.doc_anexo_acustica_hr
+  agent: Drafter
+  params:
+    label: AUDITORIO
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

@@ -1,0 +1,42 @@
+id: wf_23_shareable_3d_client_viewer
+name: 'Visualización: Exportar glTF + Visor Web 3D HTML autónomo'
+category: interiorista
+mode: interiorista
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: ui_button
+  config: {}
+inputs: {}
+steps:
+- id: box
+  action: tool.mec_solid_extrude_boss
+  agent: Drafter
+  params:
+    width: 5.0
+    depth: 4.0
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: glb
+  action: tool.viz_export_glb_pbr
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: htm
+  action: tool.viz_html_3d_viewer
+  agent: Drafter
+  params:
+    label: CLIENT_3D
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

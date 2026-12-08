@@ -1,0 +1,52 @@
+name: cadflow-mcp
+
+services:
+  studio:
+    build: .
+    image: ghcr.io/lucasmdg/cadflow-mcp:5.0.0
+    container_name: cadflow-studio
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - cadflow-workspace:/app/workspace_out
+    environment:
+      PYTHONUTF8: "1"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8765/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  mcp-http:
+    image: ghcr.io/lucasmdg/cadflow-mcp:5.0.0
+    container_name: cadflow-mcp-http
+    depends_on:
+      studio:
+        condition: service_started
+    command:
+      - uv
+      - run
+      - --no-sync
+      - cadflow
+      - serve
+      - --transport
+      - streamable-http
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8766"
+      - --backend
+      - dxf
+      - --profile
+      - lazy
+      - --api-key
+      - ${CADFLOW_API_KEY:-change-me-local-token}
+    ports:
+      - "127.0.0.1:8766:8766"
+    volumes:
+      - cadflow-workspace:/app/workspace_out
+    restart: unless-stopped
+
+volumes:
+  cadflow-workspace:

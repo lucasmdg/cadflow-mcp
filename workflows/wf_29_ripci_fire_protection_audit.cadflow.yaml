@@ -1,0 +1,43 @@
+id: wf_29_ripci_fire_protection_audit
+name: 'MEP: Cobertura BIEs 25mm + Rociadores + Extintores RIPCI'
+category: ingeniero_mep
+mode: ingeniero_mep
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: mcp_command
+  config: {}
+inputs: {}
+steps:
+- id: bie
+  action: tool.mep_ripci_bie_25mm
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: spr
+  action: tool.mep_ripci_sprinkler
+  agent: Drafter
+  params:
+    x: 3.0
+    y: 3.0
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: ext
+  action: tool.mep_ripci_extinguisher
+  agent: Drafter
+  params:
+    x: 6.0
+    y: 1.0
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

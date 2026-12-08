@@ -1,0 +1,53 @@
+id: wf_30_structural_fem_and_footings
+name: 'Estructuras: Solver FEM Viga + Pilar HA-25 + Zapata B500S'
+category: ingeniero_estructural
+mode: ingeniero_estructural
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: ui_button
+  config: {}
+inputs: {}
+steps:
+- id: fem
+  action: tool.str_fem_beam_euler
+  agent: Drafter
+  params:
+    width: 8.0
+    value: 14.0
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: col
+  action: tool.str_column_rc_axial
+  agent: Drafter
+  params:
+    value: 18.0
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: ftg
+  action: tool.str_footing_isolated
+  agent: Drafter
+  params:
+    width: 4.4
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: doc
+  action: tool.doc_anexo_estructuras
+  agent: Drafter
+  params:
+    label: CALC_EST
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

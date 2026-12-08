@@ -132,7 +132,7 @@ def timelapse_export(
         tw, th = target_size
         # Ensure even dimensions for video encoders
         tw, th = (tw // 2) * 2, (th // 2) * 2
-        fourcc = cv2.VideoWriter_fourcc(*"mp4v")
+        fourcc = cv2.VideoWriter.fourcc(*"mp4v")
         writer = cv2.VideoWriter(str(out), fourcc, float(eff_fps), (tw, th))
         try:
             for pil_f in frames:

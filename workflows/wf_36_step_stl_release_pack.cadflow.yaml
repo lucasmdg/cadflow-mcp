@@ -1,0 +1,48 @@
+id: wf_36_step_stl_release_pack
+name: 'Mecánica: Liberación de pieza 3D en STEP AP214 + STL + GD&T'
+category: ingeniero_mecanico
+mode: ingeniero_mecanico
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: git_event
+  config: {}
+inputs: {}
+steps:
+- id: ext
+  action: tool.mec_solid_extrude_boss
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: gdt
+  action: tool.mec_gdt_position_fcf
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: stp
+  action: tool.mec_export_step_ap214
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: stl
+  action: tool.mec_export_stl_mesh
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

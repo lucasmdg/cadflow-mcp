@@ -1,0 +1,41 @@
+id: wf_47_ite_iee_pathology_report
+name: 'Inspección ITE/IEE: Marcado de patologías + Informe + Coste'
+category: perito_tasador
+mode: perito_tasador
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: ui_button
+  config: {}
+inputs: {}
+steps:
+- id: pin
+  action: tool.qa_markup_pin_cad
+  agent: Drafter
+  params:
+    label: FISURA_FACHADA
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: cld
+  action: tool.cad_2d_revcloud_box
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: ite
+  action: tool.doc_ite_iee_inspeccion
+  agent: Drafter
+  params:
+    label: ITE_FINCA_14
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

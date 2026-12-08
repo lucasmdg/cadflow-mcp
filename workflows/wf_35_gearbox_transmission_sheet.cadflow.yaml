@@ -1,0 +1,43 @@
+id: wf_35_gearbox_transmission_sheet
+name: 'Mecánica: Tren de Engranajes ISO 53 + Chavetero + Masa'
+category: ingeniero_mecanico
+mode: ingeniero_mecanico
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: ui_button
+  config: {}
+inputs: {}
+steps:
+- id: g1
+  action: tool.mec_gear_spur_iso53
+  agent: Drafter
+  params:
+    count: 5
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: kw
+  action: tool.mec_keyway_din6885
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: mass
+  action: tool.mec_part_mass_steel
+  agent: Drafter
+  params:
+    width: 8.0
+    depth: 8.0
+    value: 2.5
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

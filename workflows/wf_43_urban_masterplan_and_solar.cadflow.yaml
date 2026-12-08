@@ -1,0 +1,41 @@
+id: wf_43_urban_masterplan_and_solar
+name: 'Urbanismo: Parque + Alumbrado + Aparcamiento PMR + Ficha'
+category: paisajismo_urbanismo
+mode: paisajismo_urbanismo
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: ui_button
+  config: {}
+inputs: {}
+steps:
+- id: park
+  action: tool.civ_parking_lot_pmr
+  agent: Drafter
+  params:
+    count: 6
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: grn
+  action: tool.civ_green_zone_irri
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: fic
+  action: tool.doc_ficha_urbanistica
+  agent: Drafter
+  params:
+    label: SECTOR_SUR
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

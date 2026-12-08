@@ -1,0 +1,40 @@
+id: wf_41_pid_diagram_and_mto
+name: 'Plantas P&ID: Simbología ISO 10628 + Colector + MTO'
+category: industrial_plantas_pid
+mode: industrial_plantas_pid
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: mcp_command
+  config: {}
+inputs: {}
+steps:
+- id: pid
+  action: tool.cad_2d_symbol_pid
+  agent: Drafter
+  params:
+    label: PID_PUMP_CENTRIF
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: hdr
+  action: tool.mep_plantroom_header
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: po
+  action: tool.bud_purchase_order
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

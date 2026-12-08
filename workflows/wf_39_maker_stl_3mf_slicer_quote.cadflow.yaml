@@ -1,0 +1,48 @@
+id: wf_39_maker_stl_3mf_slicer_quote
+name: 'Maker 3D: Verificación malla estanca + 3MF + Coste Filamento'
+category: maker_impresion3d
+mode: maker_impresion3d
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: ui_button
+  config: {}
+inputs: {}
+steps:
+- id: sol
+  action: tool.mec_solid_extrude_boss
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: wt
+  action: tool.cam_mesh_watertight
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: mf
+  action: tool.cam_export_3mf_pack
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: cost
+  action: tool.cam_3dprint_cost_est
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

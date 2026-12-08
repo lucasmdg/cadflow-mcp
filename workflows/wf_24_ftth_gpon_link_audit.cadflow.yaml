@@ -1,0 +1,43 @@
+id: wf_24_ftth_gpon_link_audit
+name: 'Telecom: Auditoría óptica FTTH/GPON 1:32 y canalización'
+category: ingeniero_telecom_ict
+mode: ingeniero_telecom_ict
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: mcp_command
+  config: {}
+inputs: {}
+steps:
+- id: gpon
+  action: tool.ict_gpon_splitter_loss
+  agent: Drafter
+  params:
+    width: 450.0
+    count: 4
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: fill
+  action: tool.ict_cat6a_conduit_fill
+  agent: Drafter
+  params:
+    count: 6
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: rule
+  action: rulepack.check
+  agent: Drafter
+  params:
+    rulepack: es_ict_rd346_2011
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

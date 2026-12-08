@@ -1,0 +1,51 @@
+id: wf_02_client_dwg_clean_pdf
+name: DWG cliente -> Limpieza ISO -> PDF -> Respuesta Email
+category: delineante_cad
+mode: delineante_cad
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: watched_folder
+  config: {}
+inputs: {}
+steps:
+- id: qa
+  action: qa.audit
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: sheet
+  action: tool.cad_lay_sheet_a3_iso
+  agent: Drafter
+  params:
+    label: CLEAN_DWG
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: pdf
+  action: export.pdf
+  agent: Drafter
+  params:
+    filename: dwg_limpio.pdf
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: mail
+  action: notify.email
+  agent: Drafter
+  params:
+    subject: Plano normalizado
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

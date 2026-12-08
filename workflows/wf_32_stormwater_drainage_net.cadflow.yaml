@@ -1,0 +1,42 @@
+id: wf_32_stormwater_drainage_net
+name: 'Civil: Hidrología Racional + Colector Pluvial + Cunetas'
+category: ingeniero_civil
+mode: ingeniero_civil
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: mcp_command
+  config: {}
+inputs: {}
+steps:
+- id: hyd
+  action: tool.civ_hydro_rational_q
+  agent: Drafter
+  params:
+    width: 80.0
+    depth: 50.0
+    value: 12.0
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: sew
+  action: tool.civ_sewer_manhole_run
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: sec
+  action: tool.civ_cross_section_typ
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

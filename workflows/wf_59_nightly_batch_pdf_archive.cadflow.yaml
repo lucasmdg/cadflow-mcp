@@ -1,0 +1,41 @@
+id: wf_59_nightly_batch_pdf_archive
+name: 'Lote Nocturno: Exportación SVG/PNG/PDF + Manifiesto Backup'
+category: delineante_cad
+mode: delineante_cad
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: cron
+  config: {}
+inputs: {}
+steps:
+- id: lay
+  action: tool.cad_lay_sheet_a3_iso
+  agent: Drafter
+  params:
+    label: NIGHT_BATCH
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: png
+  action: export.png
+  agent: Drafter
+  params:
+    filename: nightly.png
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: bak
+  action: tool.prj_backup_manifest
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

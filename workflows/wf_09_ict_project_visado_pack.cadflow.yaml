@@ -1,0 +1,52 @@
+id: wf_09_ict_project_visado_pack
+name: Proyecto ICT -> RITI/RITS -> Balance FO -> Visado COIT
+category: ingeniero_telecom_ict
+mode: ingeniero_telecom_ict
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: ui_button
+  config: {}
+inputs: {}
+steps:
+- id: ict
+  action: cad.preset
+  agent: Drafter
+  params:
+    preset: telecom_ict_building
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: fo
+  action: tool.ict_fiber_link_budget
+  agent: Drafter
+  params:
+    width: 85.0
+    count: 2
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: mem
+  action: tool.doc_ict_memoria_tec
+  agent: Drafter
+  params:
+    label: ICT_20V
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: vis
+  action: tool.prj_visado_checklist
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

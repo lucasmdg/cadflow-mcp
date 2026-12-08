@@ -1,0 +1,43 @@
+id: wf_60_ev_parking_fleet_electrif
+name: ' Flota VE: Parking PMR + Recarga ITC-BT-52 + Fotovoltaica'
+category: ingeniero_electrico
+mode: ingeniero_electrico
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: mcp_command
+  config: {}
+inputs: {}
+steps:
+- id: pk
+  action: tool.civ_parking_lot_pmr
+  agent: Drafter
+  params:
+    count: 8
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: ev
+  action: tool.elec_rebt_ev_itc52
+  agent: Drafter
+  params:
+    width: 30.0
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: pv
+  action: tool.elec_pv_rooftop_array
+  agent: Drafter
+  params:
+    width: 14.0
+    depth: 10.0
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

@@ -1,0 +1,27 @@
+id: mi_estudio
+title: "Modo Personalizado Estudio Técnico"
+group: custom
+tone: concise_executive
+max_catalog_tokens: 2600
+rulepacks:
+  - es_cte_sua_si
+  - iso_19650_128_7200
+tools:
+  - cad_lay_sheet_a2_iso
+  - bim_wall_ext_cavity
+  - bim_door_accessible
+  - bim_window_double_glz
+  - bim_stair_u_blondel
+  - bim_sua_turning_audit
+  - bim_ifc4_export_model
+  - bud_export_fiebdc_bc3
+  - bud_export_xlsx_formulas
+  - doc_cte_memoria_desc
+workflows:
+  - wf_01_client_intake_iso19650
+  - wf_04_plans_to_bc3_budget
+  - wf_05_month_end_cert_invoice
+prompts:
+  - "Prepara lámina A2 de estudio con cajetín corporativo y planta base."
+  - "Verifica accesibilidad CTE DB-SUA y genera cuadro de superficies."
+  - "Exporta presupuesto BC3 y factura Facturae del hito Básico."

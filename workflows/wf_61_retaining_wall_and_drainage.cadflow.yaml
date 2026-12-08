@@ -1,0 +1,39 @@
+id: wf_61_retaining_wall_and_drainage
+name: 'Obra Civil: Muro Contención HA + Drenaje + Movimiento Tierras'
+category: ingeniero_civil
+mode: ingeniero_civil
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: mcp_command
+  config: {}
+inputs: {}
+steps:
+- id: ret
+  action: tool.str_retaining_wall_chk
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: emb
+  action: tool.civ_retaining_embank
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: vol
+  action: tool.civ_earthwork_prismoid
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

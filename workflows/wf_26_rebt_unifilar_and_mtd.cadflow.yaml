@@ -1,0 +1,53 @@
+id: wf_26_rebt_unifilar_and_mtd
+name: 'Eléctrico: Unifilar 12C + Cortocircuito + Memoria MTD'
+category: ingeniero_electrico
+mode: ingeniero_electrico
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: ui_button
+  config: {}
+inputs: {}
+steps:
+- id: uni
+  action: cad.preset
+  agent: Drafter
+  params:
+    preset: electrical_unifilar_12c
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: icc
+  action: tool.elec_icc_short_circuit
+  agent: Drafter
+  params:
+    width: 18.0
+    value: 6.0
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: ear
+  action: tool.elec_earthing_picas
+  agent: Drafter
+  params:
+    count: 2
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: mtd
+  action: tool.doc_rebt_mtd_memoria
+  agent: Drafter
+  params:
+    label: MTD_BT
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

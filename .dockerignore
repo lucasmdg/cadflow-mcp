@@ -1,0 +1,12 @@
+.venv
+.git
+.mypy_cache
+.pytest_cache
+.ruff_cache
+**/__pycache__
+artifacts
+workspace_out
+docs/assets
+site
+*.dxf
+*.dwg

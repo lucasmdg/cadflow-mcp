@@ -1,0 +1,31 @@
+id: es_ict_rd346_2011
+country: ES
+standard: "RD 346/2011 — Reglamento regulador de las Infraestructuras Comunes de Telecomunicaciones (ICT)"
+version: "1.0.0"
+license: MIT
+disclaimer: "Verificación orientativa de predimensionado; no sustituye proyecto firmado por Ingeniero de Telecomunicación."
+rules:
+  - code: ICT-RITI-AREA
+    article: "Anexo III, Apdo. 5.2"
+    parameter: riti_area_m2
+    op: ">="
+    threshold: 2.0
+    unit: m2
+    severity: error
+    remediation: "Incrementar dimensiones interiores de RITI/RITS al menos a 2,00 x 1,00 x 2,30 m."
+  - code: ICT-TUBE-FILL
+    article: "Anexo III, Apdo. 4.3"
+    parameter: conduit_occupancy_pct
+    op: "<="
+    threshold: 50.0
+    unit: "%"
+    severity: error
+    remediation: "Aumentar diámetro comercial de tubo o desdoblar canalización para mantener ocupación <= 50% (recomendado <= 33%)."
+  - code: ICT-FO-ATTENUATION
+    article: "Anexo II — Red de Fibra Óptica"
+    parameter: fiber_link_loss_db
+    op: "<="
+    threshold: 2.0
+    unit: dB
+    severity: warning
+    remediation: "Revisar fusiones (<=0.15 dB) y conectores SC/APC (<=0.5 dB) en red interior de edificio."

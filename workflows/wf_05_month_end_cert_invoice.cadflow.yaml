@@ -1,0 +1,42 @@
+id: wf_05_month_end_cert_invoice
+name: Fin de mes -> Certificación -> Curva S 5D -> Facturae XML
+category: jefe_estudio
+mode: jefe_estudio
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: cron
+  config: {}
+inputs: {}
+steps:
+- id: cert
+  action: tool.bud_monthly_certif
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: gantt
+  action: tool.bud_gantt_cashflow_5d
+  agent: Drafter
+  params:
+    count: 12
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: inv
+  action: tool.prj_facturae_v322_xml
+  agent: Drafter
+  params:
+    count: 1
+    value: 35.0
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

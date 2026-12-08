@@ -22,6 +22,8 @@ htmlcov/
 
 # Temporary CAD / runtime workspaces
 workspace_out/
+artifacts/
+site/
 tmp_cad/
 *.bak
 *.dwl

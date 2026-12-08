@@ -1,0 +1,50 @@
+id: wf_03_ifc_ids_clash_bcf
+name: Modelo BIM -> IFC4 -> Validación IDS -> Clash -> BCF
+category: bim_manager
+mode: bim_manager
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: git_event
+  config: {}
+inputs: {}
+steps:
+- id: base
+  action: cad.preset
+  agent: Drafter
+  params:
+    preset: apartment_80m2
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: ifc
+  action: tool.bim_ifc4_export_model
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: clash
+  action: tool.bim_ifc_clash_detect
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: bcf
+  action: tool.qa_export_bcf21_zip
+  agent: Drafter
+  params:
+    label: IFC_COORD
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

@@ -74,7 +74,7 @@ def _extract_polylines_from_gray(
         arc_len = cv2.arcLength(cnt, False)
         if arc_len < 12.0:
             continue
-        is_closed = cv2.contourArea(cnt) > 36.0 and np.linalg.norm(cnt[0][0] - cnt[-1][0]) < 6.0
+        is_closed = bool(cv2.contourArea(cnt) > 36.0 and float(np.linalg.norm(cnt[0][0] - cnt[-1][0])) < 6.0)
         approx = cv2.approxPolyDP(cnt, max(0.5, float(simplify_epsilon)), is_closed)
         if len(approx) < 2:
             continue

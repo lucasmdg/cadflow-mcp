@@ -1,0 +1,52 @@
+CADFlow MCP
+Copyright (c) 2026 Lucas (lucasmdg) and CADFlow MCP contributors
+
+This product is licensed under the MIT License (see LICENSE).
+
+---------------------------------------------------------------------
+Third-party Python dependencies (installed via pip/uv, NOT vendored)
+---------------------------------------------------------------------
+- ezdxf (MIT)                 DXF read/write/audit and drawing add-on
+- matplotlib (PSF-based)      Rendering backend for PNG/SVG/PDF
+- numpy, scipy (BSD-3)        Numerical core
+- shapely (BSD-3)             2.5D clash detection, polygon ops
+- trimesh (MIT)               STL/OBJ/GLB/3MF mesh export
+- pyproj (MIT)                CRS transformations (EPSG)
+- networkx (BSD-3)            A* routing graph search
+- scikit-learn (BSD-3)        TF-IDF local normative RAG
+- opencv-python (Apache-2.0)  Vision, sketch-to-plan, timelapse
+- openpyxl (MIT)              XLSX with live formulas
+- Pillow (HPND)               Image I/O and golden checks
+- fastapi, starlette, uvicorn (MIT/BSD) Studio UI server
+- mcp (MIT)                   Model Context Protocol SDK
+- pydantic (MIT)              Typed DSL and validation
+- typer, rich (MIT)           CLI
+- pywin32 (PSF) [optional, Windows only] AutoCAD COM/ActiveX
+
+---------------------------------------------------------------------
+Optional external programs (LGPL/GPL isolation notice)
+---------------------------------------------------------------------
+CADFlow MCP never links, bundles or redistributes GPL/LGPL programs.
+When the user installs them independently, CADFlow invokes them only
+as separate processes through `safe_run_subprocess` (shell=False):
+
+- FreeCAD (LGPL-2.1+)         FreeCADCmd headless conversions
+- LibreDWG (GPL-3.0+)         dwg2dxf / dxf2dwg conversions
+- QGIS / GDAL (GPL-2.0+/MIT)  qgis_process geoprocessing
+- Blender (GPL-2.0+)          headless renders via CLI
+- ODA File Converter (proprietary freeware, separate license)
+
+Commercial software (Autodesk AutoCAD, Revit, Civil 3D, Inventor,
+Fusion, Navisworks, Autodesk Platform Services, Bentley, Trimble,
+Dassault, Nemetschek, etc.) are trademarks of their respective owners.
+CADFlow MCP is not affiliated with or endorsed by any of them. Their
+connectors are labelled honestly as `contract-tested` or
+`experimental` in docs/BACKEND_STATUS.md unless executed end-to-end.
+
+---------------------------------------------------------------------
+Normative documents
+---------------------------------------------------------------------
+CADFlow does NOT include or redistribute copyrighted normative texts
+(UNE, ISO, EN Eurocodes, CTE commentaries, municipal ordinances).
+Rulepacks encode only numeric thresholds and article references.
+The local RAG indexes exclusively documents provided by the user.

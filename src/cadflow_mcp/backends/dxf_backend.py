@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 import math
 import re
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
@@ -59,6 +60,7 @@ class DxfBackend(BackendInterface):
     """Cross-platform high-speed DXF R2018 engine for headless automation and rendering."""
 
     backend_name: str = "headless_dxf"
+    verification_tier = "verified"
 
     def __init__(self, units: UnitsName = "m") -> None:
         self._undo_stack: list[str] = []
@@ -291,7 +293,7 @@ class DxfBackend(BackendInterface):
 
     def draw_lwpolyline(
         self,
-        points: list[Point2D] | list[tuple[float, ...]],
+        points: Sequence[Point2D | tuple[float, ...]],
         closed: bool = False,
         layer: str = "0",
         elevation: float = 0.0,
@@ -364,7 +366,7 @@ class DxfBackend(BackendInterface):
 
     def draw_spline(
         self,
-        fit_points: list[Point2D | Point3D],
+        fit_points: Sequence[Point2D | Point3D],
         layer: str = "0",
         closed: bool = False,
     ) -> str:
@@ -377,7 +379,7 @@ class DxfBackend(BackendInterface):
 
     def draw_hatch(
         self,
-        boundary_points: list[Point2D],
+        boundary_points: Sequence[Point2D],
         pattern: str = "ANSI31",
         scale: float = 1.0,
         angle: float = 0.0,
@@ -678,7 +680,7 @@ class DxfBackend(BackendInterface):
 
     def extrude_3d(
         self,
-        profile_points: list[Point2D],
+        profile_points: Sequence[Point2D],
         height: float,
         elevation: float = 0.0,
         layer: str = "A-WALL",
@@ -694,7 +696,7 @@ class DxfBackend(BackendInterface):
         bottom_verts = [(x, y, z0) for x, y in pts]
         top_verts = [(x, y, z1) for x, y in pts]
         all_verts = bottom_verts + top_verts
-        faces: list[list[int]] = [
+        faces: list[Sequence[int]] = [
             list(range(n)),
             list(range(2 * n - 1, n - 1, -1)),
         ]
@@ -852,7 +854,8 @@ class DxfBackend(BackendInterface):
 
     def get_closed_polylines(self, layer_filter: str | None = None) -> list[dict[str, Any]]:
         results: list[dict[str, Any]] = []
-        for ent in self.msp.query("LWPOLYLINE"):
+        for raw_ent in self.msp.query("LWPOLYLINE"):
+            ent: Any = raw_ent
             lname = ent.dxf.get("layer", "0")
             if layer_filter and lname != layer_filter:
                 continue
@@ -876,7 +879,8 @@ class DxfBackend(BackendInterface):
 
     def get_linear_lengths_by_layer(self) -> dict[str, float]:
         lengths: dict[str, float] = {}
-        for ent in self.msp:
+        for raw_ent in self.msp:
+            ent: Any = raw_ent
             lname = ent.dxf.get("layer", "0")
             dtype = ent.dxftype()
             seg_len = 0.0
@@ -920,7 +924,8 @@ class DxfBackend(BackendInterface):
             max_y = max(max_y, y)
 
         total = 0
-        for ent in self.msp:
+        for raw_ent in self.msp:
+            ent: Any = raw_ent
             total += 1
             dtype = ent.dxftype()
             lname = ent.dxf.get("layer", "0")

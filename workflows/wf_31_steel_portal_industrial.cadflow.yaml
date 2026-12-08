@@ -1,0 +1,42 @@
+id: wf_31_steel_portal_industrial
+name: 'Estructuras: Nave Industrial Acero IPE 300 / HEB 260 + Cercha'
+category: ingeniero_estructural
+mode: ingeniero_estructural
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: mcp_command
+  config: {}
+inputs: {}
+steps:
+- id: tr
+  action: tool.str_truss_pratt_roof
+  agent: Drafter
+  params:
+    width: 6.0
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: ipe
+  action: tool.str_steel_ipe300_sec
+  agent: Drafter
+  params:
+    x: 25.0
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: heb
+  action: tool.str_steel_heb260_sec
+  agent: Drafter
+  params:
+    x: 30.0
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

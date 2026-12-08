@@ -1,0 +1,44 @@
+id: wf_07_survey_csv_to_earthwork
+name: Levantamiento Topográfico -> TIN Curvas -> Cubicación Tierras
+category: ingeniero_civil
+mode: ingeniero_civil
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: watched_folder
+  config: {}
+inputs: {}
+steps:
+- id: topo
+  action: tool.civ_topo_contour_map
+  agent: Drafter
+  params:
+    width: 6.0
+    depth: 5.0
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: vol
+  action: tool.civ_earthwork_prismoid
+  agent: Drafter
+  params:
+    width: 8.0
+    depth: 6.0
+    value: 25.0
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: geo
+  action: tool.civ_geojson_export
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

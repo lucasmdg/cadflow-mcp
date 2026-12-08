@@ -1,0 +1,40 @@
+id: wf_04_plans_to_bc3_budget
+name: Planos -> Mediciones -> FIEBDC-3 BC3 -> XLSX -> Oferta
+category: jefe_obra_presupuestos
+mode: jefe_obra_presupuestos
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: ui_button
+  config: {}
+inputs: {}
+steps:
+- id: plan
+  action: cad.preset
+  agent: Drafter
+  params:
+    preset: apartment_80m2
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: bc3
+  action: tool.bud_export_fiebdc_bc3
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: xlsx
+  action: tool.bud_export_xlsx_formulas
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

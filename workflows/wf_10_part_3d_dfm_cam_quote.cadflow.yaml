@@ -1,0 +1,49 @@
+id: wf_10_part_3d_dfm_cam_quote
+name: Pieza 3D -> Auditoría DFM -> G-code + STL -> Presupuesto Taller
+category: ingeniero_mecanico
+mode: ingeniero_mecanico
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: mcp_command
+  config: {}
+inputs: {}
+steps:
+- id: cnc
+  action: tool.cam_cnc_front_panel
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: dfm
+  action: tool.mec_dfm_wall_audit
+  agent: Drafter
+  params:
+    width: 2.5
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: gc
+  action: tool.cam_gcode_25d_mill
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: stl
+  action: tool.mec_export_stl_mesh
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

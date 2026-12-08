@@ -1,0 +1,39 @@
+id: wf_34_scan_to_bim_floorplan
+name: 'Topografía: Replanteo COGO + Modelo IFC4 de levantamiento'
+category: topografo_gis
+mode: topografo_gis
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: watched_folder
+  config: {}
+inputs: {}
+steps:
+- id: cogo
+  action: tool.civ_cogo_stakeout_pts
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: wall
+  action: tool.bim_wall_ext_cavity
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: ifc
+  action: tool.bim_ifc4_export_model
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

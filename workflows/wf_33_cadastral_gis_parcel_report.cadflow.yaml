@@ -1,0 +1,39 @@
+id: wf_33_cadastral_gis_parcel_report
+name: 'Topografía/GIS: Conversión UTM ETRS89 + Parcelario GeoJSON'
+category: topografo_gis
+mode: topografo_gis
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: mcp_command
+  config: {}
+inputs: {}
+steps:
+- id: crs
+  action: tool.civ_crs_utm30_to_wgs84
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: sub
+  action: tool.civ_parcel_subdivision
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: geo
+  action: tool.civ_geojson_export
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

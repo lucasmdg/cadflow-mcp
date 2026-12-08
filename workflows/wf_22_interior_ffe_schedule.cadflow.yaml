@@ -1,0 +1,42 @@
+id: wf_22_interior_ffe_schedule
+name: 'Interiorista: Mobiliario + Iluminación Lux + Pedido FF&E'
+category: interiorista
+mode: interiorista
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: ui_button
+  config: {}
+inputs: {}
+steps:
+- id: sym
+  action: tool.cad_2d_symbol_arch
+  agent: Drafter
+  params:
+    label: SOFA_3SEAT
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: lux
+  action: tool.elec_lumen_une12464
+  agent: Drafter
+  params:
+    width: 7.0
+    depth: 5.0
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: po
+  action: tool.bud_purchase_order
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

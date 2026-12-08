@@ -1,0 +1,40 @@
+id: wf_14_student_self_practice
+name: 'Alumno: Práctica autónoma con pre-chequeo ISO 128'
+category: alumno
+mode: alumno
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: mcp_command
+  config: {}
+inputs: {}
+steps:
+- id: pol
+  action: tool.cad_2d_polygon_reg
+  agent: Drafter
+  params:
+    count: 6
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: dim
+  action: tool.cad_2d_dim_chain_x
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: qa
+  action: tool.qa_text_legibility
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

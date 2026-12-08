@@ -1,0 +1,61 @@
+id: wf_62_full_studio_commission_e2e
+name: 'Ciclo Completo Estudio: Encargo -> BIM -> BC3 -> QA -> Facturae'
+category: jefe_estudio
+mode: jefe_estudio
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: ui_button
+  config: {}
+inputs: {}
+steps:
+- id: cde
+  action: tool.prj_iso19650_cde_scaffold
+  agent: Drafter
+  params:
+    label: STUDIO_E2E
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: apt
+  action: cad.preset
+  agent: Drafter
+  params:
+    preset: apartment_80m2
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: bc3
+  action: tool.bud_export_fiebdc_bc3
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: qa
+  action: tool.qa_health_score_100
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: inv
+  action: tool.prj_facturae_v322_xml
+  agent: Drafter
+  params:
+    count: 62
+    value: 40.0
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

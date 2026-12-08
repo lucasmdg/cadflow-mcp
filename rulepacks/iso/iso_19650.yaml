@@ -1,0 +1,23 @@
+id: iso_19650_128_7200
+country: INTL
+standard: "ISO 19650 (BIM CDE) · ISO 128 (Technical Drawings) · ISO 7200 (Title Blocks)"
+version: "1.0.0"
+license: MIT
+disclaimer: "Control de calidad documental interno (QA/QC)."
+rules:
+  - code: ISO-LAYER0-CLEAN
+    article: "ISO 13567 Layer Classification"
+    parameter: layer_0_entities
+    op: "=="
+    threshold: 0
+    unit: count
+    severity: warning
+    remediation: "Reasignar todas las entidades de la capa '0' a su disciplina normalizada (A-*, S-*, M-*, E-*)."
+  - code: ISO-7200-TITLEBLOCK
+    article: "UNE-EN ISO 7200 Cláusula 5"
+    parameter: has_title_block
+    op: "=="
+    threshold: 1
+    unit: flag
+    severity: error
+    remediation: "Insertar cajetín normalizado en capa T-TITLE con autor, proyecto, escala, fecha y código de plano."

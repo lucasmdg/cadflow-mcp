@@ -1,0 +1,39 @@
+id: wf_44_agricultural_irrigation_gis
+name: 'Agrícola: Parcela UTM + Bombeo Solar FV + GeoJSON'
+category: agricola_forestal
+mode: agricola_forestal
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: mcp_command
+  config: {}
+inputs: {}
+steps:
+- id: agr
+  action: tool.civ_agricultural_plot
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: pv
+  action: tool.elec_pv_rooftop_array
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: geo
+  action: tool.civ_geojson_export
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

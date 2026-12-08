@@ -1,0 +1,23 @@
+[Unit]
+Description=CADFlow MCP Studio UI + Streamable HTTP MCP server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=cadflow
+Group=cadflow
+WorkingDirectory=/opt/cadflow-mcp
+Environment=PYTHONUTF8=1
+EnvironmentFile=-/etc/cadflow/cadflow.env
+ExecStart=/opt/cadflow-mcp/.venv/bin/cadflow serve --transport streamable-http --host 127.0.0.1 --port 8766 --backend dxf --profile lazy --ui --ui-port 8765 --api-key ${CADFLOW_API_KEY}
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/cadflow-mcp/workspace_out /opt/cadflow-mcp/artifacts
+
+[Install]
+WantedBy=multi-user.target

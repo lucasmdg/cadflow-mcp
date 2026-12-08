@@ -1,0 +1,45 @@
+id: wf_28_mep_coordinated_routing
+name: 'MEP: Climatización HVAC + Agua HS4 + Saneamiento HS5'
+category: ingeniero_mep
+mode: ingeniero_mep
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: mcp_command
+  config: {}
+inputs: {}
+steps:
+- id: load
+  action: tool.mep_hvac_thermal_load
+  agent: Drafter
+  params:
+    width: 10.0
+    depth: 8.0
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: duct
+  action: tool.mep_hvac_supply_duct
+  agent: Drafter
+  params:
+    width: 8.0
+    depth: 5.0
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: wat
+  action: tool.mep_hs4_cold_water_dn
+  agent: Drafter
+  params:
+    count: 6
+    value: 5.0
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

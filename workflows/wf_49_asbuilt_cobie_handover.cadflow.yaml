@@ -1,0 +1,41 @@
+id: wf_49_asbuilt_cobie_handover
+name: 'FM As-Built: IFC4 + Inventario COBie + Libro del Edificio'
+category: facility_management
+mode: facility_management
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: mcp_command
+  config: {}
+inputs: {}
+steps:
+- id: ifc
+  action: tool.bim_ifc4_export_model
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: cob
+  action: tool.doc_cobie_asset_sheet
+  agent: Drafter
+  params:
+    label: FM_HANDOVER
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: lib
+  action: tool.doc_libro_edificio
+  agent: Drafter
+  params:
+    label: FM_HANDOVER
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

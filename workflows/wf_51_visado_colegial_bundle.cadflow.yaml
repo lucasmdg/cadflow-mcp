@@ -1,0 +1,41 @@
+id: wf_51_visado_colegial_bundle
+name: 'Visado Colegial: Gate QA >=85 + Firma Bandeja + Sello SHA-256'
+category: administracion_tramitacion
+mode: administracion_tramitacion
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: ui_button
+  config: {}
+inputs: {}
+steps:
+- id: gate
+  action: tool.qa_signoff_gate_chk
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: sub
+  action: approval.submit
+  agent: Drafter
+  params:
+    deliverable_id: VIS-001
+    title: Proyecto Ejecución
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: seal
+  action: tool.prj_deliverable_seal
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false

@@ -30,12 +30,13 @@ def cadflow_plugin(
     def decorator(func: Callable[..., Any]) -> Callable[..., Any]:
         tool_name = name or func.__name__
         tool_desc = description or (func.__doc__ or f"CADFlow custom plugin: {tool_name}").strip()
-        func._cadflow_plugin_meta = tool_name, tool_desc
+        func._cadflow_plugin_meta = (tool_name, tool_desc)  # type: ignore[attr-defined]
+        code_obj = getattr(func, "__code__", None)
         PLUGIN_REGISTRY[tool_name] = RegisteredPlugin(
             name=tool_name,
             description=tool_desc,
             func=func,
-            source_file=getattr(func, "__code__", None).co_filename if hasattr(func, "__code__") else "dynamic",
+            source_file=str(code_obj.co_filename) if code_obj is not None else "dynamic",
         )
         return func
 

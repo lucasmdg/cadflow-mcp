@@ -1,0 +1,31 @@
+id: wf_16_forensic_similarity_audit
+name: 'Profesor: Auditoría forense RGPD de entregas en lote'
+category: profesor
+mode: profesor
+version: 1.0.0
+approved_to_activate: true
+token_budget: 12000
+triggers:
+- type: ui_button
+  config: {}
+inputs: {}
+steps:
+- id: qa
+  action: tool.qa_fidelity_roundtrip
+  agent: Drafter
+  params: {}
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
+- id: doc
+  action: tool.doc_acta_recepcion
+  agent: Drafter
+  params:
+    label: ACTA_FORENSE
+  when: null
+  foreach: null
+  retries: 1
+  timeout_s: 30.0
+  requires_approval: false
