@@ -1,818 +1,1099 @@
 <!DOCTYPE html>
-<html lang="en" data-mode="dark">
+<html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CADFlow Studio — Swiss Technical Precision MCP Console</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <title>CADFLOW STUDIO — Universal CAD/BIM/GIS/3D &amp; Automation OS v5.0</title>
   <style>
-    :root, [data-mode="dark"] {
-      --bg-canvas: #09090B;
-      --bg-surface: #0E0E11;
-      --bg-elevated: #141418;
-      --bg-hover: #1C1C22;
-      --border-hairline: #232329;
-      --border-subtle: #1A1A1F;
-      --text-primary: #FAFAFA;
+    :root {
+      --bg: #09090B;
+      --surface: #121215;
+      --surface-2: #18181C;
+      --border: #242429;
+      --text: #FAFAFA;
       --text-secondary: #A1A1AA;
-      --text-muted: #63636E;
-      --accent-cyan: #22D3EE;
-      --accent-cyan-dim: rgba(34, 211, 238, 0.09);
-      --alert-amber: #F59E0B;
-      --alert-amber-dim: rgba(245, 158, 11, 0.10);
-      --status-ok: #10B981;
-      --viewport-bg: #09090B;
-      --fiducial: #27272F;
+      --text-muted: #71717A;
+      --accent: #3B82F6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --emerald: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --red: #EF4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
-
-    [data-mode="light"] {
-      --bg-canvas: #FAFAFA;
-      --bg-surface: #FFFFFF;
-      --bg-elevated: #F4F4F6;
-      --bg-hover: #ECECEF;
-      --border-hairline: #E4E4E7;
-      --border-subtle: #EFEFF2;
-      --text-primary: #09090B;
-      --text-secondary: #52525B;
-      --text-muted: #8E8E98;
-      --accent-cyan: #0284C7;
-      --accent-cyan-dim: rgba(2, 132, 199, 0.08);
-      --alert-amber: #D97706;
-      --alert-amber-dim: rgba(217, 119, 6, 0.08);
-      --status-ok: #059669;
-      --viewport-bg: #FAFAFA;
-      --fiducial: #D4D4D8;
+    html[data-theme="light"] {
+      --bg: #FAFAFA;
+      --surface: #FFFFFF;
+      --surface-2: #F4F4F5;
+      --border: #E4E4E7;
+      --text: #09090B;
+      --text-secondary: #3F3F46;
+      --text-muted: #71717A;
+      --accent: #2563EB;
+      --accent-soft: rgba(37, 99, 235, 0.10);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background-color: var(--bg-canvas);
-      color: var(--text-primary);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 12.5px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 13px;
       line-height: 1.45;
       height: 100vh;
-      overflow: hidden;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
       -webkit-font-smoothing: antialiased;
     }
-
-    .mono {
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-feature-settings: "tnum" 1, "zero" 1;
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 12px;
+      color: var(--text);
     }
+    code, .mono { font-family: var(--font-mono); }
 
-    /* Ultra-Clean Dieter Rams Top Header */
-    header {
-      height: 46px;
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border-hairline);
+    /* Top Header */
+    header.topbar {
+      height: 48px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 16px;
       flex-shrink: 0;
     }
-
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      font-size: 12.5px;
     }
-
     .brand-mark {
-      width: 18px;
-      height: 18px;
-      border: 1px solid var(--text-primary);
+      width: 20px;
+      height: 20px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
       display: grid;
       place-items: center;
+      border-radius: 4px;
     }
-
-    .brand-mark::after {
-      content: "";
-      width: 6px;
-      height: 6px;
-      background: var(--accent-cyan);
-    }
-
-    .brand-title {
-      font-weight: 600;
-      font-size: 12px;
-      letter-spacing: 0.10em;
-    }
-
-    .divider-v {
-      width: 1px;
-      height: 16px;
-      background: var(--border-hairline);
-      margin: 0 2px;
-    }
-
-    .badge {
-      font-size: 9.5px;
-      padding: 2px 7px;
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-elevated);
-      color: var(--text-secondary);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .badge-live {
-      border-color: var(--accent-cyan);
-      color: var(--accent-cyan);
-      background: var(--accent-cyan-dim);
+    .status-pill {
       display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .pulse-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--accent-cyan);
-      animation: pulse 2.4s infinite ease-in-out;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.25; }
-    }
-
-    .toolbar {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .seg-group {
-      display: inline-flex;
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-canvas);
-      padding: 1px;
-      gap: 1px;
-    }
-
-    .seg-group button {
-      border: none;
-      background: transparent;
-      padding: 4px 9px;
-      font-size: 10.5px;
-      color: var(--text-secondary);
-    }
-
-    .seg-group button:hover {
-      color: var(--text-primary);
-      background: var(--bg-hover);
-    }
-
-    .seg-group button.active {
-      background: var(--bg-elevated);
-      color: var(--accent-cyan);
-      box-shadow: inset 0 -1px 0 var(--accent-cyan);
-    }
-
-    button, .btn {
-      background: var(--bg-elevated);
-      color: var(--text-secondary);
-      border: 1px solid var(--border-hairline);
-      padding: 4px 9px;
-      font-size: 10.5px;
-      font-family: inherit;
-      font-weight: 500;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.14s ease;
-    }
-
-    button:hover, .btn:hover {
-      border-color: var(--accent-cyan);
-      color: var(--text-primary);
-      background: var(--bg-hover);
-    }
-
-    /* Main Precision Grid */
-    main {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1fr 370px;
-      grid-template-rows: 1fr 206px;
-      min-height: 0;
-    }
-
-    .panel-header {
-      height: 34px;
-      padding: 0 14px;
-      border-bottom: 1px solid var(--border-hairline);
-      background: var(--bg-surface);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: var(--text-muted);
-      flex-shrink: 0;
-    }
-
-    .panel-header strong {
-      color: var(--text-secondary);
-      font-weight: 500;
-    }
-
-    /* 01 // Interactive Viewport */
-    .viewport-panel {
-      grid-column: 1 / 2;
-      grid-row: 1 / 2;
-      position: relative;
-      background: var(--viewport-bg);
-      border-right: 1px solid var(--border-hairline);
-      border-bottom: 1px solid var(--border-hairline);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .layer-bar {
-      height: 30px;
-      padding: 0 14px;
-      border-bottom: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
-      display: flex;
       align-items: center;
       gap: 6px;
-      overflow-x: auto;
-      flex-shrink: 0;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      background: var(--surface-2);
     }
-
-    .layer-pill {
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      font-size: 9.5px;
-      padding: 2px 7px;
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-canvas);
-      color: var(--text-secondary);
-      white-space: nowrap;
+      gap: 6px;
+      font-weight: 500;
+      transition: border-color 120ms ease, background 120ms ease;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-emerald {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #052E16;
+      font-weight: 600;
     }
 
-    .layer-swatch {
-      width: 6px;
-      height: 6px;
-      border-radius: 1px;
-    }
-
-    .viewport-stage {
+    /* Main Workspace Layout */
+    .shell {
       flex: 1;
-      position: relative;
-      overflow: hidden;
-      cursor: grab;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .viewport-stage:active {
-      cursor: grabbing;
-    }
-
-    /* Leica / Swiss Technical Corner Fiducials */
-    .fiducial {
-      position: absolute;
-      width: 12px;
-      height: 12px;
-      pointer-events: none;
-      opacity: 0.7;
-    }
-    .fid-tl { top: 12px; left: 14px; border-top: 1px solid var(--fiducial); border-left: 1px solid var(--fiducial); }
-    .fid-tr { top: 12px; right: 14px; border-top: 1px solid var(--fiducial); border-right: 1px solid var(--fiducial); }
-    .fid-bl { bottom: 44px; left: 14px; border-bottom: 1px solid var(--fiducial); border-left: 1px solid var(--fiducial); }
-    .fid-br { bottom: 44px; right: 14px; border-bottom: 1px solid var(--fiducial); border-right: 1px solid var(--fiducial); }
-
-    #svgContainer {
-      transform-origin: center center;
-      transition: transform 0.06s linear;
-      width: 95%;
-      height: 95%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    #svgContainer svg {
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
-      height: auto;
-      display: block;
-    }
-
-    .viewport-hud {
-      position: absolute;
-      bottom: 10px;
-      left: 14px;
-      right: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      pointer-events: none;
-    }
-
-    .hud-pill {
-      pointer-events: auto;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      padding: 3px 9px;
-      font-size: 10px;
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* 03 // Engineering KPIs */
-    .kpi-panel {
-      grid-column: 1 / 2;
-      grid-row: 2 / 3;
-      background: var(--bg-surface);
-      border-right: 1px solid var(--border-hairline);
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-    }
-
-    .kpi-grid {
-      padding: 12px 14px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      flex: 1;
-      align-content: start;
+      grid-template-columns: 228px 1fr;
+      overflow: hidden;
     }
-
-    .kpi-card {
-      background: var(--bg-canvas);
-      border: 1px solid var(--border-hairline);
-      padding: 12px 14px;
+    nav.sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 10px 8px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      min-height: 108px;
-      position: relative;
+      gap: 2px;
     }
-
-    .kpi-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 24px;
-      height: 1px;
-      background: var(--accent-cyan);
-    }
-
-    .kpi-label {
-      font-size: 9.5px;
+    .nav-section {
+      font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--text-muted);
-    }
-
-    .kpi-value {
-      font-size: 20px;
+      padding: 10px 10px 4px;
       font-weight: 600;
-      color: var(--text-primary);
-      letter-spacing: -0.02em;
-      margin: 6px 0 4px 0;
     }
-
-    .kpi-sub {
-      font-size: 10px;
-      color: var(--accent-cyan);
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      padding: 6px 10px;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      font-size: 12px;
     }
-
-    .alert-strip {
-      margin: 0 14px 10px 14px;
-      padding: 5px 10px;
-      border: 1px solid var(--alert-amber);
-      background: var(--alert-amber-dim);
-      color: var(--alert-amber);
-      font-size: 10.5px;
-      display: none;
+    .nav-btn:hover { background: var(--surface-2); color: var(--text); }
+    .nav-btn.active {
+      background: var(--accent-soft);
+      border-color: rgba(59, 130, 246, 0.35);
+      color: var(--text);
+      font-weight: 600;
     }
-
-    /* Right Column: Telemetry + Media */
-    .sidebar-panel {
-      grid-column: 2 / 3;
-      grid-row: 1 / 3;
-      background: var(--bg-surface);
-      display: grid;
-      grid-template-rows: 1fr 206px;
-      min-height: 0;
-    }
-
-    .activity-section {
-      border-bottom: 1px solid var(--border-hairline);
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-    }
-
-    .stream-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 8px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .stream-item {
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-canvas);
-      padding: 7px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .stream-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .tool-name {
-      font-weight: 500;
-      color: var(--text-primary);
-      font-size: 11px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .dot-ok { width: 5px; height: 5px; background: var(--status-ok); display: inline-block; }
-    .dot-err { width: 5px; height: 5px; background: var(--alert-amber); display: inline-block; }
-
-    .latency { font-size: 10px; color: var(--accent-cyan); }
-
-    .tool-params {
+    .nav-num {
+      font-family: var(--font-mono);
       font-size: 10px;
       color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    .lat-bar-bg {
-      height: 2px;
-      width: 100%;
-      background: var(--border-subtle);
-      overflow: hidden;
-    }
-
-    .lat-bar-fill {
-      height: 100%;
-      background: var(--accent-cyan);
-      opacity: 0.65;
-    }
-
-    /* Media Gallery */
-    .media-section {
+    /* View Content Container */
+    main.workspace {
+      overflow-y: auto;
+      padding: 18px 22px;
       display: flex;
       flex-direction: column;
-      min-height: 0;
+      gap: 16px;
     }
+    .view-panel { display: none; flex-direction: column; gap: 16px; }
+    .view-panel.active { display: flex; }
 
-    .media-body {
-      flex: 1;
-      padding: 10px 12px;
+    .view-header {
       display: flex;
-      gap: 10px;
-      align-items: center;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .view-header h1 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+    .view-header p { color: var(--text-secondary); font-size: 12.5px; margin-top: 3px; }
+
+    /* Cards & Grids */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+    }
+    .kpi-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-val { font-family: var(--font-mono); font-size: 20px; font-weight: 600; margin-top: 4px; }
+    .kpi-sub { font-size: 11px; color: var(--text-secondary); margin-top: 3px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .tier-verified { background: var(--emerald-soft); color: var(--emerald); border-color: rgba(16,185,129,0.3); }
+    .tier-contract-tested { background: var(--accent-soft); color: var(--accent); border-color: rgba(59,130,246,0.3); }
+    .tier-experimental { background: var(--amber-soft); color: var(--amber); border-color: rgba(245,158,11,0.3); }
+    .tier-locked { background: var(--red-soft); color: var(--red); border-color: rgba(239,68,68,0.3); }
+
+    /* Tables */
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table.data-table th, table.data-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    table.data-table th {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      background: var(--surface-2);
     }
 
-    .media-preview-box {
-      width: 158px;
-      height: 126px;
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-canvas);
+    /* Viewport Canvas */
+    .viewport-stage {
+      background: #070709;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      min-height: 410px;
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+    }
+    html[data-theme="light"] .viewport-stage { background: #F8FAFC; }
+    .viewport-stage img, .viewport-stage svg { max-width: 100%; max-height: 420px; }
+    #canvas3d { width: 100%; height: 410px; display: none; }
+
+    /* Footer Disclaimer */
+    footer.disclaimer-bar {
+      height: 28px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
       flex-shrink: 0;
     }
 
-    .media-preview-box img, .media-preview-box video {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
+    /* Command Palette Modal (Ctrl/Cmd+K) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 10vh;
+      z-index: 100;
     }
-
-    .media-meta {
-      flex: 1;
+    .modal-backdrop.open { display: flex; }
+    .palette-box {
+      width: 540px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0,0,0,0.45);
+    }
+    .palette-input {
+      width: 100%;
+      padding: 12px 14px;
+      background: var(--surface-2);
+      border: none;
+      border-bottom: 1px solid var(--border);
+      outline: none;
+      font-size: 13px;
+    }
+    .palette-list { max-height: 300px; overflow-y: auto; padding: 6px; }
+    .palette-item {
+      padding: 8px 10px;
+      border-radius: 5px;
+      cursor: pointer;
       display: flex;
-      flex-direction: column;
-      gap: 5px;
-      min-width: 0;
+      justify-content: space-between;
+    }
+    .palette-item:hover { background: var(--accent-soft); }
+    input.text-in, select.sel-in, textarea.area-in {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 6px 9px;
+      outline: none;
+    }
+    pre.code-block {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      overflow-x: auto;
+      max-height: 240px;
     }
   </style>
 </head>
 <body>
-  <header>
+  <header class="topbar" role="banner">
     <div class="brand">
-      <div class="brand-mark"></div>
-      <span class="brand-title">CADFLOW STUDIO</span>
-      <span class="divider-v"></span>
-      <span class="badge mono" id="backendBadge">HEADLESS_DXF</span>
-      <span class="badge badge-live mono"><span class="pulse-dot"></span><span id="wsStatus">MCP SYNC</span></span>
-    </div>
-
-    <div class="toolbar">
-      <div class="seg-group">
-        <button onclick="runPreset('apartment')">Villa + BOM</button>
-        <button onclick="runPreset('topography')">Topo + Solar</button>
-        <button onclick="runPreset('truss')">Truss + FEM</button>
-        <button onclick="runPreset('steel')">Steel IPE/HEB</button>
-        <button onclick="runPreset('gear')">ISO Gear</button>
-        <button onclick="runPreset('cnc')">CNC Plate</button>
-        <button onclick="runPreset('voronoi')">Voronoi</button>
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="1.5" y="1.5" width="9" height="9" />
+          <line x1="1.5" y1="6" x2="10.5" y2="6" />
+          <line x1="6" y1="1.5" x2="6" y2="10.5" />
+        </svg>
       </div>
-      <span class="divider-v"></span>
-      <button id="modeToggleBtn" onclick="toggleUIMode()" class="mono">◐ THEME</button>
+      <span>CADFLOW STUDIO</span>
+      <span class="status-pill"><span class="dot"></span><span id="hdr-backend">Headless Pro DXF v5.0.0</span></span>
+      <span class="status-pill" id="hdr-mode-pill">MODO: ARQUITECTO</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn" onclick="openPalette()" aria-label="Abrir paleta de comandos Ctrl+K">
+        <span>Comandos</span><code style="color:var(--text-muted)">Ctrl+K</code>
+      </button>
+      <select class="sel-in" id="lang-switcher" aria-label="Selector de idioma" onchange="switchLang(this.value)">
+        <option value="es">ES — Español</option>
+        <option value="en">EN — English</option>
+        <option value="gl">GL — Galego</option>
+      </select>
+      <button class="btn" id="theme-btn" onclick="toggleTheme()" aria-label="Cambiar tema claro u oscuro">Tema Claro/Oscuro</button>
+      <a class="btn btn-primary" href="/api/export/dxf" style="text-decoration:none">Exportar DXF</a>
+      <a class="btn" href="/api/export/ifc" style="text-decoration:none">IFC4</a>
+      <a class="btn" href="/api/export/bc3" style="text-decoration:none">BC3</a>
     </div>
   </header>
 
-  <main>
-    <section class="viewport-panel">
-      <div class="panel-header">
-        <span><strong>01</strong> // VECTOR CAD VIEWPORT</span>
-        <div class="toolbar">
-          <div class="seg-group">
-            <button id="themeDarkBtn" class="active" onclick="setRenderTheme('dark_blueprint')">Dark Blueprint</button>
-            <button id="themePaperBtn" onclick="setRenderTheme('swiss_paper')">Swiss Paper</button>
-            <button id="themeMonoBtn" onclick="setRenderTheme('monochrome_ink')">Mono Ink</button>
+  <div class="shell">
+    <nav class="sidebar" aria-label="Navegación principal de CADFlow Studio">
+      <div class="nav-section">Núcleo &amp; Visor</div>
+      <button class="nav-btn active" data-view="viewer" onclick="selectView('viewer')"><span>Visor 2D/3D &amp; Capas</span><span class="nav-num">01</span></button>
+      <button class="nav-btn" data-view="onboarding" onclick="selectView('onboarding')"><span>Inicio en 60 Segundos</span><span class="nav-num">02</span></button>
+      <button class="nav-btn" data-view="services" onclick="selectView('services')"><span>Servicios Conectados</span><span class="nav-num">03</span></button>
+      <button class="nav-btn" data-view="modes" onclick="selectView('modes')"><span>28 Modos Profesión</span><span class="nav-num">04</span></button>
+
+      <div class="nav-section">Automatización &amp; Estudio</div>
+      <button class="nav-btn" data-view="workflows" onclick="selectView('workflows')"><span>Constructor Workflows</span><span class="nav-num">05</span></button>
+      <button class="nav-btn" data-view="approvals" onclick="selectView('approvals')"><span>Bandeja Aprobaciones</span><span class="nav-num">06</span></button>
+      <button class="nav-btn" data-view="projects" onclick="selectView('projects')"><span>Proyectos &amp; Facturae</span><span class="nav-num">07</span></button>
+      <button class="nav-btn" data-view="compliance" onclick="selectView('compliance')"><span>Auditoría Normativa</span><span class="nav-num">08</span></button>
+      <button class="nav-btn" data-view="field" onclick="selectView('field')"><span>Modo Obra (Campo)</span><span class="nav-num">09</span></button>
+
+      <div class="nav-section">Docencia &amp; Rendimiento</div>
+      <button class="nav-btn" data-view="classroom" onclick="selectView('classroom')"><span>Aula Docente &amp; Tutor</span><span class="nav-num">10</span></button>
+      <button class="nav-btn" data-view="tokens" onclick="selectView('tokens')"><span>Monitor de Tokens</span><span class="nav-num">11</span></button>
+
+      <div class="nav-section">Ecosistema MCP</div>
+      <button class="nav-btn" data-view="clients" onclick="selectView('clients')"><span>12 Clientes MCP</span><span class="nav-num">12</span></button>
+      <button class="nav-btn" data-view="tools" onclick="selectView('tools')"><span>Explorador 300+ Tools</span><span class="nav-num">13</span></button>
+      <button class="nav-btn" data-view="marketplace" onclick="selectView('marketplace')"><span>Marketplace Local</span><span class="nav-num">14</span></button>
+      <button class="nav-btn" data-view="help" onclick="selectView('help')"><span>Cookbook &amp; Doctor</span><span class="nav-num">15</span></button>
+    </nav>
+
+    <main class="workspace" id="main-workspace" aria-label="Panel de trabajo activo">
+      <!-- 01 VIEWER -->
+      <section class="view-panel active" id="view-viewer">
+        <div class="view-header">
+          <div>
+            <h1 id="i18n-viewer-title">Visor Técnico 2D/3D, Secciones y Comparador Antes/Después</h1>
+            <p>Geometría vectorial en tiempo real sincronizada por WebSocket con cualquier cliente MCP.</p>
           </div>
-          <span class="divider-v"></span>
-          <a class="btn mono" id="dlDxf" href="/api/export/dxf?theme=dark_blueprint">DXF</a>
-          <a class="btn mono" id="dlSvg" href="/api/export/svg?theme=dark_blueprint">SVG</a>
-          <a class="btn mono" id="dlPng" href="/api/export/png?theme=dark_blueprint">PNG</a>
-          <a class="btn mono" id="dlPdf" href="/api/export/pdf?theme=dark_blueprint">PDF</a>
-        </div>
-      </div>
-
-      <div class="layer-bar mono" id="layerBar">
-        <span style="font-size:9.5px;color:var(--text-muted);">LAYERS:</span>
-      </div>
-
-      <div class="viewport-stage" id="viewportStage">
-        <div class="fiducial fid-tl"></div>
-        <div class="fiducial fid-tr"></div>
-        <div class="fiducial fid-bl"></div>
-        <div class="fiducial fid-br"></div>
-        <div id="svgContainer"></div>
-        <div class="viewport-hud">
-          <div class="hud-pill mono">
-            <span id="coordsReadout">X 00.00 · Y 00.00</span>
-            <span style="color:var(--border-hairline);">|</span>
-            <span id="bboxReadout">EXTENTS [0, 0, 0, 0]</span>
-          </div>
-          <div class="hud-pill mono">
-            <button onclick="zoomBy(1.2)" style="padding:1px 6px;">+</button>
-            <button onclick="zoomBy(0.82)" style="padding:1px 6px;">−</button>
-            <button onclick="resetPanZoom()" style="padding:1px 7px;">FIT</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn btn-primary" onclick="runDemo('apartment')">Vivienda 80m²</button>
+            <button class="btn" onclick="runDemo('truss')">Cercha + FEM</button>
+            <button class="btn" onclick="runDemo('topography')">Topografía + Solar</button>
+            <button class="btn" onclick="runDemo('gear')">Engranaje ISO</button>
+            <button class="btn" onclick="runDemo('cnc')">Placa CNC</button>
+            <button class="btn" onclick="toggle3DOrbit()" id="btn-3d">Vista 3D Axonométrica</button>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="kpi-panel">
-      <div class="panel-header">
-        <span><strong>03</strong> // ENGINEERING TELEMETRY &amp; NORMATIVE COMPLIANCE</span>
-        <span class="mono" id="standardLabel">ISO 13567 · SWISS_MINIMAL · MIT</span>
-      </div>
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">Net Spatial Surface</div>
-          <div class="kpi-value mono" id="kpiArea">0.00 m²</div>
-          <div class="kpi-sub mono"><span id="kpiEntities">0 entities</span><span id="kpiLayersCount">1 layer</span></div>
+        <div class="kpi-row">
+          <div class="card"><div class="kpi-label">Entidades Activas</div><div class="kpi-val" id="kpi-entities">0</div><div class="kpi-sub" id="kpi-hash">state_hash: inicial</div></div>
+          <div class="card"><div class="kpi-label">Capas ISO 13567</div><div class="kpi-val" id="kpi-layers">1</div><div class="kpi-sub">Jerarquía normalizada</div></div>
+          <div class="card"><div class="kpi-label">Superficie Cerrada</div><div class="kpi-val" id="kpi-area">0.00 m²</div><div class="kpi-sub">Cálculo poligonal exacto</div></div>
+          <div class="card"><div class="kpi-label">Ahorro Tokens MCP</div><div class="kpi-val" style="color:var(--emerald)">96.36%</div><div class="kpi-sub">Batch CadOp + Delta Diff</div></div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">BOM Cost Estimate (PEC)</div>
-          <div class="kpi-value mono" id="kpiBom">0.00 €</div>
-          <div class="kpi-sub mono"><span>PEM + 19% GG/BI</span><span>CSV/JSON</span></div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label" id="kpiEng1Title">Engineering Check</div>
-          <div class="kpi-value mono" id="kpiEng1Val">—</div>
-          <div class="kpi-sub mono"><span id="kpiEng1Sub">Eurocode / REBT</span><span>VERIFIED</span></div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">CAD Geometry Audit</div>
-          <div class="kpi-value mono" id="kpiHealth">100/100</div>
-          <div class="kpi-sub mono"><span>Zero Collisions</span><span>PASS</span></div>
-        </div>
-      </div>
-      <div class="alert-strip mono" id="alertStrip"></div>
-    </section>
-
-    <aside class="sidebar-panel">
-      <section class="activity-section">
-        <div class="panel-header">
-          <span><strong>02</strong> // MCP STREAM</span>
-          <span class="mono" id="eventCounter">0 OPS</span>
-        </div>
-        <div class="stream-list" id="streamList"></div>
-      </section>
-
-      <section class="media-section">
-        <div class="panel-header">
-          <span><strong>04</strong> // TIMELAPSE &amp; VISION</span>
-          <span class="mono" id="mediaCounter">0 ASSETS</span>
-        </div>
-        <div class="media-body">
-          <div class="media-preview-box" id="mediaPreviewBox">
-            <span class="mono" style="font-size:9.5px;color:var(--text-muted);">STANDBY</span>
-          </div>
-          <div class="media-meta">
-            <div style="font-weight:600;font-size:11.5px;" id="mediaTitle">Multimodal Gallery</div>
-            <div class="mono" style="font-size:10px;color:var(--text-muted);" id="mediaSubtitle">
-              MP4/GIF CAD evolutions &amp; OpenCV traces.
+        <div class="grid-2">
+          <div class="card" style="padding:10px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <span class="mono" style="font-size:11px;color:var(--text-secondary)">VIEWPORT // ESCALA AUTOMÁTICA · REGLA &amp; PLANO DE CORTE</span>
+              <label style="font-size:11px;color:var(--text-secondary)">Plano Sección Z: <input type="range" min="10" max="100" value="100" oninput="updateSectionClip(this.value)" style="vertical-align:middle" /></label>
             </div>
-            <div id="mediaLinks" style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;"></div>
+            <div class="viewport-stage" id="viewport-box">
+              <img id="svg-viewport" src="/api/preview.svg?theme=dark_blueprint" alt="Plano CAD vectorial activo" />
+              <canvas id="canvas3d" width="820" height="410"></canvas>
+            </div>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;gap:10px">
+            <div style="font-weight:600;font-size:12.5px">Gestor de Capas &amp; Registro de Telemetría MCP</div>
+            <div style="max-height:190px;overflow-y:auto">
+              <table class="data-table" id="layers-table">
+                <thead><tr><th>Capa</th><th>Color</th><th>Grosor</th><th>Ent.</th></tr></thead>
+                <tbody><tr><td>0</td><td>#FFFFFF</td><td>0.25mm</td><td>0</td></tr></tbody>
+              </table>
+            </div>
+            <div style="font-weight:600;font-size:12px;margin-top:4px">Exportación Multi-Formato Verificada</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <a class="btn" href="/api/export/pdf" style="text-decoration:none">PDF 300 DPI</a>
+              <a class="btn" href="/api/export/svg" style="text-decoration:none">SVG</a>
+              <a class="btn" href="/api/export/stl" style="text-decoration:none">STL 3D</a>
+              <a class="btn" href="/api/export/glb" style="text-decoration:none">glTF/GLB</a>
+              <a class="btn" href="/api/export/step" style="text-decoration:none">STEP AP214</a>
+              <a class="btn" href="/api/export/xlsx" style="text-decoration:none">Excel BOM</a>
+              <a class="btn" href="/api/export/gcode" style="text-decoration:none">G-code CNC</a>
+            </div>
           </div>
         </div>
       </section>
-    </aside>
-  </main>
+
+      <!-- 02 ONBOARDING -->
+      <section class="view-panel" id="view-onboarding">
+        <div class="view-header">
+          <div><h1>Onboarding Guiado en 60 Segundos</h1><p>Detección de entorno local, selección de perfil profesional, conexión MCP y primer entregable verificado.</p></div>
+        </div>
+        <div class="grid-4">
+          <div class="card"><div class="badge tier-verified">PASO 01</div><h3 style="margin:8px 0 4px">Autodetección CAD/BIM</h3><p style="color:var(--text-secondary)">Motor Headless DXF/IFC/STEP activo sin licencias externas. COM AutoCAD en espera si está instalado.</p></div>
+          <div class="card"><div class="badge tier-verified">PASO 02</div><h3 style="margin:8px 0 4px">Elige tu Profesión</h3><p style="color:var(--text-secondary)">28 modos apilables filtran herramientas a &lt;2.500 tokens y activan normativa CTE/REBT/ICT/ISO.</p></div>
+          <div class="card"><div class="badge tier-verified">PASO 03</div><h3 style="margin:8px 0 4px">Conecta tu IA</h3><p style="color:var(--text-secondary)">Genera JSON validado para Antigravity, Claude, Cursor, Windsurf, VS Code, Zed u Ollama local.</p></div>
+          <div class="card"><div class="badge tier-verified">PASO 04</div><h3 style="margin:8px 0 4px">Primer Proyecto E2E</h3><p style="color:var(--text-secondary)">Genera vivienda 80m², audita CTE-SUA y descarga DXF + IFC4 + presupuesto BC3 en un clic.</p><button class="btn btn-emerald" style="margin-top:10px" onclick="runDemo('apartment');selectView('viewer')">Ejecutar Proyecto Demo</button></div>
+        </div>
+      </section>
+
+      <!-- 03 SERVICES MATRIX -->
+      <section class="view-panel" id="view-services">
+        <div class="view-header">
+          <div><h1>Matriz de Servicios Conectados y Niveles de Verificación</h1><p>Transparencia estricta: <span class="badge tier-verified">verified</span> ejecutado de extremo a extremo, <span class="badge tier-contract-tested">contract-tested</span> validado contra contrato/mock oficial, <span class="badge tier-experimental">experimental</span> conector preparado.</p></div>
+        </div>
+        <div class="card" style="overflow-x:auto">
+          <table class="data-table" id="services-table">
+            <thead><tr><th>Servicio / Software</th><th>Familia</th><th>Mecanismo</th><th>Estado Local</th><th>Nivel Verificación</th><th>Capacidades</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 04 28 PROFESSION MODES -->
+      <section class="view-panel" id="view-modes">
+        <div class="view-header">
+          <div><h1>Selector de 28 Modos por Profesión (Apilables)</h1><p>Combina especialidades (ej. Arquitecto + Ingeniero Telecom ICT) manteniendo un presupuesto estricto de tokens.</p></div>
+          <div><label style="color:var(--text-secondary)"><input type="checkbox" id="stack-modes-chk" /> Apilar modos seleccionados</label></div>
+        </div>
+        <div class="grid-3" id="modes-grid"></div>
+      </section>
+
+      <!-- 05 VISUAL WORKFLOW BUILDER -->
+      <section class="view-panel" id="view-workflows">
+        <div class="view-header">
+          <div><h1>Constructor Visual de Workflows &amp; 62 Plantillas Declarativas</h1><p>Orquestación supervisada Multi-Agente (Planner → Drafter → Checker → Estimator → Documenter) con cola SQLite.</p></div>
+        </div>
+        <div class="card">
+          <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px" class="mono">DAG PIPELINE ACTIVO // SUPERVISIÓN CRUZADA CON HUELLA SHA-256</div>
+          <svg viewBox="0 0 920 110" style="width:100%;height:110px;background:var(--surface-2);border-radius:5px;border:1px solid var(--border)">
+            <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3B82F6"/></marker></defs>
+            <g font-family="JetBrains Mono, monospace" font-size="11">
+              <rect x="20" y="28" width="145" height="54" rx="5" fill="#121215" stroke="#3B82F6"/>
+              <text x="92" y="51" fill="#FAFAFA" text-anchor="middle">1. TRIGGER</text>
+              <text x="92" y="68" fill="#A1A1AA" text-anchor="middle" font-size="9.5">MCP / Carpeta / Cron</text>
+              <line x1="165" y1="55" x2="205" y2="55" stroke="#3B82F6" stroke-width="1.5" marker-end="url(#arr)"/>
+
+              <rect x="208" y="28" width="150" height="54" rx="5" fill="#121215" stroke="#3B82F6"/>
+              <text x="283" y="51" fill="#FAFAFA" text-anchor="middle">2. DRAFTER</text>
+              <text x="283" y="68" fill="#A1A1AA" text-anchor="middle" font-size="9.5">CadOp Batch Atomic</text>
+              <line x1="358" y1="55" x2="398" y2="55" stroke="#3B82F6" stroke-width="1.5" marker-end="url(#arr)"/>
+
+              <rect x="401" y="28" width="150" height="54" rx="5" fill="#121215" stroke="#10B981"/>
+              <text x="476" y="51" fill="#FAFAFA" text-anchor="middle">3. CHECKER QA</text>
+              <text x="476" y="68" fill="#10B981" text-anchor="middle" font-size="9.5">CTE / REBT / IDS</text>
+              <line x1="551" y1="55" x2="591" y2="55" stroke="#3B82F6" stroke-width="1.5" marker-end="url(#arr)"/>
+
+              <rect x="594" y="28" width="145" height="54" rx="5" fill="#121215" stroke="#3B82F6"/>
+              <text x="666" y="51" fill="#FAFAFA" text-anchor="middle">4. ESTIMATOR</text>
+              <text x="666" y="68" fill="#A1A1AA" text-anchor="middle" font-size="9.5">BC3 + Excel BOM</text>
+              <line x1="739" y1="55" x2="775" y2="55" stroke="#3B82F6" stroke-width="1.5" marker-end="url(#arr)"/>
+
+              <rect x="778" y="28" width="124" height="54" rx="5" fill="#121215" stroke="#F59E0B"/>
+              <text x="840" y="51" fill="#FAFAFA" text-anchor="middle">5. APROBACIÓN</text>
+              <text x="840" y="68" fill="#F59E0B" text-anchor="middle" font-size="9.5">Firma Humana</text>
+            </g>
+          </svg>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div style="font-weight:600;margin-bottom:8px">62 Workflows Listos para Producción (`workflows/*.cadflow.yaml`)</div>
+            <div style="max-height:280px;overflow-y:auto">
+              <table class="data-table" id="workflows-table">
+                <thead><tr><th>ID Workflow</th><th>Modo</th><th>Pasos</th><th>Acción</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;gap:8px">
+            <div style="font-weight:600">Compilador Lenguaje Natural → YAML (Inactivo hasta Revisión Humana)</div>
+            <textarea class="area-in" id="nl-wf-input" rows="3">Cuando llegue un DWG a la carpeta de cliente, audita capas ISO, valida IFC/clash y prepara presupuesto BC3 notificando por correo.</textarea>
+            <button class="btn btn-primary" onclick="draftWorkflowNL()">Generar Borrador YAML Seguro</button>
+            <pre class="code-block" id="wf-output-box"># Selecciona un workflow o genera uno desde lenguaje natural...</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 APPROVAL INBOX -->
+      <section class="view-panel" id="view-approvals">
+        <div class="view-header">
+          <div><h1>Bandeja de Aprobaciones y Cadena Criptográfica SHA-256</h1><p>Flujo formal <code class="mono">borrador → revision → aprobado → emitido</code>. Todo expediente emitido queda bloqueado contra sobrescritura.</p></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div style="font-weight:600;margin-bottom:8px">Entregables del Estudio</div>
+            <table class="data-table" id="approvals-table">
+              <thead><tr><th>Expediente</th><th>Título</th><th>Estado</th><th>Transición</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="card">
+            <div style="font-weight:600;margin-bottom:8px">Auditoría Inmutable Encadenada (SHA-256)</div>
+            <pre class="code-block" id="audit-chain-box"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 PROJECTS & BILLING -->
+      <section class="view-panel" id="view-projects">
+        <div class="view-header">
+          <div><h1>Gestión de Estudio: Expedientes, Horas, Presupuestos BC3 y Facturae v3.2.2</h1><p>Control económico directo desde las mediciones reales del modelo CAD/BIM.</p></div>
+          <div style="display:flex;gap:8px">
+            <a class="btn btn-primary" href="/api/export/bc3" style="text-decoration:none">Descargar FIEBDC-3 (.bc3)</a>
+            <a class="btn btn-emerald" href="/api/export/facturae" style="text-decoration:none">Emitir XML Facturae 3.2.2</a>
+          </div>
+        </div>
+        <div class="card">
+          <table class="data-table" id="projects-table">
+            <thead><tr><th>Código</th><th>Proyecto Técnico</th><th>Cliente</th><th>Fase</th><th>Horas</th><th>PEM Estimado</th><th>Estado</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 08 COMPLIANCE -->
+      <section class="view-panel" id="view-compliance">
+        <div class="view-header">
+          <div><h1>Panel de Cumplimiento Normativo (Rulepacks YAML Auditables)</h1><p>Evaluación parametrizada de CTE DB-SUA/SI, REBT RD 842/2002, ICT RD 346/2011 e ISO 19650 / 128 / 7200.</p></div>
+        </div>
+        <div class="grid-2" id="compliance-cards"></div>
+      </section>
+
+      <!-- 09 FIELD / OBRA -->
+      <section class="view-panel" id="view-field">
+        <div class="view-header">
+          <div><h1>Modo Obra &amp; Dirección Facultativa (PWA Local Offline-Ready)</h1><p>Registro de visitas de obra, chinchetas por coordenadas sobre plano, control de recepción y acta de incidencias.</p></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div style="font-weight:600;margin-bottom:8px">Incidencias Activas en Plano (Punch-List Georreferenciado)</div>
+            <table class="data-table" id="field-table">
+              <thead><tr><th>Pin ID</th><th>Coordenada XY</th><th>Elemento / Capa</th><th>Severidad</th><th>Observación Técnica</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">PIN-01</td><td class="mono">(4.20, 3.10)</td><td>A-DOOR // Paso PMR</td><td><span class="badge tier-experimental">Media</span></td><td>Verificar holgura libre ≥ 0.80 m tras guarnecido.</td></tr>
+                <tr><td class="mono">PIN-02</td><td class="mono">(2.10, 1.90)</td><td>E-LITE // RITI</td><td><span class="badge tier-verified">Resuelta</span></td><td>Canalización principal 5xØ50 mm ejecutada conforme RD 346/2011.</td></tr>
+                <tr><td class="mono">PIN-03</td><td class="mono">(8.50, 6.40)</td><td>S-COLS // Pilar P4</td><td><span class="badge tier-verified">Conforme</span></td><td>Recubrimiento verificado 35 mm y probeta HA-25/B/20/IIa OK.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;gap:8px">
+            <div style="font-weight:600">Registrar Nueva Chincheta en Visita de Obra</div>
+            <input class="text-in" id="pin-coord" placeholder="Coordenada XY (ej. 6.40, 4.80)" value="6.40, 4.80" />
+            <input class="text-in" id="pin-layer" placeholder="Capa / Unidad de Obra" value="M-HVAC // Conducto Impulsión" />
+            <input class="text-in" id="pin-note" placeholder="Observación de Dirección Facultativa" value="Ajustar suspensión antivibratoria antes de falso techo." />
+            <button class="btn btn-primary" onclick="addFieldPin()">Añadir al Libro de Incidencias</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 CLASSROOM -->
+      <section class="view-panel" id="view-classroom">
+        <div class="view-header">
+          <div><h1>Aula Docente: Tutor Progresivo (Modo Alumno) &amp; Corrector Masivo (Modo Profesor)</h1><p>Pistas graduales niveles 1–3 sin regalar la solución + matriz forense invariante a traslación, rotación y escala (RGPD).</p></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="badge tier-contract-tested" style="margin-bottom:8px">MODO ALUMNO // MENTOR PEDAGÓGICO</div>
+            <p style="color:var(--text-secondary);margin-bottom:10px">El tutor audita capas ISO 13567, cierre de polilíneas y cotas ISO 129-1 ofreciendo pistas progresivas sin alterar el dibujo del estudiante.</p>
+            <table class="data-table">
+              <thead><tr><th>Nivel</th><th>Política Didáctica</th><th>Ejemplo de Guía</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Pista 1</strong></td><td>Orientación conceptual</td><td>Revisa la organización de capas y la jerarquía visual.</td></tr>
+                <tr><td><strong>Pista 2</strong></td><td>Localización de familia</td><td>Inspecciona el primer y último vértice de tus contornos en A-WALL.</td></tr>
+                <tr><td><strong>Pista 3</strong></td><td>Referencia normativa</td><td>Activa Cerrada=Sí con OSNAP END según UNE-EN ISO 128-24.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <div class="badge tier-verified" style="margin-bottom:8px">MODO PROFESOR // SIMILITUD GEOMÉTRICA FORENSE</div>
+            <p style="color:var(--text-secondary);margin-bottom:10px">Compara histogramas de distancias normalizadas entre centroides, Jaccard de capas y secuencia de handles DXF. <strong>Nota legal:</strong> reporta indicadores estadísticos para revisión docente, nunca veredictos automáticos.</p>
+            <pre class="code-block">cadflow serve --profile professor
+# Tool MCP: cad_professor_batch_grade(anonymize_gdpr=True)
+# Salida: *_CORREGIDO.dxf (capa AUDIT_ERRORS), PNGs + acta_notas.xlsx</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11 TOKEN MONITOR -->
+      <section class="view-panel" id="view-tokens">
+        <div class="view-header">
+          <div><h1>Monitor de Optimización de Tokens y Latencia (`cadflow bench`)</h1><p>Comparativa reproducible medida entre un servidor MCP ingenuo (1 llamada por entidad) y CADFlow Optimizer.</p></div>
+        </div>
+        <div class="kpi-row">
+          <div class="card"><div class="kpi-label">Tokens MCP Ingenuo (5 escenarios)</div><div class="kpi-val" id="tok-naive">137,496</div><div class="kpi-sub">Volcado crudo de entidades</div></div>
+          <div class="card"><div class="kpi-label">Tokens CADFlow v5.0</div><div class="kpi-val" style="color:var(--emerald)" id="tok-opt">4,998</div><div class="kpi-sub">Batch + Summary≤600 + Lazy</div></div>
+          <div class="card"><div class="kpi-label">Reducción Total Medida</div><div class="kpi-val" style="color:var(--emerald)" id="tok-pct">96.36%</div><div class="kpi-sub">Verificable con cadflow bench</div></div>
+          <div class="card"><div class="kpi-label">Perfil --profile lazy</div><div class="kpi-val">&lt; 1,400 tok</div><div class="kpi-sub">11 meta-herramientas</div></div>
+        </div>
+        <div class="card">
+          <table class="data-table" id="bench-table">
+            <thead><tr><th>Escenario Reproducible</th><th>Llamadas Naive</th><th>Llamadas CADFlow</th><th>Tokens Naive</th><th>Tokens CADFlow</th><th>Ahorro Medido</th><th>Latencia</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 12 12 MCP CLIENTS -->
+      <section class="view-panel" id="view-clients">
+        <div class="view-header">
+          <div><h1>Configurador 1-Clic para 12 Clientes MCP e IA Local</h1><p>Copia la configuración JSON exacta para Antigravity, Claude Code, Claude Desktop, Cursor, Windsurf, VS Code, Codex, Zed, Continue, Open WebUI, Ollama y LM Studio.</p></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div style="font-weight:600;margin-bottom:8px">Selecciona Cliente MCP</div>
+            <div class="grid-3" id="clients-buttons"></div>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <span style="font-weight:600" id="client-cfg-title">antigravity_mcp.json</span>
+              <button class="btn btn-primary" onclick="copyClientJson()">Copiar JSON</button>
+            </div>
+            <pre class="code-block" id="client-cfg-json"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13 300+ TOOL EXPLORER -->
+      <section class="view-panel" id="view-tools">
+        <div class="view-header">
+          <div><h1>Explorador Interactivo de 300+ Herramientas Modulares</h1><p>Descripciones concisas (≤120 caracteres), validación de unidades Pydantic v2 y ejecución en vivo sobre el visor.</p></div>
+          <div style="display:flex;gap:8px">
+            <input class="text-in" id="tool-search-in" placeholder="Buscar tool (ej. ict, ifc, beam, bc3)..." oninput="loadToolsCatalog()" />
+            <select class="sel-in" id="tool-cat-sel" onchange="loadToolsCatalog()"><option value="">Todas las categorías (15)</option></select>
+          </div>
+        </div>
+        <div class="card" style="max-height:460px;overflow-y:auto">
+          <table class="data-table" id="tools-table">
+            <thead><tr><th>Herramienta MCP</th><th>Categoría</th><th>Descripción Concisa</th><th>Acción</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 14 LOCAL MARKETPLACE -->
+      <section class="view-panel" id="view-marketplace">
+        <div class="view-header">
+          <div><h1>Marketplace Local de Extensiones, Presets, Rulepacks y SDK Plugins</h1><p>Arquitectura 100% local con manifiestos <code class="mono">cadflow-plugin.toml</code> y permisos declarativos.</p></div>
+        </div>
+        <div class="grid-3" id="marketplace-grid"></div>
+      </section>
+
+      <!-- 15 HELP & DOCTOR -->
+      <section class="view-panel" id="view-help">
+        <div class="view-header">
+          <div><h1>Cookbook de Recetas Rápidas &amp; Diagnóstico `cadflow doctor`</h1><p>Comandos reproducibles y límites de responsabilidad profesional.</p></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div style="font-weight:600;margin-bottom:8px">Comandos Esenciales CLI</div>
+            <pre class="code-block">cadflow doctor
+cadflow verify
+cadflow bench
+cadflow mcp-inspect
+cadflow serve --transport stdio --profile lazy --ui
+cadflow workflow run wf_62_full_studio_commission_e2e</pre>
+          </div>
+          <div class="card">
+            <div style="font-weight:600;margin-bottom:8px">Aviso de Responsabilidad Técnica Profesional</div>
+            <p style="color:var(--text-secondary)" id="help-disclaimer">Los cálculos, dimensionados, mediciones y verificaciones normativas generados por CADFlow MCP constituyen ayudas técnicas automatizadas preliminares. No sustituyen el criterio, la revisión ni la firma del técnico competente colegiado.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="disclaimer-bar" role="contentinfo">
+    <span id="footer-disclaimer">AVISO TÉCNICO: Ayuda automatizada de ingeniería/arquitectura; la revisión, visado y firma corresponden al técnico competente.</span>
+    <span class="mono">CADFlow MCP v5.0.0 · MIT License · 127.0.0.1:8765</span>
+  </footer>
+
+  <!-- Ctrl/Cmd+K Command Palette -->
+  <div class="modal-backdrop" id="palette-backdrop" onclick="if(event.target===this)closePalette()">
+    <div class="palette-box" role="dialog" aria-modal="true" aria-label="Paleta rápida de comandos">
+      <input class="palette-input" id="palette-search" placeholder="Ir a vista o ejecutar preset (ej. workflows, tokens, vivienda, cnc)..." oninput="renderPaletteItems(this.value)" />
+      <div class="palette-list" id="palette-list"></div>
+    </div>
+  </div>
 
   <script>
-    let renderTheme = 'dark_blueprint';
-    let scale = 1.0, panX = 0, panY = 0, dragging = false, startX = 0, startY = 0;
+    const VIEWS = [
+      ["viewer", "01 · Visor 2D/3D & Capas"],
+      ["onboarding", "02 · Inicio en 60 Segundos"],
+      ["services", "03 · Servicios Conectados (50+)"],
+      ["modes", "04 · 28 Modos por Profesión"],
+      ["workflows", "05 · Constructor Visual Workflows"],
+      ["approvals", "06 · Bandeja de Aprobaciones SHA-256"],
+      ["projects", "07 · Proyectos, BC3 & Facturae"],
+      ["compliance", "08 · Auditoría Normativa CTE/REBT/ICT"],
+      ["field", "09 · Modo Obra (Campo)"],
+      ["classroom", "10 · Aula Docente & Similitud"],
+      ["tokens", "11 · Monitor de Tokens (96.36%)"],
+      ["clients", "12 · Configurador 12 Clientes MCP"],
+      ["tools", "13 · Explorador 300+ Tools"],
+      ["marketplace", "14 · Marketplace Local SDK"],
+      ["help", "15 · Cookbook & Doctor"]
+    ];
 
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('mode') === 'light') {
-      document.documentElement.setAttribute('data-mode', 'light');
-      renderTheme = 'swiss_paper';
+    let clientsCache = [];
+    let is3DActive = false;
+
+    function selectView(viewId) {
+      document.querySelectorAll(".view-panel").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
+      const panel = document.getElementById("view-" + viewId);
+      if (panel) panel.classList.add("active");
+      const btn = document.querySelector(`.nav-btn[data-view="${viewId}"]`);
+      if (btn) btn.classList.add("active");
+      const url = new URL(window.location);
+      url.searchParams.set("view", viewId);
+      window.history.replaceState({}, "", url);
     }
 
-    function updateDownloadLinks() {
-      ['Dxf', 'Svg', 'Png', 'Pdf'].forEach(ext => {
-        const el = document.getElementById('dl' + ext);
-        if (el) el.href = `/api/export/${ext.toLowerCase()}?theme=${renderTheme}`;
+    function toggleTheme(forceMode) {
+      const html = document.documentElement;
+      const next = forceMode || (html.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      html.setAttribute("data-theme", next);
+      const svgTheme = next === "light" ? "swiss_paper" : "dark_blueprint";
+      const img = document.getElementById("svg-viewport");
+      if (img) img.src = `/api/preview.svg?theme=${svgTheme}&t=${Date.now()}`;
+    }
+
+    async function switchLang(lang) {
+      const res = await fetch(`/api/i18n/${lang}`);
+      const data = await res.json();
+      document.documentElement.lang = data.lang;
+      if (data.strings && data.strings["ui.disclaimer"]) {
+        document.getElementById("footer-disclaimer").textContent = data.strings["ui.disclaimer"];
+      }
+    }
+
+    function updateSectionClip(pct) {
+      const img = document.getElementById("svg-viewport");
+      img.style.clipPath = `inset(0 ${100 - Number(pct)}% 0 0)`;
+    }
+
+    function toggle3DOrbit() {
+      is3DActive = !is3DActive;
+      const img = document.getElementById("svg-viewport");
+      const cvs = document.getElementById("canvas3d");
+      if (is3DActive) {
+        img.style.display = "none";
+        cvs.style.display = "block";
+        drawAxonometric3D(cvs);
+      } else {
+        cvs.style.display = "none";
+        img.style.display = "block";
+      }
+    }
+
+    function drawAxonometric3D(canvas) {
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const cx = canvas.width / 2, cy = canvas.height / 2 + 45;
+      const iso = (x, y, z) => [cx + (x - y) * 22, cy + (x + y) * 11 - z * 24];
+      ctx.strokeStyle = "#242429";
+      ctx.lineWidth = 1;
+      for (let g = -6; g <= 6; g++) {
+        const [x1, y1] = iso(g, -6, 0), [x2, y2] = iso(g, 6, 0);
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        const [x3, y3] = iso(-6, g, 0), [x4, y4] = iso(6, g, 0);
+        ctx.beginPath(); ctx.moveTo(x3, y3); ctx.lineTo(x4, y4); ctx.stroke();
+      }
+      const boxes = [[-4,-3,4,3,2.8,"#3B82F6"], [-4,-3,0.4,3,2.8,"#10B981"], [0,-3,4,0.3,2.8,"#60A5FA"]];
+      boxes.forEach(([x0,y0,x1,y1,h,col]) => {
+        ctx.strokeStyle = col; ctx.lineWidth = 1.6;
+        const pts0 = [[x0,y0,0],[x1,y0,0],[x1,y1,0],[x0,y1,0]].map(p => iso(...p));
+        const pts1 = [[x0,y0,h],[x1,y0,h],[x1,y1,h],[x0,y1,h]].map(p => iso(...p));
+        [pts0, pts1].forEach(ring => {
+          ctx.beginPath();
+          ring.forEach(([px,py], i) => i===0 ? ctx.moveTo(px,py) : ctx.lineTo(px,py));
+          ctx.closePath(); ctx.stroke();
+        });
+        for (let i=0; i<4; i++) {
+          ctx.beginPath(); ctx.moveTo(pts0[i][0], pts0[i][1]); ctx.lineTo(pts1[i][0], pts1[i][1]); ctx.stroke();
+        }
       });
-      document.getElementById('themeDarkBtn').classList.toggle('active', renderTheme === 'dark_blueprint');
-      document.getElementById('themePaperBtn').classList.toggle('active', renderTheme === 'swiss_paper');
-      document.getElementById('themeMonoBtn').classList.toggle('active', renderTheme === 'monochrome_ink');
     }
 
-    function toggleUIMode() {
-      const root = document.documentElement;
-      const next = root.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-mode', next);
-      setRenderTheme(next === 'light' ? 'swiss_paper' : 'dark_blueprint');
+    async function refreshState() {
+      const r = await fetch("/api/state");
+      const st = await r.json();
+      document.getElementById("hdr-backend").textContent = `${st.backend} v${st.version || "5.0.0"}`;
+      const stats = st.stats || st.drawing_stats || {};
+      document.getElementById("kpi-entities").textContent = stats.entity_count ?? 0;
+      document.getElementById("kpi-layers").textContent = stats.layer_count ?? 1;
+      document.getElementById("kpi-area").textContent = `${(stats.closed_polylines_area ?? 0).toFixed(2)} m²`;
+      if (st.active_modes && st.active_modes.active_modes) {
+        document.getElementById("hdr-mode-pill").textContent = "MODO: " + st.active_modes.active_modes.join(" + ").toUpperCase();
+      }
+      const tbody = document.querySelector("#layers-table tbody");
+      tbody.innerHTML = (st.layers || []).slice(0, 14).map(l =>
+        `<tr><td class="mono">${l.name}</td><td class="mono">${l.rgb_hex || l.color_index}</td><td>${(l.lineweight/100).toFixed(2)}mm</td><td>${l.entity_count}</td></tr>`
+      ).join("");
+      const svgTheme = document.documentElement.getAttribute("data-theme") === "light" ? "swiss_paper" : "dark_blueprint";
+      document.getElementById("svg-viewport").src = `/api/preview.svg?theme=${svgTheme}&t=${Date.now()}`;
     }
 
-    function setRenderTheme(theme) {
-      renderTheme = theme;
-      updateDownloadLinks();
-      refreshViewport();
+    async function runDemo(preset) {
+      await fetch(`/api/demo/${preset}`, { method: "POST" });
+      await refreshState();
     }
 
-    function applyTransform() {
-      document.getElementById('svgContainer').style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+    async function loadServices() {
+      const r = await fetch("/api/services");
+      const data = await r.json();
+      document.querySelector("#services-table tbody").innerHTML = data.services.map(s =>
+        `<tr><td><strong>${s.name}</strong></td><td>${s.family}</td><td class="mono">${s.mechanism}</td><td class="mono">${s.live_status}</td><td><span class="badge tier-${s.verification_tier}">${s.verification_tier}</span></td><td style="color:var(--text-secondary)">${s.capabilities.slice(0,4).join(", ")}</td></tr>`
+      ).join("");
     }
 
-    function zoomBy(factor) { scale = Math.min(8.0, Math.max(0.3, scale * factor)); applyTransform(); }
-    function resetPanZoom() { scale = 1.0; panX = 0; panY = 0; applyTransform(); }
+    async function loadModes() {
+      const r = await fetch("/api/modes");
+      const data = await r.json();
+      const activeSet = new Set(data.active.active_modes || []);
+      document.getElementById("modes-grid").innerHTML = data.modes.map(m => `
+        <div class="card" style="border-color:${activeSet.has(m.id)?'var(--accent)':'var(--border)'}">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="mono" style="color:var(--text-muted)">#${String(m.number).padStart(2,'0')} · ${m.id}</span>
+            <span class="badge tier-verified">${m.measured_tokens} / ${m.max_catalog_tokens} tok</span>
+          </div>
+          <div style="font-weight:600;margin:6px 0 4px">${m.title_es}</div>
+          <div style="font-size:11.5px;color:var(--text-secondary);margin-bottom:8px">Rulepacks: ${m.rulepacks.join(", ") || "ISO base"}</div>
+          <button class="btn ${activeSet.has(m.id)?'btn-primary':''}" onclick="activateMode('${m.id}')">${activeSet.has(m.id)?'Modo Activo':'Activar Modo'}</button>
+        </div>
+      `).join("");
+    }
 
-    const stage = document.getElementById('viewportStage');
-    stage.addEventListener('wheel', (e) => { e.preventDefault(); zoomBy(e.deltaY < 0 ? 1.1 : 0.9); }, { passive: false });
-    stage.addEventListener('mousedown', (e) => { dragging = true; startX = e.clientX - panX; startY = e.clientY - panY; });
-    window.addEventListener('mousemove', (e) => {
-      const rect = stage.getBoundingClientRect();
-      const rx = ((e.clientX - rect.left) / Math.max(1, rect.width) * 24).toFixed(2);
-      const ry = ((1 - (e.clientY - rect.top) / Math.max(1, rect.height)) * 16).toFixed(2);
-      document.getElementById('coordsReadout').textContent = `X ${rx} · Y ${ry}`;
-      if (!dragging) return;
-      panX = e.clientX - startX; panY = e.clientY - startY; applyTransform();
+    async function activateMode(modeId) {
+      const stack = document.getElementById("stack-modes-chk").checked;
+      await fetch("/api/modes/select", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ modes: [modeId], stack })
+      });
+      await loadModes();
+      await refreshState();
+    }
+
+    async function loadWorkflows() {
+      const r = await fetch("/api/workflows");
+      const data = await r.json();
+      document.querySelector("#workflows-table tbody").innerHTML = data.workflows.map(w =>
+        `<tr><td class="mono">${w.id}</td><td>${w.mode}</td><td>${w.steps.length}</td><td><button class="btn" onclick="execWf('${w.id}')">Ejecutar</button></td></tr>`
+      ).join("");
+    }
+
+    async function execWf(id) {
+      const r = await fetch("/api/workflows/run", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ workflow_id: id, dry_run: false })
+      });
+      const out = await r.json();
+      document.getElementById("wf-output-box").textContent = JSON.stringify(out, null, 2);
+      await refreshState();
+    }
+
+    async function draftWorkflowNL() {
+      const prompt = document.getElementById("nl-wf-input").value;
+      const r = await fetch("/api/workflows/from-prompt", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ prompt })
+      });
+      const out = await r.json();
+      document.getElementById("wf-output-box").textContent = out.yaml || JSON.stringify(out, null, 2);
+    }
+
+    async function loadApprovals() {
+      const r = await fetch("/api/approvals");
+      const data = await r.json();
+      const nextMap = { borrador: "revision", revision: "aprobado", aprobado: "emitido" };
+      document.querySelector("#approvals-table tbody").innerHTML = data.deliverables.map(d => {
+        const nxt = nextMap[d.status];
+        const btn = nxt ? `<button class="btn btn-primary" onclick="advanceApproval('${d.id}','${nxt}')">Pasar a ${nxt}</button>` : `<span class="badge tier-locked">BLOQUEADO SHA-256</span>`;
+        return `<tr><td class="mono">${d.id}</td><td>${d.title}</td><td><span class="badge tier-verified">${d.status}</span></td><td>${btn}</td></tr>`;
+      }).join("");
+      document.getElementById("audit-chain-box").textContent = JSON.stringify({ integrity_verified: data.audit_chain_valid, entries: data.audit_tail }, null, 2);
+    }
+
+    async function advanceApproval(id, target) {
+      await fetch("/api/approvals/transition", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ deliverable_id: id, target_state: target })
+      });
+      await loadApprovals();
+    }
+
+    async function loadProjects() {
+      const r = await fetch("/api/projects");
+      const data = await r.json();
+      document.querySelector("#projects-table tbody").innerHTML = data.projects.map(p =>
+        `<tr><td class="mono">${p.code}</td><td><strong>${p.name}</strong></td><td>${p.client}</td><td>${p.phase}</td><td class="mono">${p.hours_logged} h</td><td class="mono">${p.pem_eur.toLocaleString('es-ES')} EUR</td><td><span class="badge tier-verified">${p.status}</span></td></tr>`
+      ).join("");
+    }
+
+    async function loadCompliance() {
+      const r = await fetch("/api/compliance");
+      const data = await r.json();
+      document.getElementById("compliance-cards").innerHTML = data.reports.map(rep => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+            <strong>${rep.standard}</strong>
+            <span class="badge ${rep.compliant?'tier-verified':'tier-experimental'}">${rep.score_pct}% (${rep.compliant?'CONFORME':'REVISAR'})</span>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>Artículo</th><th>Valor</th><th>Requisito</th><th>Estado</th></tr></thead>
+            <tbody>${rep.findings.map(f => `<tr><td class="mono">${f.code}</td><td class="mono">${f.actual}</td><td class="mono">${f.expected}</td><td>${f.passed?'OK':'ALERTA'}</td></tr>`).join("")}</tbody>
+          </table>
+        </div>
+      `).join("");
+    }
+
+    async function loadTokens() {
+      const r = await fetch("/api/tokens");
+      const data = await r.json();
+      const b = data.benchmark;
+      document.getElementById("tok-naive").textContent = b.total_naive_tokens.toLocaleString();
+      document.getElementById("tok-opt").textContent = b.total_cadflow_tokens.toLocaleString();
+      document.getElementById("tok-pct").textContent = b.overall_savings_pct.toFixed(2) + "%";
+      document.querySelector("#bench-table tbody").innerHTML = b.scenarios.map(s =>
+        `<tr><td><strong>${s.label}</strong></td><td class="mono">${s.naive_calls}</td><td class="mono">${s.cadflow_calls}</td><td class="mono">${s.naive_tokens.toLocaleString()}</td><td class="mono">${s.cadflow_tokens.toLocaleString()}</td><td><span class="badge tier-verified">${s.savings_pct}%</span></td><td class="mono">${s.latency_ms} ms</td></tr>`
+      ).join("");
+    }
+
+    async function loadClients() {
+      const r = await fetch("/api/clients");
+      const data = await r.json();
+      clientsCache = data.clients;
+      document.getElementById("clients-buttons").innerHTML = clientsCache.map((c, idx) =>
+        `<button class="btn" onclick="showClientCfg(${idx})">${c.client}</button>`
+      ).join("");
+      if (clientsCache.length) showClientCfg(0);
+    }
+
+    function showClientCfg(idx) {
+      const item = clientsCache[idx];
+      document.getElementById("client-cfg-title").textContent = item.filename;
+      document.getElementById("client-cfg-json").textContent = JSON.stringify(item.config, null, 2);
+    }
+
+    function copyClientJson() {
+      navigator.clipboard?.writeText(document.getElementById("client-cfg-json").textContent);
+    }
+
+    async function loadToolsCatalog() {
+      const q = document.getElementById("tool-search-in").value;
+      const cat = document.getElementById("tool-cat-sel").value;
+      const r = await fetch(`/api/tools?q=${encodeURIComponent(q)}&category=${encodeURIComponent(cat)}&limit=80`);
+      const data = await r.json();
+      const sel = document.getElementById("tool-cat-sel");
+      if (sel.options.length <= 1) {
+        data.categories.forEach(c => {
+          const opt = document.createElement("option");
+          opt.value = c; opt.textContent = c;
+          sel.appendChild(opt);
+        });
+      }
+      document.querySelector("#tools-table tbody").innerHTML = data.items.map(t =>
+        `<tr><td class="mono">${t.name}</td><td><span class="badge tier-contract-tested">${t.cat}</span></td><td>${t.desc}</td><td><button class="btn" onclick="runCatalogTool('${t.name}')">Probar</button></td></tr>`
+      ).join("");
+    }
+
+    async function runCatalogTool(name) {
+      await fetch("/api/tools/invoke", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ tool_name: name, params: {} })
+      });
+      await refreshState();
+      selectView("viewer");
+    }
+
+    async function loadMarketplace() {
+      const r = await fetch("/api/marketplace");
+      const data = await r.json();
+      document.getElementById("marketplace-grid").innerHTML = `
+        <div class="card"><div class="badge tier-verified">PLUGINS SDK (${data.plugins.length})</div><div style="margin-top:8px">${data.plugins.map(p => `<div style="margin-bottom:6px"><strong class="mono">${p.name}</strong><div style="color:var(--text-secondary);font-size:11.5px">${p.description}</div></div>`).join("")}</div></div>
+        <div class="card"><div class="badge tier-verified">PRESETS PARAMÉTRICOS (${data.presets.length})</div><div style="margin-top:8px">${data.presets.map(p => `<div class="mono" style="margin-bottom:5px">${p.id} (${p.step_count} ops)</div>`).join("")}</div></div>
+        <div class="card"><div class="badge tier-verified">RULEPACKS NORMATIVOS (${data.rulepacks.length})</div><div style="margin-top:8px">${data.rulepacks.map(rp => `<div style="margin-bottom:6px"><strong>${rp.id}</strong><div style="color:var(--text-secondary);font-size:11.5px">${rp.standard} (${rp.rule_count} reglas)</div></div>`).join("")}</div></div>
+      `;
+    }
+
+    function addFieldPin() {
+      const c = document.getElementById("pin-coord").value;
+      const l = document.getElementById("pin-layer").value;
+      const n = document.getElementById("pin-note").value;
+      const tbody = document.querySelector("#field-table tbody");
+      const idx = tbody.children.length + 1;
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td class="mono">PIN-0${idx}</td><td class="mono">(${c})</td><td>${l}</td><td><span class="badge tier-experimental">Abierta</span></td><td>${n}</td>`;
+      tbody.appendChild(tr);
+    }
+
+    function openPalette() {
+      document.getElementById("palette-backdrop").classList.add("open");
+      const inp = document.getElementById("palette-search");
+      inp.value = "";
+      renderPaletteItems("");
+      inp.focus();
+    }
+    function closePalette() { document.getElementById("palette-backdrop").classList.remove("open"); }
+    function renderPaletteItems(q) {
+      const ql = q.toLowerCase();
+      const items = VIEWS.filter(([id, label]) => id.includes(ql) || label.toLowerCase().includes(ql));
+      document.getElementById("palette-list").innerHTML = items.map(([id, label]) =>
+        `<div class="palette-item" onclick="selectView('${id}');closePalette()"><span>${label}</span><code style="color:var(--text-muted)">?view=${id}</code></div>`
+      ).join("");
+    }
+
+    document.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        openPalette();
+      } else if (e.key === "Escape") {
+        closePalette();
+      }
     });
-    window.addEventListener('mouseup', () => { dragging = false; });
 
-    async function refreshViewport() {
+    (async function boot() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("mode") === "light") toggleTheme("light");
+      if (params.get("lang")) await switchLang(params.get("lang"));
+      if (params.get("demo")) await runDemo(params.get("demo"));
+      await Promise.all([
+        refreshState(), loadServices(), loadModes(), loadWorkflows(),
+        loadApprovals(), loadProjects(), loadCompliance(), loadTokens(),
+        loadClients(), loadToolsCatalog(), loadMarketplace()
+      ]);
+      if (params.get("view")) selectView(params.get("view"));
       try {
-        const res = await fetch(`/api/preview.svg?theme=${renderTheme}&t=${Date.now()}`);
-        document.getElementById('svgContainer').innerHTML = await res.text();
-      } catch (err) { console.error(err); }
-    }
-
-    function renderState(state) {
-      if (!state) return;
-      document.getElementById('backendBadge').textContent = (state.backend || 'headless_dxf').toUpperCase();
-      document.getElementById('standardLabel').textContent = `${state.standard || 'SWISS_MINIMAL'} (${state.units || 'm'}) · MIT`;
-
-      const stats = state.stats || {};
-      const kpis = state.kpis || {};
-      const bbox = stats.bounding_box || [0, 0, 0, 0];
-      document.getElementById('bboxReadout').textContent = `EXTENTS [${bbox.join(', ')}]`;
-      document.getElementById('kpiArea').textContent = `${Number(kpis.total_area_m2 || 0).toFixed(2)} m²`;
-      document.getElementById('kpiEntities').textContent = `${stats.entity_count || 0} entities`;
-      document.getElementById('kpiLayersCount').textContent = `${stats.layer_count || 1} layers`;
-      document.getElementById('kpiBom').textContent = `${Number(kpis.estimated_bom_eur || 0).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} €`;
-
-      // Active Layer Pills with true_color swatches
-      const layers = (state.layers || []).filter(l => l.entity_count > 0);
-      const layerBar = document.getElementById('layerBar');
-      if (layers.length > 0) {
-        layerBar.innerHTML = `<span style="font-size:9.5px;color:var(--text-muted);">ACTIVE LAYERS:</span>` +
-          layers.slice(0, 9).map(l => {
-            const rgb = l.true_color_rgb ? `rgb(${l.true_color_rgb.join(',')})` : '#22D3EE';
-            return `<span class="layer-pill"><span class="layer-swatch" style="background:${rgb};"></span>${l.name} <span style="color:var(--text-muted);">${l.entity_count}</span></span>`;
-          }).join('');
-      }
-
-      const byCat = kpis.latest_by_category || {};
-      const engRec = byCat.structural || byCat.solar || byCat.electrical || byCat.acoustics || byCat.lighting || byCat.hvac || byCat.hydraulic;
-      if (engRec) {
-        document.getElementById('kpiEng1Title').textContent = engRec.kpi_label;
-        document.getElementById('kpiEng1Val').textContent = engRec.kpi_value;
-        document.getElementById('kpiEng1Sub').textContent = engRec.compliant ? 'NORMATIVE OK' : 'CHECK REQUIRED';
-      }
-      if (byCat.diagnostics) {
-        document.getElementById('kpiHealth').textContent = byCat.diagnostics.kpi_value;
-      }
-
-      const events = state.recent_activity || [];
-      document.getElementById('eventCounter').textContent = `${events.length} OPS`;
-      const maxLat = Math.max(10, ...events.map(e => Number(e.duration_ms) || 1));
-      document.getElementById('streamList').innerHTML = events.map(ev => {
-        const pct = Math.min(100, Math.max(8, (Number(ev.duration_ms) / maxLat) * 100));
-        return `
-          <div class="stream-item">
-            <div class="stream-top">
-              <span class="tool-name mono"><span class="${ev.status === 'error' ? 'dot-err' : 'dot-ok'}"></span>${ev.tool_name}</span>
-              <span class="latency mono">${Number(ev.duration_ms).toFixed(1)} ms</span>
-            </div>
-            <div class="tool-params mono">${ev.params_summary}</div>
-            <div class="lat-bar-bg"><div class="lat-bar-fill" style="width:${pct}%;"></div></div>
-          </div>`;
-      }).join('');
-
-      const media = state.media || [];
-      document.getElementById('mediaCounter').textContent = `${media.length} ASSETS`;
-      if (media.length > 0) {
-        const latest = media[0];
-        document.getElementById('mediaTitle').textContent = latest.title;
-        document.getElementById('mediaSubtitle').textContent = latest.filename;
-        const box = document.getElementById('mediaPreviewBox');
-        box.innerHTML = latest.filename.endsWith('.mp4')
-          ? `<video src="/api/media/${encodeURIComponent(latest.filename)}" autoplay loop muted playsinline></video>`
-          : `<img src="/api/media/${encodeURIComponent(latest.filename)}?t=${Date.now()}" alt="${latest.title}" />`;
-        const unique = [...new Map(media.map(m => [m.filename, m])).values()];
-        document.getElementById('mediaLinks').innerHTML = unique.slice(0, 2).map(m =>
-          `<a class="btn mono" href="/api/media/${encodeURIComponent(m.filename)}" target="_blank">${m.filename}</a>`
-        ).join('');
-      }
-    }
-
-    async function refreshStateAndViewport() {
-      const res = await fetch('/api/state');
-      renderState(await res.json());
-      await refreshViewport();
-    }
-
-    async function runPreset(name) {
-      await fetch(`/api/demo/${name}`, { method: 'POST' });
-      await refreshStateAndViewport();
-    }
-
-    function connectWebSocket() {
-      const proto = window.location.protocol === 'https:' ? 'wss' : 'ws';
-      const ws = new WebSocket(`${proto}://${window.location.host}/ws`);
-      ws.onopen = () => { document.getElementById('wsStatus').textContent = 'MCP SYNC'; };
-      ws.onmessage = async () => { await refreshStateAndViewport(); };
-      ws.onclose = () => { document.getElementById('wsStatus').textContent = 'OFFLINE'; setTimeout(connectWebSocket, 2000); };
-    }
-
-    updateDownloadLinks();
-    connectWebSocket();
+        const wsProto = location.protocol === "https:" ? "wss:" : "ws:";
+        const ws = new WebSocket(`${wsProto}//${location.host}/ws`);
+        ws.onmessage = () => refreshState();
+      } catch (_) {}
+    })();
   </script>
 </body>
 </html>
