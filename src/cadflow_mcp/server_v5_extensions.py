@@ -28,6 +28,13 @@ from cadflow_mcp.exporters.formats import (
     export_step_ap214,
     export_usda_scene,
 )
+from cadflow_mcp.generators.minimalist_sheets import (
+    AxonProjectionMode,
+    apply_minimalist_style_polish,
+    generate_axonometric_wireframe,
+    generate_exploded_bim_axonometric,
+    generate_swiss_competition_board,
+)
 from cadflow_mcp.intelligence import (
     RAG_COPYRIGHT_NOTICE,
     LocalNormativeRAG,
@@ -619,6 +626,78 @@ def register_v5_domain_tools_resources_prompts(mcp: MCPServer, profile: str = "d
         name="cad_rag_query",
         description="Query indexed local normative documents returning exact section citations.",
         annotations=RO_ANNOT,
+    )
+
+    # --- Swiss Minimalist Axonometric & Competition Presentation Generators ---
+    def _axon_wireframe(
+        width_m: float = 12.0,
+        depth_m: float = 9.0,
+        wall_height_m: float = 2.9,
+        projection: AxonProjectionMode = "isometric_30",
+        grid_extension_cells: int = 7,
+    ) -> dict[str, Any]:
+        with TrackedOperation("cad_generate_axonometric_wireframe", {"width_m": width_m, "projection": projection}):
+            return generate_axonometric_wireframe(
+                GLOBAL_STATE.backend,
+                width_m=width_m,
+                depth_m=depth_m,
+                wall_height_m=wall_height_m,
+                projection=projection,
+                grid_extension_cells=grid_extension_cells,
+            )
+
+    mcp.add_tool(
+        _axon_wireframe,
+        name="cad_generate_axonometric_wireframe",
+        description="Generate Swiss-minimalist isometric/military CAD wireframe with cyan construction grid.",
+        annotations=MUT_ANNOT,
+    )
+
+    def _exploded_bim(width_m: float = 10.0, depth_m: float = 7.5, tier_gap_m: float = 4.6) -> dict[str, Any]:
+        with TrackedOperation("cad_generate_exploded_bim_diagram", {"width_m": width_m, "tier_gap_m": tier_gap_m}):
+            return generate_exploded_bim_axonometric(
+                GLOBAL_STATE.backend,
+                width_m=width_m,
+                depth_m=depth_m,
+                tier_gap_m=tier_gap_m,
+            )
+
+    mcp.add_tool(
+        _exploded_bim,
+        name="cad_generate_exploded_bim_diagram",
+        description="Generate 4-tier exploded axonometric BIM diagram (Grid, Walls, MEP/ICT, Space-Frame Roof).",
+        annotations=MUT_ANNOT,
+    )
+
+    def _competition_board(
+        project_name: str = "PAVILION ZURICH // 04",
+        width_m: float = 10.8,
+        depth_m: float = 7.6,
+    ) -> dict[str, Any]:
+        with TrackedOperation("cad_generate_swiss_competition_board", {"project": project_name}):
+            return generate_swiss_competition_board(
+                GLOBAL_STATE.backend,
+                project_name=project_name,
+                width_m=width_m,
+                depth_m=depth_m,
+            )
+
+    mcp.add_tool(
+        _competition_board,
+        name="cad_generate_swiss_competition_board",
+        description="Compose A1 Golden-Ratio Swiss architectural competition board (Plan + Elevation + Axonometric).",
+        annotations=MUT_ANNOT,
+    )
+
+    def _style_polish() -> dict[str, Any]:
+        with TrackedOperation("cad_minimalist_style_polish", {}):
+            return apply_minimalist_style_polish(GLOBAL_STATE.backend)
+
+    mcp.add_tool(
+        _style_polish,
+        name="cad_minimalist_style_polish",
+        description="Normalize CAD layers to ultra-fine Swiss hairline lineweights & obsidian-cyan palette.",
+        annotations=IDEMP_MUT_ANNOT,
     )
 
     # Optionally expose every modular catalog tool directly when profile == 'all'

@@ -104,7 +104,7 @@ def test_studio_ui_all_15_view_apis_and_10_export_formats(tmp_path: Path) -> Non
     assert client.get("/api/projects").status_code == 200
     assert client.get("/api/marketplace").status_code == 200
 
-    for demo in ("apartment", "gear", "voronoi", "truss", "topography", "steel", "cnc"):
+    for demo in ("axonometric", "exploded", "competition", "apartment", "gear", "voronoi", "truss", "topography", "steel", "cnc"):
         assert client.post(f"/api/demo/{demo}").status_code == 200
 
     for fmt in ("dxf", "svg", "png", "pdf", "ifc", "stl", "glb", "step", "bc3", "xlsx", "gcode", "facturae"):
@@ -151,6 +151,10 @@ async def test_mcp_server_v5_tool_invocations_and_cli_commands(tmp_path: Path) -
     await mcp.call_tool("cad_plan_checker", {"stated_memory_area_m2": 80.0})
     await mcp.call_tool("cad_rag_index", {"doc_id": "NORM-1", "content": "Altura libre mínima será 2,50 metros en viviendas."})
     await mcp.call_tool("cad_rag_query", {"question": "altura libre mínima"})
+    await mcp.call_tool("cad_generate_axonometric_wireframe", {"width_m": 11.0, "depth_m": 8.0, "projection": "military_45"})
+    await mcp.call_tool("cad_generate_exploded_bim_diagram", {"width_m": 10.0, "depth_m": 7.5})
+    await mcp.call_tool("cad_generate_swiss_competition_board", {"project_name": "ZURICH 05"})
+    await mcp.call_tool("cad_minimalist_style_polish", {})
 
     # CLI subcommands via CliRunner
     runner = CliRunner()

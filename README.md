@@ -1,43 +1,60 @@
 <div align="center">
 
-![CADFlow MCP v5.0.0 Hero Banner](docs/assets/hero/hero_banner.png)
+<img src="docs/assets/hero/hero_banner.png" alt="CADFlow MCP — Minimalist Swiss CAD & BIM Engine" width="100%" />
 
-# CADFlow MCP v5.0.0
+<br />
 
-**Plataforma Abierta (MIT) de Automatización Universal CAD / BIM / GIS / 3D / CAM, Optimización de Tokens y Sistema Operativo de Estudio Técnico sobre Model Context Protocol**
+<p>
+  <sub><b>SWISS TECHNICAL PRECISION · UNIVERSAL CAD / BIM / GIS / 3D / CAM · MODEL CONTEXT PROTOCOL v5.0.0</b></sub>
+</p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-10B981.svg)](LICENSE)
-[![Python 3.11+](https://img.shields.io/badge/Python-3.11%20%7C%203.12-3B82F6.svg)](pyproject.toml)
-[![MCP 2.3](https://img.shields.io/badge/MCP-stdio%20%7C%20SSE%20%7C%20Streamable_HTTP-FAFAFA.svg)](docs/CLIENTS.md)
-[![Token Savings](https://img.shields.io/badge/Token_Savings-96.37%25_Measured-10B981.svg)](docs/TOKEN_OPTIMIZATION.md)
-[![Modes](https://img.shields.io/badge/Profession_Modes-28_Stackable-3B82F6.svg)](docs/MODES.md)
-[![Workflows](https://img.shields.io/badge/Studio_Workflows-62_Declarative_YAML-10B981.svg)](docs/AUTOMATION.md)
+[![MIT](https://img.shields.io/badge/license-MIT-0F141B?style=flat-square&labelColor=0B0F14&color=1E2631)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-0F141B?style=flat-square&labelColor=0B0F14&color=1E2631)](pyproject.toml)
+[![Tokens](https://img.shields.io/badge/token%20reduction--96.37%25-0F141B?style=flat-square&labelColor=0B0F14&color=0284C7)](docs/TOKEN_OPTIMIZATION.md)
+[![Modes](https://img.shields.io/badge/modes-28%20professions-0F141B?style=flat-square&labelColor=0B0F14&color=1E2631)](docs/MODES.md)
+[![Tools](https://img.shields.io/badge/tools-360%2B%20modular-0F141B?style=flat-square&labelColor=0B0F14&color=1E2631)](docs/TOOLS_REFERENCE.md)
+[![Workflows](https://img.shields.io/badge/workflows-62%20declarative-0F141B?style=flat-square&labelColor=0B0F14&color=1E2631)](docs/AUTOMATION.md)
 
-[**Español**](README.md) · [**English**](README.en.md) · [**Galego**](README.gl.md) · [**Estado de Backends**](docs/BACKEND_STATUS.md) · [**Catálogo 300+ Tools**](docs/TOOLS_REFERENCE.md) · [**Cookbook**](docs/COOKBOOK.md)
+<sub>
+  <a href="README.md"><b>Español</b></a> &nbsp;·&nbsp;
+  <a href="README.en.md">English</a> &nbsp;·&nbsp;
+  <a href="README.gl.md">Galego</a> &nbsp;·&nbsp;
+  <a href="docs/BACKEND_STATUS.md">Backends</a> &nbsp;·&nbsp;
+  <a href="docs/TOOLS_REFERENCE.md">360+ Tools</a> &nbsp;·&nbsp;
+  <a href="docs/COOKBOOK.md">Cookbook</a>
+</sub>
 
 </div>
 
+<br />
+
+> **Aviso Técnico:** AVISO TÉCNICO: Los cálculos, verificaciones normativas, mediciones y documentos generados por CADFlow MCP constituyen ayudas técnicas de predimensionado y automatización. La revisión final, firma y responsabilidad legal corresponden exclusivamente al técnico competente habilitado.
+
 ---
 
-> **Aviso de Responsabilidad Profesional:** AVISO TÉCNICO: Los cálculos, verificaciones normativas, mediciones y documentos generados por CADFlow MCP constituyen ayudas técnicas de predimensionado y automatización. La revisión final, firma y responsabilidad legal corresponden exclusivamente al técnico competente habilitado.
+## 01 · Filosofía & Arquitectura Silenciosa
 
-## 1. ¿Qué problema resuelve CADFlow MCP?
-
-Los profesionales técnicos (arquitectos, ingenieros civiles/industriales/eléctricos/ICT, BIM managers, delineantes, docentes y estudiantes) pierden miles de horas encadenando tareas manuales desconectadas: delinear planos, comprobar normativas (CTE, REBT, ICT, ISO 19650), exportar IFC/STEP/G-code, extraer mediciones a Presto/Arquímedes (`.bc3`) y Excel, auditar entregas de alumnos o emitir facturas electrónicas (`Facturae`).
-
-Además, los servidores MCP ingenuos para CAD sufren dos fallos críticos:
-1. **Explosión de tokens:** enviar 1 llamada por línea y volcar miles de entidades crudas consume >130.000 tokens en un solo plano.
-2. **Dependencia ciega de licencias:** fallan si el usuario no tiene AutoCAD abierto en Windows.
-
-**CADFlow MCP v5.0.0** resuelve ambos problemas mediante un **DSL neutral (`CadOp`)**, un **Optimizador Atómico que ahorra un `96.37 %` real de tokens**, un **Motor Headless Multi-Formato `verified`** (DXF, IFC4, STEP, STL, GLB, 3MF, USDA, GeoJSON, BC3, XLSX, BCF, Facturae, G-code) que corre en cualquier sistema operativo sin licencias, puentes hacia escritorio/nube, **28 modos por profesión**, **62 workflows automatizados** y **CADFlow Studio UI** (`127.0.0.1:8765`).
+**CADFlow MCP** conecta cualquier asistente de IA con el flujo completo de un estudio de arquitectura, ingeniería o aula universitaria mediante un lenguaje neutral (**`CadOp`**) que ahorra un **`96.37 %` medido de tokens**, un **motor Headless multi-formato `verified`** que funciona sin licencias propietarias (DXF, IFC4, STEP, STL, GLB, 3MF, USDA, GeoJSON, BC3, XLSX, BCF, Facturae, G-code) y puentes hacia AutoCAD COM, Revit, Fusion y la nube.
 
 ![Arquitectura CADFlow MCP v5.0](docs/assets/hero/architecture_v5.svg)
 
 ---
 
-## 2. Demostración en Acción (Resultados Deterministas Reales)
+## 02 · Nuevas Funciones Minimalistas: Axonométrica Suiza, BIM Explosionado & Lámina A1
 
-> Todas las imágenes y GIFs de este repositorio son generados de forma 100 % determinista por `scripts/generate_readme_assets.py` desde el propio motor CADFlow y capturas Playwright reales de Studio UI. Cero renders falsos o retocados.
+Además de planos 2D y modelos BIM 3D, CADFlow incorpora generadores nativos de **geometría axonométrica vectorial** y composición editorial para concursos y presentaciones técnicas (`cad_generate_axonometric_wireframe`, `cad_generate_exploded_bim_diagram`, `cad_generate_swiss_competition_board`, `cad_minimalist_style_polish`):
+
+<div align="center">
+  <img src="docs/assets/hero/exploded_axon_showcase.png" alt="Exploded Axonometric Architectural Diagram" width="100%" />
+</div>
+
+| Wireframe Isométrico + Rejilla Cian (`DXF` Real) | BIM Explosionado 4 Niveles (`DXF` Real) | Lámina de Concurso Suiza A1 (`DXF` Real) |
+| :---: | :---: | :---: |
+| ![Axon CAD](docs/assets/workflows/axonometric_wireframe_cad.png) | ![Exploded CAD](docs/assets/workflows/exploded_bim_cad.png) | ![Competition Board](docs/assets/workflows/swiss_competition_board.png) |
+
+---
+
+## 03 · Demostración en Acción (Resultados Deterministas)
 
 | Construcción Paso a Paso (Timelapse) | Comparador Antes / Después (Rev A vs Rev B) |
 | :---: | :---: |

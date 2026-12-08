@@ -30,6 +30,7 @@ from cadflow_mcp.exporters.formats import (
 from cadflow_mcp.generators import architecture as gen_arch
 from cadflow_mcp.generators import engineering as gen_eng
 from cadflow_mcp.generators import improvisation as gen_improv
+from cadflow_mcp.generators import minimalist_sheets as gen_min
 from cadflow_mcp.generators import site_civil as gen_site
 from cadflow_mcp.i18n import CATALOGS as TRANSLATIONS
 from cadflow_mcp.models import RenderThemeName, build_standard_layers
@@ -443,7 +444,13 @@ def create_studio_app(state: CADFlowSessionState | None = None) -> FastAPI:
             for spec in build_standard_layers("SWISS_MINIMAL"):
                 st.backend.ensure_layer(spec)
 
-            if p == "gear":
+            if p == "axonometric":
+                res = gen_min.generate_axonometric_wireframe(st.backend, width_m=12.0, depth_m=9.0, wall_height_m=2.9)
+            elif p == "exploded":
+                res = gen_min.generate_exploded_bim_axonometric(st.backend, width_m=10.0, depth_m=7.5)
+            elif p == "competition":
+                res = gen_min.generate_swiss_competition_board(st.backend, project_name="PAVILION ZURICH // 04")
+            elif p == "gear":
                 res = gen_eng.generate_spur_gear(st.backend, module=4.5, teeth=28, bore_diameter=26.0)
             elif p == "voronoi":
                 res = gen_improv.improvise_parametric_design(

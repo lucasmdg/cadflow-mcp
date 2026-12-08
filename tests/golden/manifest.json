@@ -1,9 +1,9 @@
 {
   "generator": "scripts/generate_readme_assets.py",
   "seed": 42,
-  "static_images_count": 88,
+  "static_images_count": 92,
   "animated_gifs_count": 13,
-  "total_assets": 101,
+  "total_assets": 105,
   "assets": {
     "docs/assets/architecture.svg": {
       "bytes": 6516,
@@ -25,11 +25,11 @@
       "sha256_16": "52331fdb2b69c2e3"
     },
     "docs/assets/demos/01_apartment_build.gif": {
-      "bytes": 151234,
+      "bytes": 151257,
       "width": 860,
       "height": 500,
       "std_lum": 11.16,
-      "sha256_16": "151948aa9ca8326b"
+      "sha256_16": "b1fd005e3e0d43e0"
     },
     "docs/assets/demos/02_truss_fem_steps.gif": {
       "bytes": 114105,
@@ -53,11 +53,11 @@
       "sha256_16": "46e1333822f463e9"
     },
     "docs/assets/demos/05_topography_sunpath.gif": {
-      "bytes": 166270,
+      "bytes": 166193,
       "width": 860,
       "height": 500,
-      "std_lum": 12.86,
-      "sha256_16": "a94dc869e58e9891"
+      "std_lum": 12.85,
+      "sha256_16": "52bcadeb7f1a0066"
     },
     "docs/assets/demos/06_mechanical_gear_cnc.gif": {
       "bytes": 146070,
@@ -102,11 +102,11 @@
       "sha256_16": "ce6aa35fe769453d"
     },
     "docs/assets/demos/12_studio_ui_tour.gif": {
-      "bytes": 594067,
+      "bytes": 639844,
       "width": 860,
       "height": 500,
-      "std_lum": 20.54,
-      "sha256_16": "63afd0cd97427c74"
+      "std_lum": 17.76,
+      "sha256_16": "86a50c19a575dfca"
     },
     "docs/assets/functions/01_staircases_blondel.png": {
       "bytes": 206160,
@@ -197,12 +197,19 @@
       "format": "svg",
       "sha256_16": "8d9a0d877b93262f"
     },
+    "docs/assets/hero/exploded_axon_showcase.png": {
+      "bytes": 751132,
+      "width": 1376,
+      "height": 768,
+      "std_lum": 22.44,
+      "sha256_16": "93977a5b50938903"
+    },
     "docs/assets/hero/hero_banner.png": {
-      "bytes": 170078,
-      "width": 1600,
-      "height": 540,
-      "std_lum": 22.56,
-      "sha256_16": "0da084d6640f2065"
+      "bytes": 983796,
+      "width": 1376,
+      "height": 768,
+      "std_lum": 27.62,
+      "sha256_16": "efd8ba6d7a23dd5a"
     },
     "docs/assets/hero/modes_collage.png": {
       "bytes": 414254,
@@ -212,11 +219,11 @@
       "sha256_16": "2e01be021146af7d"
     },
     "docs/assets/hero-banner.png": {
-      "bytes": 170078,
-      "width": 1600,
-      "height": 540,
-      "std_lum": 22.56,
-      "sha256_16": "0da084d6640f2065"
+      "bytes": 983796,
+      "width": 1376,
+      "height": 768,
+      "std_lum": 27.62,
+      "sha256_16": "efd8ba6d7a23dd5a"
     },
     "docs/assets/mech_gear_swiss.png": {
       "bytes": 505843,
@@ -541,130 +548,130 @@
       "sha256_16": "57e3b9a92c75238a"
     },
     "docs/assets/ui/01_viewer_dark.png": {
-      "bytes": 214219,
+      "bytes": 337202,
       "width": 2160,
       "height": 1290,
-      "std_lum": 24.94,
-      "sha256_16": "28c8f66216ee54b9"
+      "std_lum": 21.74,
+      "sha256_16": "a25c0b3c51cd2633"
     },
     "docs/assets/ui/01_viewer_light.png": {
-      "bytes": 214047,
+      "bytes": 316466,
       "width": 2160,
       "height": 1290,
-      "std_lum": 26.91,
-      "sha256_16": "4145c2a278df45cc"
+      "std_lum": 20.91,
+      "sha256_16": "54e6250804a2fe87"
     },
     "docs/assets/ui/02_onboarding_dark.png": {
-      "bytes": 144516,
+      "bytes": 191482,
       "width": 2160,
       "height": 1290,
-      "std_lum": 22.98,
-      "sha256_16": "97bde149348cdf67"
+      "std_lum": 19.6,
+      "sha256_16": "63d55aa0d92ff590"
     },
     "docs/assets/ui/03_services_dark.png": {
-      "bytes": 241597,
+      "bytes": 426589,
       "width": 2160,
       "height": 1290,
-      "std_lum": 35.77,
-      "sha256_16": "f0d969ce8063cc32"
+      "std_lum": 34.2,
+      "sha256_16": "8b824b1110d04fb3"
     },
     "docs/assets/ui/04_modes_dark.png": {
-      "bytes": 247890,
+      "bytes": 325705,
       "width": 2160,
       "height": 1290,
-      "std_lum": 33.89,
-      "sha256_16": "83d845fe53ccf43b"
+      "std_lum": 32.44,
+      "sha256_16": "ea01b6cd70c1c558"
     },
     "docs/assets/ui/05_workflows_dark.png": {
-      "bytes": 171631,
+      "bytes": 256163,
       "width": 2160,
       "height": 1290,
-      "std_lum": 28.96,
-      "sha256_16": "56ce2be0ec3c3ace"
+      "std_lum": 26.41,
+      "sha256_16": "69057a7b9df4d3be"
     },
     "docs/assets/ui/06_approvals_dark.png": {
-      "bytes": 137630,
+      "bytes": 207548,
       "width": 2160,
       "height": 1290,
-      "std_lum": 25.57,
-      "sha256_16": "2762efcd1983fbc5"
+      "std_lum": 23.42,
+      "sha256_16": "72c1e59f774233d6"
     },
     "docs/assets/ui/07_projects_dark.png": {
-      "bytes": 130015,
+      "bytes": 198966,
       "width": 2160,
       "height": 1290,
-      "std_lum": 25.99,
-      "sha256_16": "68c48cc49b38cbe8"
+      "std_lum": 22.38,
+      "sha256_16": "000a2642ea64519f"
     },
     "docs/assets/ui/08_compliance_dark.png": {
-      "bytes": 174200,
+      "bytes": 258830,
       "width": 2160,
       "height": 1290,
-      "std_lum": 30.13,
-      "sha256_16": "9029f829ed27b748"
+      "std_lum": 28.22,
+      "sha256_16": "84de7190ab2623ed"
     },
     "docs/assets/ui/09_field_dark.png": {
-      "bytes": 147053,
+      "bytes": 218611,
       "width": 2160,
       "height": 1290,
-      "std_lum": 26.99,
-      "sha256_16": "223d34da8422b52a"
+      "std_lum": 23.46,
+      "sha256_16": "83b12a309f27c58a"
     },
     "docs/assets/ui/10_classroom_dark.png": {
-      "bytes": 159667,
+      "bytes": 233771,
       "width": 2160,
       "height": 1290,
-      "std_lum": 25.59,
-      "sha256_16": "6f37e4266b9c3702"
+      "std_lum": 24.29,
+      "sha256_16": "d30f53cdbb0f78dd"
     },
     "docs/assets/ui/11_tokens_dark.png": {
-      "bytes": 144578,
+      "bytes": 217539,
       "width": 2160,
       "height": 1290,
-      "std_lum": 24.05,
-      "sha256_16": "cc065660b49f3c85"
+      "std_lum": 21.51,
+      "sha256_16": "dd5b220cd972959a"
     },
     "docs/assets/ui/12_clients_dark.png": {
-      "bytes": 132339,
+      "bytes": 183739,
       "width": 2160,
       "height": 1290,
-      "std_lum": 22.57,
-      "sha256_16": "73706e448cfac353"
+      "std_lum": 19.12,
+      "sha256_16": "a9fd1774ca2e0a11"
     },
     "docs/assets/ui/13_tools_dark.png": {
-      "bytes": 168233,
+      "bytes": 258943,
       "width": 2160,
       "height": 1290,
-      "std_lum": 26.94,
-      "sha256_16": "6a89e84045af5183"
+      "std_lum": 26.71,
+      "sha256_16": "f54ea72136f60618"
     },
     "docs/assets/ui/14_marketplace_dark.png": {
-      "bytes": 172996,
+      "bytes": 257347,
       "width": 2160,
       "height": 1290,
-      "std_lum": 26.51,
-      "sha256_16": "bf5ac891256a3ff6"
+      "std_lum": 24.15,
+      "sha256_16": "8d35e396bcfc2864"
     },
     "docs/assets/ui/15_help_dark.png": {
-      "bytes": 135131,
+      "bytes": 187914,
       "width": 2160,
       "height": 1290,
-      "std_lum": 22.43,
-      "sha256_16": "c71dcecc1310c858"
+      "std_lum": 20.35,
+      "sha256_16": "0084ea99f196af56"
     },
     "docs/assets/ui_dashboard_dark.png": {
-      "bytes": 214219,
+      "bytes": 337202,
       "width": 2160,
       "height": 1290,
-      "std_lum": 24.94,
-      "sha256_16": "28c8f66216ee54b9"
+      "std_lum": 21.74,
+      "sha256_16": "a25c0b3c51cd2633"
     },
     "docs/assets/ui_dashboard_light.png": {
-      "bytes": 214047,
+      "bytes": 316466,
       "width": 2160,
       "height": 1290,
-      "std_lum": 26.91,
-      "sha256_16": "4145c2a278df45cc"
+      "std_lum": 20.91,
+      "sha256_16": "54e6250804a2fe87"
     },
     "docs/assets/ui_dashboard_topo.png": {
       "bytes": 301435,
@@ -680,6 +687,13 @@
       "std_lum": 9.62,
       "sha256_16": "fde459c03e7e357b"
     },
+    "docs/assets/workflows/axonometric_wireframe_cad.png": {
+      "bytes": 286188,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 10.72,
+      "sha256_16": "709a6b9fe846ab42"
+    },
     "docs/assets/workflows/before_after_rev_diff.png": {
       "bytes": 73281,
       "width": 1440,
@@ -694,6 +708,13 @@
       "std_lum": 28.9,
       "sha256_16": "0f55929c6251e24c"
     },
+    "docs/assets/workflows/exploded_bim_cad.png": {
+      "bytes": 182179,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 9.1,
+      "sha256_16": "8f92758bffb662d1"
+    },
     "docs/assets/workflows/scan_to_bim_ransac.png": {
       "bytes": 65654,
       "width": 1680,
@@ -707,6 +728,13 @@
       "height": 760,
       "std_lum": 91.01,
       "sha256_16": "70ea35a68344e37c"
+    },
+    "docs/assets/workflows/swiss_competition_board.png": {
+      "bytes": 234805,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 15.91,
+      "sha256_16": "316ce88cbf858510"
     }
   }
 }

@@ -29,6 +29,7 @@ from cadflow_mcp.calculators import engine as calc_engine
 from cadflow_mcp.generators import architecture as gen_arch
 from cadflow_mcp.generators import engineering as gen_eng
 from cadflow_mcp.generators import improvisation as gen_improv
+from cadflow_mcp.generators import minimalist_sheets as gen_min
 from cadflow_mcp.generators import site_civil as gen_site
 from cadflow_mcp.intelligence import (
     cad_scan_to_bim,
@@ -364,6 +365,19 @@ def generate_workflow_and_intelligence_sheets(rng: np.random.Generator, dpi: int
         )
         render_dxf_document(astar_cad.export_ezdxf_doc(), wf_dir / "astar_mep_routing.png", theme="dark_blueprint", dpi=dpi)
 
+        # 6. NEW Swiss Minimalist Axonometric Wireframe, Exploded BIM & A1 Competition Board
+        ax_cad = _new_cad("m")
+        gen_min.generate_axonometric_wireframe(ax_cad, width_m=12.0, depth_m=9.0, wall_height_m=2.9)
+        render_dxf_document(ax_cad.export_ezdxf_doc(), wf_dir / "axonometric_wireframe_cad.png", theme="dark_blueprint", dpi=dpi, show_grid=False)
+
+        ex_cad = _new_cad("m")
+        gen_min.generate_exploded_bim_axonometric(ex_cad, width_m=10.0, depth_m=7.5)
+        render_dxf_document(ex_cad.export_ezdxf_doc(), wf_dir / "exploded_bim_cad.png", theme="dark_blueprint", dpi=dpi, show_grid=False)
+
+        comp_cad = _new_cad("m")
+        gen_min.generate_swiss_competition_board(comp_cad, project_name="PAVILION ZURICH // 04")
+        render_dxf_document(comp_cad.export_ezdxf_doc(), wf_dir / "swiss_competition_board.png", theme="dark_blueprint", dpi=dpi, show_grid=False)
+
 
 def generate_playwright_15_ui_views() -> list[Path]:
     """Start live CADFlow Studio UI on ephemeral port and capture real screenshots of all 15 views + Light mode."""
@@ -374,10 +388,8 @@ def generate_playwright_15_ui_views() -> list[Path]:
 
     st = CADFlowSessionState()
     st.set_backend(_new_cad("m"))
-    gen_arch.generate_structural_grid(st.backend, x_axes=[0.0, 6.4, 12.6], y_axes=[0.0, 4.4, 8.8])
-    gen_arch.generate_floorplan_module(st.backend, width=12.6, depth=8.8)
-    gen_arch.generate_staircase(st.backend, stair_type="U_shape", floor_height=3.06, width=1.15, origin=(14.8, 1.2))
-    calc_engine.calculate_areas_and_schedule(st.backend, draw_table_in_cad=True, state=st)
+    gen_min.generate_axonometric_wireframe(st.backend, width_m=12.0, depth_m=9.0, wall_height_m=2.9)
+    calc_engine.calculate_areas_and_schedule(st.backend, draw_table_in_cad=False, state=st)
 
     app = create_studio_app(st)
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
@@ -439,9 +451,18 @@ def generate_playwright_15_ui_views() -> list[Path]:
 
 
 def generate_hero_banner() -> Path:
-    """Compose crisp 1600x540 deterministic hero banner combining real CAD blueprint & Studio UI preview."""
+    """Preserve the ultra-minimalist Swiss AI hero banner if present, converting cleanly to PNG."""
     out = ASSETS_DIR / "hero" / "hero_banner.png"
     out.parent.mkdir(parents=True, exist_ok=True)
+    if out.exists() and out.stat().st_size > 20_000:
+        with PILImage.open(out) as im:
+            im.convert("RGB").save(out, format="PNG", optimize=True)
+        (ASSETS_DIR / "hero-banner.png").write_bytes(out.read_bytes())
+        exp_p = ASSETS_DIR / "hero" / "exploded_axon_showcase.png"
+        if exp_p.exists():
+            with PILImage.open(exp_p) as eim:
+                eim.convert("RGB").save(exp_p, format="PNG", optimize=True)
+        return out
     canvas = PILImage.new("RGB", (1600, 540), (9, 9, 11))
     drw = ImageDraw.Draw(canvas)
 

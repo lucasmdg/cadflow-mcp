@@ -686,6 +686,42 @@ class BaseCADBackend(ABC):
             )
             return {"ok": True, "op": name, **res}
 
+        if name in ("axon.wireframe", "axonometric.create"):
+            from cadflow_mcp.generators import minimalist_sheets as gen_min
+
+            res = gen_min.generate_axonometric_wireframe(
+                self,
+                width_m=float(p.get("width_m", 12.0)),
+                depth_m=float(p.get("depth_m", 9.0)),
+                wall_height_m=float(p.get("wall_height_m", 2.9)),
+            )
+            return {"ok": True, "op": name, **res}
+
+        if name in ("axon.exploded", "bim.exploded"):
+            from cadflow_mcp.generators import minimalist_sheets as gen_min
+
+            res = gen_min.generate_exploded_bim_axonometric(
+                self,
+                width_m=float(p.get("width_m", 10.0)),
+                depth_m=float(p.get("depth_m", 7.5)),
+            )
+            return {"ok": True, "op": name, **res}
+
+        if name in ("sheet.competition", "board.swiss"):
+            from cadflow_mcp.generators import minimalist_sheets as gen_min
+
+            res = gen_min.generate_swiss_competition_board(
+                self,
+                project_name=str(p.get("project_name", "PAVILION ZURICH // 04")),
+            )
+            return {"ok": True, "op": name, **res}
+
+        if name in ("style.polish", "minimal.polish"):
+            from cadflow_mcp.generators import minimalist_sheets as gen_min
+
+            res = gen_min.apply_minimalist_style_polish(self)
+            return {"ok": True, "op": name, **res}
+
         raise ValueError(f"Unknown CadOp '{cad_op.op}'.")
 
     # --- Low-Level Primitive Abstract Interface (implemented by DxfBackend & ComAutoCADBackend) ---
