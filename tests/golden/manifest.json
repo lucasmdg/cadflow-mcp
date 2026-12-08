@@ -1,0 +1,712 @@
+{
+  "generator": "scripts/generate_readme_assets.py",
+  "seed": 42,
+  "static_images_count": 88,
+  "animated_gifs_count": 13,
+  "total_assets": 101,
+  "assets": {
+    "docs/assets/architecture.svg": {
+      "bytes": 6516,
+      "format": "svg",
+      "sha256_16": "89a17ee189401f96"
+    },
+    "docs/assets/benchmarks/token_savings_benchmark.png": {
+      "bytes": 135019,
+      "width": 2530,
+      "height": 1188,
+      "std_lum": 27.38,
+      "sha256_16": "b74d0af07c4e4175"
+    },
+    "docs/assets/demo_timelapse.gif": {
+      "bytes": 170208,
+      "width": 1200,
+      "height": 800,
+      "std_lum": 11.24,
+      "sha256_16": "52331fdb2b69c2e3"
+    },
+    "docs/assets/demos/01_apartment_build.gif": {
+      "bytes": 151234,
+      "width": 860,
+      "height": 500,
+      "std_lum": 11.16,
+      "sha256_16": "151948aa9ca8326b"
+    },
+    "docs/assets/demos/02_truss_fem_steps.gif": {
+      "bytes": 114105,
+      "width": 860,
+      "height": 500,
+      "std_lum": 10.49,
+      "sha256_16": "2ff5d0dbdd966736"
+    },
+    "docs/assets/demos/03_telecom_ict_riser.gif": {
+      "bytes": 72643,
+      "width": 860,
+      "height": 500,
+      "std_lum": 10.67,
+      "sha256_16": "a3c807c40142a294"
+    },
+    "docs/assets/demos/04_electrical_unifilar.gif": {
+      "bytes": 78706,
+      "width": 860,
+      "height": 500,
+      "std_lum": 12.08,
+      "sha256_16": "46e1333822f463e9"
+    },
+    "docs/assets/demos/05_topography_sunpath.gif": {
+      "bytes": 166270,
+      "width": 860,
+      "height": 500,
+      "std_lum": 12.86,
+      "sha256_16": "a94dc869e58e9891"
+    },
+    "docs/assets/demos/06_mechanical_gear_cnc.gif": {
+      "bytes": 146070,
+      "width": 860,
+      "height": 500,
+      "std_lum": 14.14,
+      "sha256_16": "6ffc9896d3b4071f"
+    },
+    "docs/assets/demos/07_astar_mep_routing.gif": {
+      "bytes": 60678,
+      "width": 860,
+      "height": 500,
+      "std_lum": 10.22,
+      "sha256_16": "bde018e79fbef338"
+    },
+    "docs/assets/demos/08_scan_to_bim_ransac.gif": {
+      "bytes": 73550,
+      "width": 860,
+      "height": 500,
+      "std_lum": 11.76,
+      "sha256_16": "cb93cfb11a5e4dc3"
+    },
+    "docs/assets/demos/09_generative_space_plan.gif": {
+      "bytes": 125010,
+      "width": 860,
+      "height": 500,
+      "std_lum": 17.18,
+      "sha256_16": "db763e6ee1873e93"
+    },
+    "docs/assets/demos/10_dwg_revision_diff.gif": {
+      "bytes": 73868,
+      "width": 860,
+      "height": 500,
+      "std_lum": 15.89,
+      "sha256_16": "f0a8c0e1757d5186"
+    },
+    "docs/assets/demos/11_professor_batch_grade.gif": {
+      "bytes": 154058,
+      "width": 860,
+      "height": 500,
+      "std_lum": 16.71,
+      "sha256_16": "ce6aa35fe769453d"
+    },
+    "docs/assets/demos/12_studio_ui_tour.gif": {
+      "bytes": 594067,
+      "width": 860,
+      "height": 500,
+      "std_lum": 20.54,
+      "sha256_16": "63afd0cd97427c74"
+    },
+    "docs/assets/functions/01_staircases_blondel.png": {
+      "bytes": 206160,
+      "width": 3331,
+      "height": 2294,
+      "std_lum": 20.13,
+      "sha256_16": "c99b9bdc8f3d86a8"
+    },
+    "docs/assets/functions/02_trusses_comparison.png": {
+      "bytes": 327528,
+      "width": 3331,
+      "height": 2294,
+      "std_lum": 22.15,
+      "sha256_16": "daea12b4f3822d84"
+    },
+    "docs/assets/functions/03_fem_beam_simulation.png": {
+      "bytes": 180235,
+      "width": 2420,
+      "height": 1804,
+      "std_lum": 24.54,
+      "sha256_16": "244d2072f30424cb"
+    },
+    "docs/assets/functions/04_steel_profiles.png": {
+      "bytes": 129450,
+      "width": 3331,
+      "height": 2294,
+      "std_lum": 17.46,
+      "sha256_16": "ec269acbdebea32b"
+    },
+    "docs/assets/functions/05_rc_foundation_footing.png": {
+      "bytes": 93088,
+      "width": 3331,
+      "height": 2294,
+      "std_lum": 22.92,
+      "sha256_16": "e8bace316134341f"
+    },
+    "docs/assets/functions/06_cnc_enclosure_plate.png": {
+      "bytes": 129114,
+      "width": 3331,
+      "height": 2294,
+      "std_lum": 15.32,
+      "sha256_16": "7542cb7c15d752ef"
+    },
+    "docs/assets/functions/07_topographic_contours.png": {
+      "bytes": 392914,
+      "width": 3331,
+      "height": 2294,
+      "std_lum": 17.05,
+      "sha256_16": "e811f3b3df8d1788"
+    },
+    "docs/assets/functions/08_solar_sunpath_diagram.png": {
+      "bytes": 368739,
+      "width": 3331,
+      "height": 2294,
+      "std_lum": 14.77,
+      "sha256_16": "2f46df3dacff5bb6"
+    },
+    "docs/assets/functions/09_solar_pv_yield_chart.png": {
+      "bytes": 66236,
+      "width": 2420,
+      "height": 1056,
+      "std_lum": 69.93,
+      "sha256_16": "d7758c2123edb4ca"
+    },
+    "docs/assets/functions/10_parking_and_mep.png": {
+      "bytes": 131095,
+      "width": 3331,
+      "height": 2294,
+      "std_lum": 16.4,
+      "sha256_16": "22677b9c540411cd"
+    },
+    "docs/assets/functions/11_generative_4x_matrix.png": {
+      "bytes": 577600,
+      "width": 3331,
+      "height": 2294,
+      "std_lum": 25.8,
+      "sha256_16": "bce1ca60b652d396"
+    },
+    "docs/assets/functions/12_vision_and_exam_sheet.png": {
+      "bytes": 241699,
+      "width": 3331,
+      "height": 2294,
+      "std_lum": 21.9,
+      "sha256_16": "79212d3071e4190c"
+    },
+    "docs/assets/hero/architecture_v5.svg": {
+      "bytes": 5520,
+      "format": "svg",
+      "sha256_16": "8d9a0d877b93262f"
+    },
+    "docs/assets/hero/hero_banner.png": {
+      "bytes": 170078,
+      "width": 1600,
+      "height": 540,
+      "std_lum": 22.56,
+      "sha256_16": "0da084d6640f2065"
+    },
+    "docs/assets/hero/modes_collage.png": {
+      "bytes": 414254,
+      "width": 1440,
+      "height": 1470,
+      "std_lum": 73.66,
+      "sha256_16": "2e01be021146af7d"
+    },
+    "docs/assets/hero-banner.png": {
+      "bytes": 170078,
+      "width": 1600,
+      "height": 540,
+      "std_lum": 22.56,
+      "sha256_16": "0da084d6640f2065"
+    },
+    "docs/assets/mech_gear_swiss.png": {
+      "bytes": 505843,
+      "width": 4164,
+      "height": 2868,
+      "std_lum": 22.13,
+      "sha256_16": "e0cb8bef71e2d67a"
+    },
+    "docs/assets/modes/administracion_tramitacion.png": {
+      "bytes": 119593,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 23.88,
+      "sha256_16": "389813ec13f20187"
+    },
+    "docs/assets/modes/agricola_forestal.png": {
+      "bytes": 391567,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 24.16,
+      "sha256_16": "4f247b44aed9fc72"
+    },
+    "docs/assets/modes/alumno.png": {
+      "bytes": 126662,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 23.36,
+      "sha256_16": "c6fc8417ed0128f5"
+    },
+    "docs/assets/modes/arquitecto.png": {
+      "bytes": 54022,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 18.84,
+      "sha256_16": "6b98c1ec69763f0c"
+    },
+    "docs/assets/modes/bim_manager.png": {
+      "bytes": 54817,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 19.04,
+      "sha256_16": "f518efbda382bc4f"
+    },
+    "docs/assets/modes/comercial_preventa.png": {
+      "bytes": 123075,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 24.78,
+      "sha256_16": "8e0064dfe5a927e4"
+    },
+    "docs/assets/modes/delineante_cad.png": {
+      "bytes": 116107,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 23.61,
+      "sha256_16": "ecda8f5f9e3d3ea9"
+    },
+    "docs/assets/modes/electronica_pcb.png": {
+      "bytes": 45586,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 14.89,
+      "sha256_16": "d869f326c4940d09"
+    },
+    "docs/assets/modes/fabricacion_cnc.png": {
+      "bytes": 42704,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 16.12,
+      "sha256_16": "62ffb58c3027b544"
+    },
+    "docs/assets/modes/facility_management.png": {
+      "bytes": 116654,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 23.62,
+      "sha256_16": "8af577687983c604"
+    },
+    "docs/assets/modes/industrial_plantas_pid.png": {
+      "bytes": 52009,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 14.12,
+      "sha256_16": "a07d9d110f2841df"
+    },
+    "docs/assets/modes/ingeniero_civil.png": {
+      "bytes": 176703,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 16.46,
+      "sha256_16": "254cb2f8b34a33bd"
+    },
+    "docs/assets/modes/ingeniero_electrico.png": {
+      "bytes": 119262,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 23.72,
+      "sha256_16": "76e35ddc9c27f393"
+    },
+    "docs/assets/modes/ingeniero_estructural.png": {
+      "bytes": 119783,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 24.08,
+      "sha256_16": "ba8cc25cd887fbcd"
+    },
+    "docs/assets/modes/ingeniero_mecanico.png": {
+      "bytes": 108512,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 16.8,
+      "sha256_16": "50a4be5e2b3976fe"
+    },
+    "docs/assets/modes/ingeniero_mep.png": {
+      "bytes": 54125,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 15.68,
+      "sha256_16": "db84159655ff79f1"
+    },
+    "docs/assets/modes/ingeniero_telecom_ict.png": {
+      "bytes": 120060,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 24.06,
+      "sha256_16": "95b7d47d8b4267bd"
+    },
+    "docs/assets/modes/interiorista.png": {
+      "bytes": 49941,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 18.58,
+      "sha256_16": "833d63822ba88252"
+    },
+    "docs/assets/modes/jefe_estudio.png": {
+      "bytes": 113999,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 23.22,
+      "sha256_16": "4865d877e7a4fa17"
+    },
+    "docs/assets/modes/jefe_obra_presupuestos.png": {
+      "bytes": 119510,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 23.94,
+      "sha256_16": "f884e781f07950ac"
+    },
+    "docs/assets/modes/licitaciones_ofertas.png": {
+      "bytes": 118678,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 23.72,
+      "sha256_16": "7e28ead7b7ff1a53"
+    },
+    "docs/assets/modes/maker_impresion3d.png": {
+      "bytes": 117337,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 23.64,
+      "sha256_16": "a8680fa7091198e4"
+    },
+    "docs/assets/modes/naval_maritimo.png": {
+      "bytes": 145966,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 24.37,
+      "sha256_16": "a55ccca02d6c3d5b"
+    },
+    "docs/assets/modes/opositor_examen.png": {
+      "bytes": 145308,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 24.84,
+      "sha256_16": "f81b5b8f1d8fe65a"
+    },
+    "docs/assets/modes/paisajismo_urbanismo.png": {
+      "bytes": 391135,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 23.84,
+      "sha256_16": "57e97c8d5f15ae54"
+    },
+    "docs/assets/modes/perito_tasador.png": {
+      "bytes": 118485,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 23.33,
+      "sha256_16": "48412a72d6353d59"
+    },
+    "docs/assets/modes/profesor.png": {
+      "bytes": 122161,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 23.54,
+      "sha256_16": "a59b47ec3942997e"
+    },
+    "docs/assets/modes/topografo_gis.png": {
+      "bytes": 288524,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 20.58,
+      "sha256_16": "43f83aaa4328531a"
+    },
+    "docs/assets/parametric_improv.png": {
+      "bytes": 899299,
+      "width": 4164,
+      "height": 2868,
+      "std_lum": 23.27,
+      "sha256_16": "3b24b349c7b9759e"
+    },
+    "docs/assets/plan_apartment_dark.png": {
+      "bytes": 309047,
+      "width": 4164,
+      "height": 2868,
+      "std_lum": 21.56,
+      "sha256_16": "0c562ec6a8527b78"
+    },
+    "docs/assets/tools/architecture_bim/preview.png": {
+      "bytes": 43789,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 15.46,
+      "sha256_16": "9dacfccde4091ef6"
+    },
+    "docs/assets/tools/budgets_planning_5d/preview.png": {
+      "bytes": 108114,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 28.31,
+      "sha256_16": "128f4126e9e2823f"
+    },
+    "docs/assets/tools/cam_fabrication/preview.png": {
+      "bytes": 45246,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 20.69,
+      "sha256_16": "4a9151b5cb2abbf7"
+    },
+    "docs/assets/tools/civil_gis/preview.png": {
+      "bytes": 199704,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 16.69,
+      "sha256_16": "6afd68ee50935478"
+    },
+    "docs/assets/tools/collaboration_quality/preview.png": {
+      "bytes": 100731,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 24.44,
+      "sha256_16": "c434edba09b1501e"
+    },
+    "docs/assets/tools/core_2d/preview.png": {
+      "bytes": 51656,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 11.54,
+      "sha256_16": "d54de9972e11903c"
+    },
+    "docs/assets/tools/documentation_specs/preview.png": {
+      "bytes": 107897,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 28.1,
+      "sha256_16": "28b04f703c00f38b"
+    },
+    "docs/assets/tools/electrical_rebt/preview.png": {
+      "bytes": 35805,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 12.23,
+      "sha256_16": "03f6ac4416d819e3"
+    },
+    "docs/assets/tools/layers_layouts/preview.png": {
+      "bytes": 110551,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 28.74,
+      "sha256_16": "5b0cda5a6c0de969"
+    },
+    "docs/assets/tools/mechanical_3d/preview.png": {
+      "bytes": 155879,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 22.55,
+      "sha256_16": "2213472ad6178788"
+    },
+    "docs/assets/tools/mep_installations/preview.png": {
+      "bytes": 66235,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 16.53,
+      "sha256_16": "79071ae9708f395c"
+    },
+    "docs/assets/tools/project_iso19650/preview.png": {
+      "bytes": 112382,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 28.98,
+      "sha256_16": "edf30d0e1f16fd6c"
+    },
+    "docs/assets/tools/structures/preview.png": {
+      "bytes": 79529,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 20.63,
+      "sha256_16": "5a4890986f2cbd89"
+    },
+    "docs/assets/tools/telecom_ict/preview.png": {
+      "bytes": 35121,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 11.47,
+      "sha256_16": "496f32b5c0fbcd40"
+    },
+    "docs/assets/tools/visualization_3d/preview.png": {
+      "bytes": 362954,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 21.43,
+      "sha256_16": "57e3b9a92c75238a"
+    },
+    "docs/assets/ui/01_viewer_dark.png": {
+      "bytes": 214219,
+      "width": 2160,
+      "height": 1290,
+      "std_lum": 24.94,
+      "sha256_16": "28c8f66216ee54b9"
+    },
+    "docs/assets/ui/01_viewer_light.png": {
+      "bytes": 214047,
+      "width": 2160,
+      "height": 1290,
+      "std_lum": 26.91,
+      "sha256_16": "4145c2a278df45cc"
+    },
+    "docs/assets/ui/02_onboarding_dark.png": {
+      "bytes": 144516,
+      "width": 2160,
+      "height": 1290,
+      "std_lum": 22.98,
+      "sha256_16": "97bde149348cdf67"
+    },
+    "docs/assets/ui/03_services_dark.png": {
+      "bytes": 241597,
+      "width": 2160,
+      "height": 1290,
+      "std_lum": 35.77,
+      "sha256_16": "f0d969ce8063cc32"
+    },
+    "docs/assets/ui/04_modes_dark.png": {
+      "bytes": 247890,
+      "width": 2160,
+      "height": 1290,
+      "std_lum": 33.89,
+      "sha256_16": "83d845fe53ccf43b"
+    },
+    "docs/assets/ui/05_workflows_dark.png": {
+      "bytes": 171631,
+      "width": 2160,
+      "height": 1290,
+      "std_lum": 28.96,
+      "sha256_16": "56ce2be0ec3c3ace"
+    },
+    "docs/assets/ui/06_approvals_dark.png": {
+      "bytes": 137630,
+      "width": 2160,
+      "height": 1290,
+      "std_lum": 25.57,
+      "sha256_16": "2762efcd1983fbc5"
+    },
+    "docs/assets/ui/07_projects_dark.png": {
+      "bytes": 130015,
+      "width": 2160,
+      "height": 1290,
+      "std_lum": 25.99,
+      "sha256_16": "68c48cc49b38cbe8"
+    },
+    "docs/assets/ui/08_compliance_dark.png": {
+      "bytes": 174200,
+      "width": 2160,
+      "height": 1290,
+      "std_lum": 30.13,
+      "sha256_16": "9029f829ed27b748"
+    },
+    "docs/assets/ui/09_field_dark.png": {
+      "bytes": 147053,
+      "width": 2160,
+      "height": 1290,
+      "std_lum": 26.99,
+      "sha256_16": "223d34da8422b52a"
+    },
+    "docs/assets/ui/10_classroom_dark.png": {
+      "bytes": 159667,
+      "width": 2160,
+      "height": 1290,
+      "std_lum": 25.59,
+      "sha256_16": "6f37e4266b9c3702"
+    },
+    "docs/assets/ui/11_tokens_dark.png": {
+      "bytes": 144578,
+      "width": 2160,
+      "height": 1290,
+      "std_lum": 24.05,
+      "sha256_16": "cc065660b49f3c85"
+    },
+    "docs/assets/ui/12_clients_dark.png": {
+      "bytes": 132339,
+      "width": 2160,
+      "height": 1290,
+      "std_lum": 22.57,
+      "sha256_16": "73706e448cfac353"
+    },
+    "docs/assets/ui/13_tools_dark.png": {
+      "bytes": 168233,
+      "width": 2160,
+      "height": 1290,
+      "std_lum": 26.94,
+      "sha256_16": "6a89e84045af5183"
+    },
+    "docs/assets/ui/14_marketplace_dark.png": {
+      "bytes": 172996,
+      "width": 2160,
+      "height": 1290,
+      "std_lum": 26.51,
+      "sha256_16": "bf5ac891256a3ff6"
+    },
+    "docs/assets/ui/15_help_dark.png": {
+      "bytes": 135131,
+      "width": 2160,
+      "height": 1290,
+      "std_lum": 22.43,
+      "sha256_16": "c71dcecc1310c858"
+    },
+    "docs/assets/ui_dashboard_dark.png": {
+      "bytes": 214219,
+      "width": 2160,
+      "height": 1290,
+      "std_lum": 24.94,
+      "sha256_16": "28c8f66216ee54b9"
+    },
+    "docs/assets/ui_dashboard_light.png": {
+      "bytes": 214047,
+      "width": 2160,
+      "height": 1290,
+      "std_lum": 26.91,
+      "sha256_16": "4145c2a278df45cc"
+    },
+    "docs/assets/ui_dashboard_topo.png": {
+      "bytes": 301435,
+      "width": 2368,
+      "height": 1440,
+      "std_lum": 21.86,
+      "sha256_16": "2cc124f56fc89ec9"
+    },
+    "docs/assets/workflows/astar_mep_routing.png": {
+      "bytes": 17213,
+      "width": 2012,
+      "height": 1386,
+      "std_lum": 9.62,
+      "sha256_16": "fde459c03e7e357b"
+    },
+    "docs/assets/workflows/before_after_rev_diff.png": {
+      "bytes": 73281,
+      "width": 1440,
+      "height": 760,
+      "std_lum": 14.68,
+      "sha256_16": "ee28783d4db19593"
+    },
+    "docs/assets/workflows/before_after_student_grade.png": {
+      "bytes": 97644,
+      "width": 1440,
+      "height": 760,
+      "std_lum": 28.9,
+      "sha256_16": "0f55929c6251e24c"
+    },
+    "docs/assets/workflows/scan_to_bim_ransac.png": {
+      "bytes": 65654,
+      "width": 1680,
+      "height": 1160,
+      "std_lum": 19.08,
+      "sha256_16": "ca1009a11d854ee0"
+    },
+    "docs/assets/workflows/sketch_to_plan_before_after.png": {
+      "bytes": 12155,
+      "width": 1440,
+      "height": 760,
+      "std_lum": 91.01,
+      "sha256_16": "70ea35a68344e37c"
+    }
+  }
+}

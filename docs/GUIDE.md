@@ -68,7 +68,7 @@ uv run cadflow init --client all
 - **Google Antigravity:** Copia el contenido de `configs/antigravity_mcp.json` en tu configuración de servidores MCP.
 - **Claude Code:** Ejecuta `claude mcp add-json cadflow-mcp "$(cat configs/claude_code_mcp.json)"` o fusiona `configs/claude_code_mcp.json`.
 - **OpenAI Codex CLI / Cursor / Windsurf:** Usa `configs/codex_mcp.json` o `configs/cursor_mcp.json`.
-- **Ollama / LM Studio / OpenWebUI / vLLM:** Consulta [`configs/local_ai_guide.md`](../configs/local_ai_guide.md) para levantar `Streamable HTTP` (`/mcp`) o `SSE` (`/sse`) con `--api-key`.
+- **Ollama / LM Studio / OpenWebUI / vLLM:** Consulta [`CLIENTS.md`](CLIENTS.md) para levantar `Streamable HTTP` (`/mcp`) o `SSE` (`/sse`) con `--api-key`.
 
 ---
 
@@ -165,4 +165,4 @@ def plugin_brise_soleil_facade(count: int = 12, spacing: float = 0.6, angle_deg:
         return {"blades_drawn": count, "angle_deg": angle_deg}
 ```
 
-Revisa también el plugin incluido de serie en [`plugins/example_spiral_stair.py`](../plugins/example_spiral_stair.py).
+Revisa también la documentación oficial del SDK de plugins en [`PLUGIN_SDK.md`](PLUGIN_SDK.md).

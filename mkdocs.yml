@@ -1,0 +1,131 @@
+site_name: CADFlow MCP v5.0.0
+site_description: Plataforma Universal CAD/BIM/GIS/3D, Optimización de Tokens y Automatización de Estudio con MCP
+site_url: https://lucasmdg.github.io/cadflow-mcp/
+repo_url: https://github.com/lucasmdg/cadflow-mcp
+repo_name: lucasmdg/cadflow-mcp
+
+theme:
+  name: material
+  language: es
+  palette:
+    - scheme: slate
+      primary: black
+      accent: blue
+    - scheme: default
+      primary: white
+      accent: blue
+
+markdown_extensions:
+  - tables
+  - admonition
+  - attr_list
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+nav:
+  - Inicio: index.md
+  - Instalación y Activación: INSTALLATION_AND_ACTIVATION.md
+  - Estado Honesto de Backends: BACKEND_STATUS.md
+  - Optimización de Tokens (96%): TOKEN_OPTIMIZATION.md
+  - 28 Modos por Profesión:
+      - Índice de Modos: MODES.md
+      - '01. Alumno (Tutor Guiado FP / Universidad)': modes/alumno.md
+      - '02. Profesor (Rúbricas, Corrección Masiva y Anti-Plagio)': modes/profesor.md
+      - '03. Opositor / Examen Técnico Cronometrado': modes/opositor_examen.md
+      - '04. Delineante / Técnico CAD de Producción': modes/delineante_cad.md
+      - '05. BIM Manager (ISO 19650, IDS, Clash y BCF)': modes/bim_manager.md
+      - '06. Jefe de Estudio / Director de Operaciones': modes/jefe_estudio.md
+      - '07. Arquitecto Proyectista (CTE, Soleamiento y Memorias)': modes/arquitecto.md
+      - '08. Interiorista y Diseñador de Espacios': modes/interiorista.md
+      - '09. Ingeniero de Telecomunicaciones / ICT / FTTH': modes/ingeniero_telecom_ict.md
+      - '10. Ingeniero Eléctrico (BT/MT, REBT, Fotovoltaica y VE)': modes/ingeniero_electrico.md
+      - '11. Ingeniero de Instalaciones MEP (HVAC, HS4/HS5, PCI)': modes/ingeniero_mep.md
+      - '12. Ingeniero Estructural (FEM, Acero EN 10365 y Hormigón)': modes/ingeniero_estructural.md
+      - '13. Ingeniero Civil / Caminos (Trazado, Tierras e Hidrología)': modes/ingeniero_civil.md
+      - '14. Topógrafo / Especialista GIS y Catastro': modes/topografo_gis.md
+      - '15. Ingeniero Mecánico / Diseñador Industrial': modes/ingeniero_mecanico.md
+      - '16. Fabricación / CNC / Corte Láser y Taller': modes/fabricacion_cnc.md
+      - '17. Maker / Impresión 3D y Prototipado Rápido': modes/maker_impresion3d.md
+      - '18. Electrónica / PCB y Envolventes Mecatrónicas (KiCad)': modes/electronica_pcb.md
+      - '19. Ingeniería Industrial y Plantas de Proceso (P&ID)': modes/industrial_plantas_pid.md
+      - '20. Ingeniería Naval y Marítima (Básico / Líneas de Casco)': modes/naval_maritimo.md
+      - '21. Paisajismo, Espacio Público y Planeamiento Urbano': modes/paisajismo_urbanismo.md
+      - '22. Ingeniería Agrícola, Regadío y Forestal': modes/agricola_forestal.md
+      - '23. Jefe de Obra / Mediciones, BC3 y Planificación 4D/5D': modes/jefe_obra_presupuestos.md
+      - '24. Licitaciones Públicas y Oferta Técnica': modes/licitaciones_ofertas.md
+      - '25. Perito Judicial / Tasador / Inspector ITE-IEE': modes/perito_tasador.md
+      - '26. Facility Management / As-Built y Gemelo Digital': modes/facility_management.md
+      - '27. Administración / Licencias y Paquete de Visado': modes/administracion_tramitacion.md
+      - '28. Comercial / Preventa (De Reunión a Propuesta + Plano)': modes/comercial_preventa.md
+  - Automatización (62 Workflows): AUTOMATION.md
+  - Inteligencia, Visión y Scan-to-BIM: INTELLIGENCE.md
+  - Catálogo Vivo 300+ Tools: TOOLS_REFERENCE.md
+  - Clientes MCP (12): CLIENTS.md
+  - Cloud (APS, Forma, Catastro, PVGIS): CLOUD_APS_FORMA_FLOW.md
+  - SDK de Plugins: PLUGIN_SDK.md
+  - Despliegue y Docker: DEPLOYMENT.md
+  - Testing y Verificación: TESTING_AND_VERIFICATION.md
+  - Cookbook, FAQ y Soporte:
+      - Cookbook (12 Recetas): COOKBOOK.md
+      - Preguntas Frecuentes: FAQ.md
+      - Troubleshooting: TROUBLESHOOTING.md
+      - Galería Visual v1/v5: VISUAL_SHOWCASE.md
+      - Guía Base: GUIDE.md
+  - Auditoría y ADRs:
+      - Informe Final de Entrega (DoD): FINAL_REPORT.md
+      - Auditoría de Arquitectura: ARCHITECTURE_AUDIT.md
+      - ADR 0001 CadOp DSL: adr/0001-neutral-cadop-dsl-and-capability-router.md
+      - ADR 0002 Token Optimizer: adr/0002-token-optimization-batch-and-lazy-profiles.md
+      - ADR 0003 Honestidad Tiers: adr/0003-honest-verification-tiers.md
+      - ADR 0004 Workflows & SHA-256: adr/0004-declarative-yaml-workflows-and-hash-chain-audit.md
+      - ADR 0005 i18n & Studio OS: adr/0005-multi-language-i18n-and-wcag-studio-os.md
+  - Integraciones Detalladas:
+      - 'Headless Universal DXF / Shapely Engine': integrations/headless-dxf.md
+      - 'Headless OpenBIM IFC (2x3 / 4 / 4x3) + IDS + Clash': integrations/ifc-openbim.md
+      - 'Headless 3D Solid/Mesh (Trimesh STL/OBJ/glTF/3MF/STEP/USD)': integrations/headless-3d.md
+      - 'Headless GIS & CRS Engine (PyProj ETRS89 / GeoJSON)': integrations/headless-gis.md
+      - 'Headless 2.5D CAM & Sheet Nesting (RS-274 G-code)': integrations/headless-cam.md
+      - 'FIEBDC-3 (.bc3) + Excel Formulas + Facturae v3.2.2': integrations/bc3-presto-cype.md
+      - 'Autodesk AutoCAD (+ Arch/Electrical/MEP/Mech/Map 3D/Plant 3D)': integrations/autocad.md
+      - 'Autodesk Civil 3D (TIN, Alignments, Profiles, Corridors)': integrations/civil3d.md
+      - 'Autodesk Revit (pyRevit JSON-RPC Bridge + Dynamo + IFC)': integrations/revit.md
+      - 'Autodesk Inventor (+ iLogic, Frame Generator, Sheet Metal)': integrations/inventor.md
+      - 'Autodesk Fusion (+ CAM Setups & Post-Process)': integrations/fusion.md
+      - 'Autodesk 3ds Max (pymxs Scene & PBR Bridge)': integrations/3dsmax.md
+      - 'Autodesk Maya (mayapy Command Bridge)': integrations/maya.md
+      - 'Autodesk Robot Structural Analysis (COM Analytical)': integrations/robot-structural.md
+      - 'Autodesk Navisworks (Federation & BCF Clash)': integrations/navisworks.md
+      - 'Autodesk ReCap / LAS-XYZ Point Cloud Pipeline': integrations/recap.md
+      - 'Autodesk Platform Services (APS OAuth2, Design Automation, Derivative, ACC)': integrations/aps-cloud.md
+      - 'Autodesk Forma (Site Context, Solar, Wind, Daylight)': integrations/autodesk-forma.md
+      - 'Autodesk Flow Production Tracking (ShotGrid Assets/Versions)': integrations/autodesk-flow.md
+      - 'BricsCAD (Pro / BIM / Mechanical COM & LISP)': integrations/bricscad.md
+      - 'ZWCAD / GstarCAD / NanoCAD / DraftSight DWG Clones': integrations/dwg-clones.md
+      - 'Dassault SolidWorks (SldWorks.Application COM)': integrations/solidworks.md
+      - 'Rhino 3D + Grasshopper Compute Bridge': integrations/rhino-grasshopper.md
+      - 'Graphisoft Archicad (JSON Tapir/Official API + IFC)': integrations/archicad.md
+      - 'Tekla Structures (Steel & Precast Open API / IFC4)': integrations/tekla.md
+      - 'Trimble SketchUp (Ruby Localhost Bridge / OBJ-glTF)': integrations/sketchup.md
+      - 'PTC Onshape (REST FeatureScript & Part Studio API)': integrations/onshape.md
+      - 'CSI SAP2000 / ETABS (Analytical CSV & COM)': integrations/sap2000-etabs.md
+      - 'Bentley MicroStation / OpenRoads / STAAD (DXF/LandXML/IFC)': integrations/bentley.md
+      - 'EPA EPANET / SWMM / HEC-RAS Hydraulic Exchange': integrations/epanet-swmm.md
+      - 'EnergyPlus / OpenStudio / DIALux Photometric & Thermal Exchange': integrations/energyplus-dialux.md
+      - 'FreeCAD (External Process CLI — LGPL Isolated)': integrations/freecad.md
+      - 'OpenSCAD / CadQuery / build123d Script Generator': integrations/openscad.md
+      - 'Blender Cycles / Eevee Headless Renderer': integrations/blender.md
+      - 'KiCad EDA (kicad-cli Schematics, PCB, DRC, Gerbers, STEP)': integrations/kicad.md
+      - 'QGIS / GDAL / OGR Geospatial Processing': integrations/qgis.md
+      - 'Speckle Open Data Hub (GraphQL Streams & Commits)': integrations/speckle.md
+      - 'PrusaSlicer / OrcaSlicer / Cura CLI 3D Print Estimator': integrations/slicers-3dprint.md
+      - 'NVIDIA Omniverse / Twinmotion / Unreal (USDA & glTF 2.0)': integrations/omniverse-gltf.md
+      - 'Built-in WebGL / Canvas Standalone 3D Shareable Viewer': integrations/web-viewer.md
+      - 'Webhooks / Slack / Teams / n8n / Zapier Event Dispatcher': integrations/webhooks-messaging.md
+      - 'Email Intake & Delivery (IMAP / SMTP Client)': integrations/email-automation.md
+      - 'GitHub / GitLab / Jira / Notion Issue & Deliverable Sync': integrations/issue-trackers.md
+      - 'Catastro España (INSPIRE WFS Parcelario & Referencia Catastral)': integrations/catastro-es.md
+      - 'IGN España (MDT / PNOA LiDAR) & Copernicus DEM': integrations/ign-copernicus.md
+      - 'EU PVGIS & Open-Meteo / AEMET Solar & Climate Connector': integrations/pvgis-openmeteo.md
+      - 'OpenStreetMap Overpass Urban Context Importer': integrations/osm-overpass.md

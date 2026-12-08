@@ -1,169 +1,148 @@
 <div align="center">
 
-<img src="docs/assets/hero-banner.png" alt="CADFlow MCP — Open Source Swiss Technical Precision CAD & Engineering Suite" width="100%" />
+![CADFlow MCP v5.0.0 Hero Banner](docs/assets/hero/hero_banner.png)
 
-<br />
+# CADFlow MCP v5.0.0
 
-# CADFlow MCP
+**Plataforma Abierta (MIT) de Automatización Universal CAD / BIM / GIS / 3D / CAM, Optimización de Tokens y Sistema Operativo de Estudio Técnico sobre Model Context Protocol**
 
-**Servidor MCP Open Source de Nivel Industrial para AutoCAD COM/ActiveX, Headless DXF, Simulación Estructural FEM, Bioclimática, Diseño Paramétrico y Visión por Computador**
+[![License: MIT](https://img.shields.io/badge/License-MIT-10B981.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%20%7C%203.12-3B82F6.svg)](pyproject.toml)
+[![MCP 2.3](https://img.shields.io/badge/MCP-stdio%20%7C%20SSE%20%7C%20Streamable_HTTP-FAFAFA.svg)](docs/CLIENTS.md)
+[![Token Savings](https://img.shields.io/badge/Token_Savings-96.37%25_Measured-10B981.svg)](docs/TOKEN_OPTIMIZATION.md)
+[![Modes](https://img.shields.io/badge/Profession_Modes-28_Stackable-3B82F6.svg)](docs/MODES.md)
+[![Workflows](https://img.shields.io/badge/Studio_Workflows-62_Declarative_YAML-10B981.svg)](docs/AUTOMATION.md)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT_Open_Source-09090B?style=flat-square&labelColor=111114&color=10B981)](LICENSE)
-[![MCP Tools](https://img.shields.io/badge/MCP_Tools-50%2B_Functions-09090B?style=flat-square&labelColor=111114&color=22D3EE)](#galería-simulada-función-a-función-50-mcp-tools)
-[![CAD Engine](https://img.shields.io/badge/Engine-AutoCAD_COM_%2B_Headless_DXF-09090B?style=flat-square&labelColor=111114&color=FAFAFA)](#arquitectura-dual-del-motor-cad)
-[![Transports](https://img.shields.io/badge/Transports-stdio_%7C_SSE_%7C_Streamable_HTTP-09090B?style=flat-square&labelColor=111114&color=22D3EE)](#compatibilidad-universal-e-ia-local)
-[![Python](https://img.shields.io/badge/Python-3.11%2B-09090B?style=flat-square&labelColor=111114&color=FAFAFA)](#instalación-rápida-con-uv)
-
-[**Enciclopedia Visual (`docs/VISUAL_SHOWCASE.md`)**](docs/VISUAL_SHOWCASE.md) · [**Guía Técnica (`docs/GUIDE.md`)**](docs/GUIDE.md) · [**IA en Local (`configs/local_ai_guide.md`)**](configs/local_ai_guide.md) · [**Ejemplos (`examples/`)**](examples/) · [**Contribuir (`CONTRIBUTING.md`)**](CONTRIBUTING.md)
+[**Español**](README.md) · [**English**](README.en.md) · [**Galego**](README.gl.md) · [**Estado de Backends**](docs/BACKEND_STATUS.md) · [**Catálogo 300+ Tools**](docs/TOOLS_REFERENCE.md) · [**Cookbook**](docs/COOKBOOK.md)
 
 </div>
 
 ---
 
-## Del Concepto IA al Plano Ejecutivo Real (*Swiss Technical Precision*)
+> **Aviso de Responsabilidad Profesional:** AVISO TÉCNICO: Los cálculos, verificaciones normativas, mediciones y documentos generados por CADFlow MCP constituyen ayudas técnicas de predimensionado y automatización. La revisión final, firma y responsabilidad legal corresponden exclusivamente al técnico competente habilitado.
 
-**CADFlow MCP** es una suite **100% Open Source (MIT)** que permite a cualquier agente de IA (**Google Antigravity**, **Claude Code**, **OpenAI Codex CLI**, **Cursor**, **Windsurf**, **Ollama**, **LM Studio**, **vLLM**) diseñar, simular, acotar, presupuestar y verificar planos profesionales en **AutoCAD en vivo (Windows ActiveX/COM)** o en **modo Headless ultrarrápido (`ezdxf` a 300 DPI PNG, SVG y PDF)**.
+## 1. ¿Qué problema resuelve CADFlow MCP?
 
-| Del Wireframe Paramétrico a la Arquitectura Real | Estación Autónoma de Ingeniería CAD + IA |
-| :---: | :---: |
-| <img src="docs/assets/ai_voronoi_pavilion.jpg" alt="Pabellón Paramétrico Voronoi y Cercha Pratt" width="100%" /> | <img src="docs/assets/ai_engineering_studio.jpg" alt="Estudio Minimalista de Ingeniería CADFlow MCP" width="100%" /> |
-| <sub>Transición directa entre la celosía Voronoi / cercha Pratt trazada por <code>improvise_parametric_design</code> y el pabellón construido.</sub> | <sub>Flujo de trabajo silencioso estilo Dieter Rams: control simultáneo de AutoCAD, mecánica ISO 53, estructuras y telemetría MCP.</sub> |
+Los profesionales técnicos (arquitectos, ingenieros civiles/industriales/eléctricos/ICT, BIM managers, delineantes, docentes y estudiantes) pierden miles de horas encadenando tareas manuales desconectadas: delinear planos, comprobar normativas (CTE, REBT, ICT, ISO 19650), exportar IFC/STEP/G-code, extraer mediciones a Presto/Arquímedes (`.bc3`) y Excel, auditar entregas de alumnos o emitir facturas electrónicas (`Facturae`).
 
----
+Además, los servidores MCP ingenuos para CAD sufren dos fallos críticos:
+1. **Explosión de tokens:** enviar 1 llamada por línea y volcar miles de entidades crudas consume >130.000 tokens en un solo plano.
+2. **Dependencia ciega de licencias:** fallan si el usuario no tiene AutoCAD abierto en Windows.
 
-## CADFlow Studio UI — Consola Minimalista en Tiempo Real
+**CADFlow MCP v5.0.0** resuelve ambos problemas mediante un **DSL neutral (`CadOp`)**, un **Optimizador Atómico que ahorra un `96.37 %` real de tokens**, un **Motor Headless Multi-Formato `verified`** (DXF, IFC4, STEP, STL, GLB, 3MF, USDA, GeoJSON, BC3, XLSX, BCF, Facturae, G-code) que corre en cualquier sistema operativo sin licencias, puentes hacia escritorio/nube, **28 modos por profesión**, **62 workflows automatizados** y **CADFlow Studio UI** (`127.0.0.1:8765`).
 
-Inicia el servidor con `uv run cadflow serve --ui --ui-port 8080` para abrir una consola web inspirada en **Linear, Vercel y Dieter Rams** con mirillas fiduciales tipo Leica, píldoras dinámicas de capas activas con su color real, barras proporcionales de latencia en milisegundos, visor vectorial interactivo con *pan/zoom* y descarga directa en `.DXF`, `.SVG`, `.PNG` y `.PDF`.
-
-<div align="center">
-  <img src="docs/assets/ui_dashboard_dark.png" alt="CADFlow Studio UI — Obsidian Dark Mode" width="100%" />
-  <p><sub><b>Modo Obsidiana (<code>#09090B</code>):</b> Planta arquitectónica + cuadro de superficies en vivo, píldoras de capas activas, KPIs de presupuesto BOM, simulación FEM y reproductor de timelapse integrado.</sub></p>
-</div>
-
-| Modo Papel Técnico Suizo (`#FAFAFA`) | Preset en Vivo: Topografía + Carta Solar + Fotovoltaica |
-| :---: | :---: |
-| <img src="docs/assets/ui_dashboard_light.png" alt="CADFlow Studio UI Light Mode" width="100%" /> | <img src="docs/assets/ui_dashboard_topo.png" alt="CADFlow Studio UI Topography & Solar Live" width="100%" /> |
+![Arquitectura CADFlow MCP v5.0](docs/assets/hero/architecture_v5.svg)
 
 ---
 
-## Evolución Paso a Paso (`timelapse_export`) y Láminas Maestras 300 DPI
+## 2. Demostración en Acción (Resultados Deterministas Reales)
 
-<div align="center">
-  <img src="docs/assets/demo_timelapse.gif" alt="Timelapse paso a paso de construcción CAD" width="94%" />
-</div>
+> Todas las imágenes y GIFs de este repositorio son generados de forma 100 % determinista por `scripts/generate_readme_assets.py` desde el propio motor CADFlow y capturas Playwright reales de Studio UI. Cero renders falsos o retocados.
 
-| Lámina Arquitectónica A1 + MEP (`dark_blueprint`) | Transmisión Mecánica ISO 53 (`swiss_paper`) |
+| Construcción Paso a Paso (Timelapse) | Comparador Antes / Después (Rev A vs Rev B) |
 | :---: | :---: |
-| <img src="docs/assets/plan_apartment_dark.png" alt="Planta Arquitectónica A1 Dark Blueprint" width="100%" /> | <img src="docs/assets/mech_gear_swiss.png" alt="Engranajes Mecánicos ISO 53 Swiss Paper" width="100%" /> |
+| ![Timelapse](docs/assets/demos/01_apartment_build.gif) | ![Before After Diff](docs/assets/workflows/before_after_rev_diff.png) |
+| **Scan-to-BIM RANSAC (Nube LiDAR → Muros CAD)** | **Corrección Docente + Mapa Forense RGPD** |
+| ![Scan to BIM](docs/assets/workflows/scan_to_bim_ransac.png) | ![Classroom Grading](docs/assets/workflows/before_after_student_grade.png) |
 
-<div align="center">
-  <img src="docs/assets/parametric_improv.png" alt="Fachada Voronoi + Cercha Pratt + Plugins Helicoidal y Domo Geodésico" width="94%" />
-  <p><sub><b>Modo Improvisación Generativa + Sistema de Plugins Hot-Reload:</b> Fachada Voronoi modulada por atractor, cercha Pratt acotada, escalera helicoidal y domo geodésico radial.</sub></p>
-</div>
+### Galería de 12 Demos Animadas (`docs/assets/demos/`)
+
+| Demo 1: Vivienda 80 m² | Demo 2: Cercha Pratt + FEM | Demo 3: ICT Telecom Edificio | Demo 4: Unifilar REBT 12C |
+| :---: | :---: | :---: | :---: |
+| ![d1](docs/assets/demos/01_apartment_build.gif) | ![d2](docs/assets/demos/02_truss_fem_steps.gif) | ![d3](docs/assets/demos/03_telecom_ict_riser.gif) | ![d4](docs/assets/demos/04_electrical_unifilar.gif) |
+| **Demo 5: Topografía + Carta Solar** | **Demo 6: Engranaje ISO + CNC** | **Demo 7: Router MEP A*** | **Demo 8: Scan-to-BIM RANSAC** |
+| ![d5](docs/assets/demos/05_topography_sunpath.gif) | ![d6](docs/assets/demos/06_mechanical_gear_cnc.gif) | ![d7](docs/assets/demos/07_astar_mep_routing.gif) | ![d8](docs/assets/demos/08_scan_to_bim_ransac.gif) |
+| **Demo 9: Space Planning Generativo** | **Demo 10: Diff Rev A vs Rev B** | **Demo 11: Corrección Docente** | **Demo 12: Recorrido Studio UI** |
+| ![d9](docs/assets/demos/09_generative_space_plan.gif) | ![d10](docs/assets/demos/10_dwg_revision_diff.gif) | ![d11](docs/assets/demos/11_professor_batch_grade.gif) | ![d12](docs/assets/demos/12_studio_ui_tour.gif) |
 
 ---
 
-## Galería Simulada Función a Función (50+ MCP Tools)
-
-Cada bloque funcional de **CADFlow MCP** ha sido ejecutado y renderizado automáticamente mediante [`scripts/generate_showcase.py`](scripts/generate_showcase.py):
-
-### 1. Escaleras Normativas (Ley de Blondel) y Cerchas Estructurales
-| `generate_staircase` (`straight`, `L_shape`, `U_shape`, `spiral`) | `generate_truss` (`pratt`, `warren`, `howe`) |
-| :---: | :---: |
-| <img src="docs/assets/functions/01_staircases_blondel.png" alt="Tipologías de escaleras Blondel" width="100%" /> | <img src="docs/assets/functions/02_trusses_comparison.png" alt="Comparativa de Cerchas Pratt Warren Howe" width="100%" /> |
-| <sub>Cálculo automático de huella $H$ y contrahuella $C$ verificando $60 \le 2C+H \le 65\text{ cm}$, línea de huella y acotación.</sub> | <sub>Nudos numerados, apoyos articulado/móvil y cuadro automático de medición lineal de perfiles en `X-CALC`.</sub> |
-
-### 2. Simulación FEM Euler-Bernoulli y Detalles Estructurales (Acero + Hormigón Armado)
-| `simulate_beam_fem` — Cortante $V(x)$, Flector $M(x)$ y Flecha $\delta(x)$ | `generate_steel_profile_section` (`IPE 300`, `HEB 260`, `IPE 400`) |
-| :---: | :---: |
-| <img src="docs/assets/functions/03_fem_beam_simulation.png" alt="Simulación FEM de Viga Euler-Bernoulli" width="100%" /> | <img src="docs/assets/functions/04_steel_profiles.png" alt="Perfiles Laminados EN 10365" width="100%" /> |
-| <sub>Solver matricial de elementos finitos 1D con cargas distribuidas y puntuales, verificando flecha admisible ELS ($L/300$).</sub> | <sub>Secciones laminadas según EN 10365 con acuerdos de raíz reales, sombreado `ANSI31`, ejes centroidales y módulo $W_{el}$.</sub> |
-
-### 3. Cimentaciones de Hormigón Armado y Mecatrónica / Placas CNC
-| `generate_foundation_footing` — Planta y Sección A-A HA-25 | `generate_cnc_enclosure_plate` — Panel Aluminio AL-6061-T6 |
-| :---: | :---: |
-| <img src="docs/assets/functions/05_rc_foundation_footing.png" alt="Zapata Aislada de Hormigón Armado" width="100%" /> | <img src="docs/assets/functions/06_cnc_enclosure_plate.png" alt="Placa Frontal Mecanizada CNC" width="100%" /> |
-| <sub>Hormigón de limpieza, parrilla inferior con patillas a 90°, esperas de pilar y cercos transversales B500S.</sub> | <sub>Taladros avellanados M4 con ejes de centro, ventana OLED, puertos USB-C / RJ45 y rejilla de ventilación térmica.</sub> |
-
-### 4. Topografía Civil, Carta Solar Estereográfica y Simulación Fotovoltaica
-| `generate_topographic_contours` — Curvas de Nivel y Plataforma | `generate_solar_sunpath_diagram` — Carta Solar Bioclimática |
-| :---: | :---: |
-| <img src="docs/assets/functions/07_topographic_contours.png" alt="Plano Topográfico con Curvas de Nivel" width="100%" /> | <img src="docs/assets/functions/08_solar_sunpath_diagram.png" alt="Carta Solar Estereográfica" width="100%" /> |
-| <sub>Curvas maestras y secundarias, cotas altimétricas, plataforma explanada y taludes de desmonte/terraplén.</sub> | <sub>Proyección estereográfica exacta para cualquier latitud: solsticios de verano/invierno, equinoccio y curvas horarias solares.</sub> |
-
-| `calc_solar_pv_yield` — Producción Fotovoltaica Mensual (kWh) | `generate_parking_layout` + `generate_mep_routing` + `calc_electrical_circuit` |
-| :---: | :---: |
-| <img src="docs/assets/functions/09_solar_pv_yield_chart.png" alt="Simulación Anual Fotovoltaica" width="100%" /> | <img src="docs/assets/functions/10_parking_and_mep.png" alt="Aparcamiento PMR y Trazado Eléctrico MEP" width="100%" /> |
-| <sub>Dimensionado de paneles en cubierta, inclinación óptima, rendimiento mensual y toneladas de $\text{CO}_2$ evitadas.</sub> | <sub>Plazas numeradas con topes de rueda, plaza accesible PMR/ADA sombreada, bandeja eléctrica y cuadro REBT.</sub> |
-
-### 5. Matriz Generativa 4x y Docencia / Visión por Computador (`OpenCV`)
-| `improvise_parametric_design` — 4 Algoritmos Generativos | `generate_cad_exercise` + `image_to_cad_vector` / `video_to_cad_sketch` |
-| :---: | :---: |
-| <img src="docs/assets/functions/11_generative_4x_matrix.png" alt="Matriz 4x de Diseño Generativo" width="100%" /> | <img src="docs/assets/functions/12_vision_and_exam_sheet.png" alt="Lámina de Examen y Vectorización OpenCV" width="100%" /> |
-| <sub>Comparativa simultánea: `voronoi_facade`, `kinetic_wave_louvers`, `diagrid_pavilion` y `parametric_furniture`.</sub> | <sub>Generador académico con capa oculta/bloqueada `X-SOLU`, autocorrector sobre 10 y trazado vectorial Canny + `approxPolyDP`.</sub> |
-
----
-
-## Arquitectura del Sistema
-
-<div align="center">
-  <img src="docs/assets/architecture.svg" alt="Arquitectura de CADFlow MCP" width="100%" />
-</div>
-
----
-
-## Compatibilidad Universal e IA Soberana en Local
-
-| Cliente / Plataforma IA | Transporte | Seguridad / Auth | Archivo Generado (`cadflow init`) |
-| :--- | :--- | :--- | :--- |
-| **Google Antigravity** | `stdio` | Aislamiento local | [`configs/antigravity_mcp.json`](configs/antigravity_mcp.json) |
-| **Claude Code** | `stdio` | Aislamiento local | [`configs/claude_code_mcp.json`](configs/claude_code_mcp.json) |
-| **OpenAI Codex CLI** | `stdio` | Aislamiento local | [`configs/codex_mcp.json`](configs/codex_mcp.json) |
-| **Cursor / Windsurf** | `stdio` | Aislamiento local | [`configs/cursor_mcp.json`](configs/cursor_mcp.json) |
-| **Ollama / OpenWebUI** | `Streamable HTTP` (`/mcp`) | `--api-key` Bearer opcional | [`configs/ollama_bridge.json`](configs/ollama_bridge.json) |
-| **LM Studio / vLLM / LocalAI** | `Streamable HTTP` / `SSE` (`/sse`) | Bearer Token + CORS | [`configs/local_ai_guide.md`](configs/local_ai_guide.md) |
-
----
-
-## Instalación Rápida con `uv`
+## 3. Inicio Rápido en 60 Segundos
 
 ```bash
-# 1. Clonar e instalar dependencias en entorno virtual ultrarrápido
 git clone https://github.com/lucasmdg/cadflow-mcp.git
 cd cadflow-mcp
-uv sync --extra dev
+uv sync --extra all
 
-# 2. Comprobar estado de Python, ezdxf, AutoCAD COM, OpenCV y Plugins
+# 1. Diagnóstico honesto del ecosistema y verificación E2E (DXF + IFC4/IDS + BC3 + PNG)
 uv run cadflow doctor
+uv run cadflow verify
 
-# 3. Generar configuración lista para tu cliente IA
-uv run cadflow init --client antigravity   # antigravity | claude | codex | cursor | ollama | all
+# 2. Abrir CADFlow Studio UI en http://127.0.0.1:8765
+uv run cadflow ui
 
-# 4. Iniciar servidor MCP + Consola Web CADFlow Studio UI en http://127.0.0.1:8080
-uv run cadflow serve --transport stdio --ui --ui-port 8080
-
-# 5. Ejecutar suite completa de tests y regenerar toda la galería visual
-uv run pytest -v
-uv run python scripts/generate_showcase.py
+# 3. Generar configuraciones JSON validadas para los 12 clientes MCP
+uv run cadflow init --client all --portable
 ```
 
 ---
 
-## Catálogo Completo de las 50+ Herramientas MCP
+## 4. CADFlow Studio UI — 15 Vistas Operativas (`127.0.0.1:8765`)
 
-| Categoría | Tools MCP Incluidas |
-| :--- | :--- |
-| **Sistema y Sesión** | `switch_cad_backend`, `reset_cad_drawing`, `undo_last_operation`, `export_drawing` |
-| **Estándares y Capas** | `setup_project_standards`, `manage_layer`, `apply_color_theme`, `set_viewport` |
-| **Primitivas y Edición 2D/3D** | `draw_line`, `draw_lwpolyline`, `draw_circle`, `draw_arc`, `draw_rectangle`, `draw_spline`, `draw_hatch`, `add_text`, `add_mtext`, `add_aligned_dimension`, `add_linear_dimension`, `offset_entity`, `fillet_entities`, `array_rectangular`, `array_polar`, `extrude_3d`, `boolean_3d`, `insert_block`, `execute_autolisp` |
-| **Arquitectura y Urbanismo** | `generate_floorplan_module`, `generate_staircase`, `generate_structural_grid`, `generate_title_block`, `generate_topographic_contours`, `generate_solar_sunpath_diagram`, `generate_parking_layout` |
-| **Estructuras, Mecánica y CNC** | `generate_truss`, `generate_steel_profile_section`, `generate_foundation_footing`, `generate_spur_gear`, `generate_cnc_enclosure_plate`, `generate_mep_routing`, `improvise_parametric_design` |
-| **Simulación y Cálculos** | `simulate_beam_fem`, `calc_structural_beam`, `calc_room_acoustics`, `calc_solar_pv_yield`, `calculate_areas_and_schedule`, `generate_bom_and_cost_estimate`, `calc_electrical_circuit`, `calc_lighting_lux`, `calc_hvac_load`, `calc_hydraulic_pipe`, `audit_drawing_intelligence` |
-| **Docencia, Visión y Timelapse** | `generate_cad_exercise`, `grade_cad_exercise`, `video_to_cad_sketch`, `image_to_cad_vector`, `capture_visual_feedback`, `timelapse_start`, `timelapse_capture_frame`, `timelapse_export` |
-| **Plugins Hot-Reload (`plugins/`)** | `plugin_helical_stair_sculpture`, `plugin_geodesic_dome_plan`, `plugin_acoustic_baffle_array` |
+Estética de precisión técnica (**Obsidian `#09090B`**, tarjetas `#121215`, bordes 1px `#242429`, acentos `#3B82F6` y `#10B981`, modo claro/oscuro, paleta `Ctrl/Cmd+K`, accesibilidad WCAG 2.2 AA, **cero emojis decorativos** y selector en vivo **Español / English / Galego**):
+
+| Visor 2D/3D & Capas (Oscuro) | Visor 2D/3D & Capas (Claro) | Matriz 45+ Servicios Conectados |
+| :---: | :---: | :---: |
+| ![UI Viewer Dark](docs/assets/ui/01_viewer_dark.png) | ![UI Viewer Light](docs/assets/ui/01_viewer_light.png) | ![UI Services](docs/assets/ui/03_services_dark.png) |
+| **Selector de 28 Modos Apilables** | **Constructor Visual de Workflows** | **Bandeja de Aprobaciones SHA-256** |
+| ![UI Modes](docs/assets/ui/04_modes_dark.png) | ![UI Workflows](docs/assets/ui/05_workflows_dark.png) | ![UI Approvals](docs/assets/ui/06_approvals_dark.png) |
+| **Proyectos, BC3 y Facturae 3.2.2** | **Auditoría Normativa CTE/REBT/ICT** | **Aula Docente y Monitor de Tokens** |
+| ![UI Projects](docs/assets/ui/07_projects_dark.png) | ![UI Compliance](docs/assets/ui/08_compliance_dark.png) | ![UI Tokens](docs/assets/ui/11_tokens_dark.png) |
 
 ---
 
-## Licencia Open Source (MIT)
+## 5. Optimización de Tokens Medida (`-96.37 %`)
 
-Distribuido libremente bajo la [**Licencia MIT**](LICENSE) — `Copyright (c) 2026 Lucas Méndez Díez (@lucasmdg)`. Las contribuciones, nuevos generadores paramétricos y plugins de la comunidad son bienvenidos siguiendo [`CONTRIBUTING.md`](CONTRIBUTING.md).
+![Benchmark de Ahorro de Tokens](docs/assets/benchmarks/token_savings_benchmark.png)
+
+| Escenario Reproducible (`uv run cadflow bench`) | Llamadas Naive | Llamadas CADFlow | Tokens Naive | Tokens CADFlow | Ahorro Medido |
+| :--- | :---: | :---: | ---: | ---: | :---: |
+| **80 m² Apartment + Grid + Stair** | 86 | 2 | 48,648 | 1,275 | **`97.38 %`** |
+| **REBT 12-Circuit Unifilar** | 38 | 2 | 21,684 | 984 | **`95.46 %`** |
+| **ICT Building (20 Dwellings)** | 44 | 1 | 21,444 | 910 | **`95.76 %`** |
+| **Batch Grade 30 Deliveries** | 60 | 1 | 25,920 | 938 | **`96.38 %`** |
+| **Publish 15 ISO Layouts** | 30 | 1 | 19,800 | 890 | **`95.51 %`** |
+| **TOTAL PONDERADO** | **232** | **7** | **137,496** | **4,997** | **`96.37 %`** |
+
+---
+
+## 6. Los 28 Modos por Profesión y Rol
+
+![Collage 28 Modos](docs/assets/hero/modes_collage.png)
+
+Cada modo ajusta el catálogo activo a `< 2.500` tokens, carga sus rulepacks normativos y sugiere workflows específicos. Documentación individual con imágenes reales en [`docs/MODES.md`](docs/MODES.md):
+
+1. **Roles transversales:** `alumno` (pistas graduales 1–3 sin regalar la solución), `profesor` (corrección en lote + mapa de similitud invariante RGPD), `investigador_bim`, `cliente_promotor`.
+2. **Edificación y urbanismo:** `arquitecto`, `arquitecto_tecnico`, `delineante_cad`, `bim_manager`, `interiorista`, `paisajista`, `urbanista`.
+3. **Ingenierías:** `ingeniero_estructural`, `ingeniero_civil`, `topografo_gis`, `ingeniero_mecanico`, `fabricacion_cnc`, `maker_impresion3d`, `electronica_pcb`, `industrial_plantas_pid`, `naval_maritimo`, `ingeniero_electrico`, `ingeniero_telecom_ict`, `ingeniero_mep_hvac`, `acustica_energia`.
+4. **Obra, peritaje y estudio:** `jefe_obra_presupuestos`, `licitaciones_ofertas`, `perito_tasador`, `facility_management` (+ `jefe_estudio` en `modes/mi_estudio.yaml`).
+
+---
+
+## 7. Explorador Visual de las 15 Categorías de Herramientas (`300+ Tools`)
+
+| Geometría 2D & Layouts | Arquitectura & BIM | ISO 19650 & CDE | Electricidad REBT & PV | Telecomunicaciones ICT |
+| :---: | :---: | :---: | :---: | :---: |
+| ![c1](docs/assets/tools/core_2d/preview.png) | ![c2](docs/assets/tools/architecture_bim/preview.png) | ![c3](docs/assets/tools/project_iso19650/preview.png) | ![c4](docs/assets/tools/electrical_rebt/preview.png) | ![c5](docs/assets/tools/telecom_ict/preview.png) |
+| **Instalaciones MEP/HVAC** | **Estructuras & FEM** | **Obra Civil & GIS** | **Mecánica 3D & STEP** | **Fabricación CNC & 3MF** |
+| ![c6](docs/assets/tools/mep_installations/preview.png) | ![c7](docs/assets/tools/structures/preview.png) | ![c8](docs/assets/tools/civil_gis/preview.png) | ![c9](docs/assets/tools/mechanical_3d/preview.png) | ![c10](docs/assets/tools/cam_fabrication/preview.png) |
+
+Consulta la referencia completa autogenerada en [`docs/TOOLS_REFERENCE.md`](docs/TOOLS_REFERENCE.md).
+
+---
+
+## 8. Matriz Honesta de Verificación del Ecosistema (`47` Servicios)
+
+- **`verified` (8 servicios):** Probados de extremo a extremo con binarios/archivos reales en CI (`ezdxf`, IFC2x3/IFC4/IFC4x3 + IDS + Clash 2.5D, STEP AP214, STL/OBJ/GLB/3MF, USDA, GeoJSON + PyProj, FIEBDC-3 `.bc3`, Excel `.xlsx` con fórmulas, BCF 2.1, Facturae v3.2.2, G-code RS-274, Studio UI).
+- **`contract-tested` (32 servicios):** Probados contra especificación oficial, ProgID/mocks COM, servidor loopback JSON-RPC 2.0 autenticado o transporte HTTP simulado (`AutoCAD COM`, `BricsCAD/ZWCAD COM`, `Revit pyRevit Bridge`, `Fusion Bridge`, `Navisworks`, `APS Cloud OAuth2/DA/ACC`, `Forma`, `Catastro INSPIRE`, `PVGIS`).
+- **`experimental` (7 servicios):** Conectores preparados con degradación limpia al motor headless (`Civil 3D`, `Inventor`, `3ds Max`, `Maya`, `Robot`, `SolidWorks`, `Rhino`, `Tekla`, `Archicad`, etc.).
+
+Ver detalle completo y pasos de reproducción en [`docs/BACKEND_STATUS.md`](docs/BACKEND_STATUS.md).
+
+---
+
+## 9. Compatibilidad con 12 Clientes MCP, Seguridad y Licencia
+
+- **Clientes soportados (`cadflow init --client all`):** Google Antigravity, Claude Code, Claude Desktop, Cursor, Windsurf, VS Code / Cline, OpenAI Codex CLI, Zed, Continue, Open WebUI, Ollama y LM Studio.
+- **Seguridad por diseño ([`SECURITY.md`](SECURITY.md)):** Validación anti-*path traversal*, subprocesos `shell=False`, redacción automática de secretos, bóveda `keyring`, consentimiento explícito antes de subir a la nube, modo `--read-only` y cadena de auditoría SHA-256 inmutable.
+- **Licencia:** Distribuido bajo licencia **MIT** ([`LICENSE`](LICENSE)). Aislamiento estricto de herramientas CLI opcionales LGPL/GPL documentado en [`NOTICE`](NOTICE).
